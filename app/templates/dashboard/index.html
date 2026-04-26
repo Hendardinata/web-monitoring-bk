@@ -1,0 +1,129 @@
+{% extends "layout.html" %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+  <!-- 🔥 KPI CARDS -->
+  <div class="row">
+
+    <!-- Total Siswa -->
+    <div class="col-xl-4 col-sm-6 mb-4">
+      <div class="card shadow-lg border-0">
+        <div class="card-body d-flex justify-content-between align-items-center">
+          <div>
+            <p class="text-sm text-uppercase text-muted mb-1">Total Siswa</p>
+            <h3 class="font-weight-bold mb-0">{{ summary.total_students }}</h3>
+          </div>
+          <div class="icon icon-shape bg-gradient-primary text-white rounded-circle shadow">
+            <i class="fas fa-user-graduate"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Total Kasus -->
+    <div class="col-xl-4 col-sm-6 mb-4">
+      <div class="card shadow-lg border-0">
+        <div class="card-body d-flex justify-content-between align-items-center">
+          <div>
+            <p class="text-sm text-uppercase text-muted mb-1">Total Kasus</p>
+            <h3 class="font-weight-bold mb-0">{{ summary.total_cases }}</h3>
+          </div>
+          <div class="icon icon-shape bg-gradient-warning text-white rounded-circle shadow">
+            <i class="fas fa-exclamation-circle"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Risiko Tinggi -->
+    <div class="col-xl-4 col-sm-6 mb-4">
+      <div class="card shadow-lg border-0">
+        <div class="card-body d-flex justify-content-between align-items-center">
+          <div>
+            <p class="text-sm text-uppercase text-muted mb-1">Risiko Tinggi</p>
+            <h3 class="font-weight-bold mb-0">{{ summary.high_risk_students }}</h3>
+          </div>
+          <div class="icon icon-shape bg-gradient-danger text-white rounded-circle shadow">
+            <i class="fas fa-skull-crossbones"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- 🔥 TABLE -->
+  <div class="row">
+    <div class="col-12">
+      <div class="card shadow-lg border-0">
+
+        <div class="card-header bg-transparent">
+          <h5 class="mb-0">Siswa Risiko Tertinggi</h5>
+          <p class="text-sm text-muted">Top 5 siswa berdasarkan poin pelanggaran</p>
+        </div>
+
+        <div class="card-body px-0 pt-0 pb-2">
+          <div class="table-responsive">
+
+            <table class="table align-items-center mb-0">
+              <thead class="bg-light">
+                <tr>
+                  <th class="text-uppercase text-secondary text-xs font-weight-bolder">Nama</th>
+                  <th class="text-uppercase text-secondary text-xs font-weight-bolder">Kelas</th>
+                  <th class="text-uppercase text-secondary text-xs font-weight-bolder">Poin</th>
+                  <th class="text-uppercase text-secondary text-xs font-weight-bolder">Status</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {% for s in top_students %}
+                <tr>
+
+                  <td>
+                    <div class="d-flex px-2 py-1 align-items-center">
+                      <div class="avatar avatar-sm bg-gradient-primary me-3">
+                        <i class="fas fa-user text-white"></i>
+                      </div>
+                      <div>
+                        <h6 class="mb-0 text-sm">{{ s.name }}</h6>
+                      </div>
+                    </div>
+                  </td>
+
+                  <td>
+                    <span class="text-sm">{{ s.class }}</span>
+                  </td>
+
+                  <td>
+                    <span class="badge bg-gradient-warning">
+                      {{ s.total_points }}
+                    </span>
+                  </td>
+
+                  <td>
+                    {% if s.risk_level == "Risiko Tinggi" %}
+                      <span class="badge bg-gradient-danger">Risiko Tinggi</span>
+                    {% elif s.risk_level == "Perhatian" %}
+                      <span class="badge bg-gradient-warning">Perhatian</span>
+                    {% else %}
+                      <span class="badge bg-gradient-success">Aman</span>
+                    {% endif %}
+                  </td>
+
+                </tr>
+                {% endfor %}
+              </tbody>
+
+            </table>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}

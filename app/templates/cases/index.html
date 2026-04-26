@@ -1,0 +1,305 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container-fluid py-4">
+
+  <!-- HEADER -->
+<div class="card shadow-lg border-0 mb-4">
+  <div class="card-body py-3 px-4">
+
+    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center">
+
+      <!-- LEFT: TITLE -->
+      <div>
+        <h4 class="mb-1">Manajemen Kasus</h4>
+        <p class="text-sm text-muted mb-0">
+          Kelola kasus siswa
+        </p>
+      </div>
+
+      <!-- RIGHT: BUTTON -->
+      <div class="mt-3 mt-md-0">
+        <button 
+          class="btn bg-gradient-primary d-flex align-items-center"
+          data-bs-toggle="modal"
+          data-bs-target="#modalAdd"
+        >
+          <i class="fas fa-plus me-2"></i>
+          Tambah Kasus
+        </button>
+      </div>
+
+    </div>
+
+  </div>
+</div>
+
+  <!-- FILTER -->
+  <div class="card shadow border-0 mb-3">
+    <div class="card-body d-flex gap-2">
+
+      <input type="text" id="search" class="form-control" placeholder="Cari siswa...">
+
+        <select id="filter-status" class="form-control">
+          <option value="">Semua Status</option>
+          <option value="open">Open</option>
+          <option value="ongoing">Ongoing</option>
+          <option value="completed">Selesai</option>
+        </select>
+
+    </div>
+  </div>
+
+  <!-- LIST -->
+  <div class="card shadow-lg border-0">
+    <div class="card-body">
+
+      <div id="case-list" class="timeline"></div>
+
+      <div id="empty-state" class="text-center py-5 d-none">
+        <i class="fas fa-exclamation-circle fa-2x text-muted mb-3"></i>
+        <p class="text-muted">Belum ada data kasus</p>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL TAMBAH -->
+<div class="modal fade" id="modalAdd">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Tambah Kasus</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <div class="mb-3">
+          <label>Siswa</label>
+          <select id="student_id" class="form-control"></select>
+        </div>
+
+        <div class="mb-3">
+          <label>Kategori</label>
+          <input type="text" id="category_name" class="form-control" placeholder="Contoh: Bolos / Merokok">
+        </div>
+
+        <div class="mb-3">
+          <label>Deskripsi</label>
+          <textarea id="description" class="form-control"></textarea>
+        </div>
+
+        <div class="mb-3">
+          <label>Poin</label>
+          <input type="number" id="points" class="form-control">
+        </div>
+
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+        <button class="btn bg-gradient-danger" onclick="createCase()">Simpan</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+// =====================
+// 🔥 UTIL
+// =====================
+function getPointColor(p) {
+  if (p <= 5) return "bg-success"
+  if (p <= 15) return "bg-warning"
+  return "bg-danger"
+}
+
+function getStatusBadge(s) {
+  if (s === "open") return "bg-danger"
+  if (s === "ongoing") return "bg-warning"
+  if (s === "completed") return "bg-success"
+}
+
+// =====================
+// 🔥 LOAD STUDENTS
+// =====================
+function loadStudents() {
+  fetch("/students/")
+    .then(res => res.json())
+    .then(data => {
+      const select = document.getElementById("student_id")
+      select.innerHTML = ""
+
+      data.forEach(s => {
+        select.innerHTML += `
+          <option value="${s._id}">
+            ${s.name} (${s.class})
+          </option>
+        `
+      })
+    })
+}
+
+// =====================
+// 🔥 LOAD CASES
+// =====================
+let rawData = []
+
+function loadCases() {
+  fetch("/cases/")
+    .then(res => res.json())
+    .then(data => {
+      rawData = data
+      renderCases(data)
+    })
+}
+
+// =====================
+// 🔥 RENDER
+// =====================
+function renderCases(data) {
+
+  const el = document.getElementById("case-list")
+  el.innerHTML = ""
+
+  if (data.length === 0) {
+    document.getElementById("empty-state").classList.remove("d-none")
+    return
+  }
+
+  document.getElementById("empty-state").classList.add("d-none")
+
+  data.forEach(c => {
+    el.innerHTML += `
+      <div class="timeline-item">
+        <div class="timeline-card border-start border-4 border-danger">
+
+          <div class="d-flex justify-content-between">
+            <strong>${c.student_name || 'Siswa'}</strong>
+            <span class="badge ${getStatusBadge(c.status)}">${c.status}</span>
+          </div>
+
+          <p class="text-sm mt-2">
+            ${c.custom_category || 'Kategori'}
+          </p>
+
+          <small class="text-muted">
+            ${c.description || '-'}
+          </small>
+
+          <div class="mt-2">
+            <span class="badge ${getPointColor(c.points)}">
+              +${c.points} poin
+            </span>
+          </div>
+
+        </div>
+      </div>
+    `
+  })
+}
+
+// =====================
+// 🔥 FILTER
+// =====================
+document.getElementById("search").addEventListener("input", filterData)
+document.getElementById("filter-status").addEventListener("change", filterData)
+
+function filterData() {
+  const keyword = document.getElementById("search").value.toLowerCase().trim()
+  const status = document.getElementById("filter-status").value.toLowerCase().trim()
+
+  const filtered = rawData.filter(c => {
+
+    const name = (c.student_name || "").toLowerCase()
+    const caseStatus = (c.status || "").toLowerCase().trim()
+
+    const matchName = name.includes(keyword)
+    const matchStatus = status ? (caseStatus === status) : true
+
+    return matchName && matchStatus
+  })
+
+  renderCases(filtered)
+}
+
+// =====================
+// 🔥 CREATE
+// =====================
+function createCase() {
+
+  const data = {
+    student_id: document.getElementById("student_id").value,
+    category_name: document.getElementById("category_name").value,
+    description: document.getElementById("description").value,
+    points: parseInt(document.getElementById("points").value)
+  }
+
+  fetch("/cases/", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(data)
+  })
+  .then(() => location.reload())
+}
+
+// =====================
+// INIT
+// =====================
+loadStudents()
+loadCases()
+
+</script>
+
+<style>
+.timeline {
+  position: relative;
+  padding-left: 20px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: #dee2e6;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #f5365c;
+}
+
+.timeline-card {
+  margin-left: 20px;
+  padding: 14px;
+  border-radius: 12px;
+  background: #f8f9fa;
+  transition: 0.2s;
+}
+
+.timeline-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+}
+</style>
+
+{% endblock %}

@@ -1,0 +1,8 @@
+Flask
+pymongo
+python-dotenv
+Flask-Login
+Flask-Bcrypt
+scikit-learn
+pandas
+numpy

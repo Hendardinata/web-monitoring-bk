@@ -1,0 +1,362 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container-fluid py-4">
+
+  <!-- 🔷 HERO PROFILE -->
+  <div class="card shadow-lg border-0 mb-4 text-white">
+    <div class="card-body d-flex align-items-center">
+
+      <!-- Avatar -->
+      <div class="avatar avatar-xl bg-gradient-info text-white me-4 d-flex align-items-center justify-content-center">
+        <span id="student-initial" class="fw-bold fs-4">S</span>
+      </div>
+
+      <!-- Info -->
+      <div class="flex-grow-1 text-black-50">
+        <h3 id="student-name" class="mb-1">Loading...</h3>
+        <p id="student-info" class="mb-2 opacity-8"></p>
+
+        <span id="student-risk" class="badge px-3 py-2"></span>
+      </div>
+
+      <!-- Action -->
+      <div>
+        <a href="/counseling/page?student_id={{ student_id }}" 
+          class="btn bg-gradient-primary btn-sm">
+          <i class="fas fa-user-md me-1"></i> Tambah Konseling
+        </a>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 🔷 STATS -->
+  <div class="row mb-4">
+
+    <div class="col-md-4">
+      <div class="card shadow border-0">
+        <div class="card-body text-center">
+          <p class="text-sm text-muted mb-1">Total Kasus</p>
+          <h4 id="total-cases">0</h4>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow border-0">
+        <div class="card-body text-center">
+          <p class="text-sm text-muted mb-1">Total Konseling</p>
+          <h4 id="total-counseling">0</h4>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card shadow border-0">
+        <div class="card-body text-center">
+          <p class="text-sm text-muted mb-1">Total Poin</p>
+          <h4 id="total-points">0</h4>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="card shadow-lg border-0 mb-4">
+    <div class="card-header">
+      <h6 class="mb-0">Grafik Perubahan Poin</h6>
+    </div>
+    <div class="card-body">
+      <canvas id="pointChart" height="100"></canvas>
+    </div>
+  </div>
+
+  <!-- 🔷 TABS -->
+  <div class="card shadow-lg border-0">
+    <div class="card-header pb-0">
+
+      <ul class="nav nav-tabs">
+        <li class="nav-item">
+          <a class="nav-link active" data-bs-toggle="tab" href="#cases-tab">
+            <i class="fas fa-exclamation-circle me-1"></i> Kasus
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" data-bs-toggle="tab" href="#counseling-tab">
+            <i class="fas fa-user-md me-1"></i> Konseling
+          </a>
+        </li>
+      </ul>
+
+    </div>
+
+    <div class="card-body">
+
+      <div class="tab-content">
+
+        <!-- CASES -->
+        <div class="tab-pane fade show active" id="cases-tab">
+          <div id="case-list" class="timeline"></div>
+        </div>
+
+        <!-- COUNSELING -->
+        <div class="tab-pane fade" id="counseling-tab">
+          <div id="counseling-list" class="timeline"></div>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+const studentId = "{{ student_id }}"
+
+// =====================
+// 🔥 UTIL
+// =====================
+function getRiskBadge(risk) {
+  if (risk === "Aman") return "bg-gradient-success"
+  if (risk === "Perhatian") return "bg-gradient-warning"
+  if (risk === "Risiko Tinggi") return "bg-gradient-danger"
+  return "bg-gradient-dark"
+}
+
+function getColorByValue(v) {
+  if (v <= 20) return "#2dce89"
+  if (v <= 50) return "#fb6340"
+  return "#f5365c"
+}
+
+function detectTrend(values) {
+  if (values.length < 2) return "stable"
+
+  const last = values[values.length - 1]
+  const prev = values[values.length - 2]
+
+  if (last > prev) return "up"
+  if (last < prev) return "down"
+  return "stable"
+}
+
+function showAlert(trend) {
+  if (trend === "up") {
+    console.warn("⚠️ Tren poin meningkat")
+  }
+}
+
+// =====================
+// 🔥 INIT LOAD (SINGLE FETCH)
+// =====================
+async function init() {
+
+  const [detail, trendData] = await Promise.all([
+    fetch(`/students/detail-data/${studentId}`).then(r => r.json()),
+    fetch(`/points/trend/${studentId}`).then(r => r.json())
+  ])
+
+  const s = detail.student
+
+  // =====================
+  // 🔥 STUDENT INFO
+  // =====================
+  document.getElementById("student-name").innerText = s.name
+  document.getElementById("student-info").innerText =
+    `Kelas: ${s.class} | Poin: ${s.total_points}`
+
+  document.getElementById("student-risk").className =
+    "badge " + getRiskBadge(s.risk_level)
+
+  document.getElementById("student-risk").innerText = s.risk_level
+
+  document.getElementById("student-initial").innerText =
+    s.name ? s.name.charAt(0).toUpperCase() : "?"
+
+  // =====================
+  // 🔥 STATS
+  // =====================
+  document.getElementById("total-cases").innerText = detail.cases.length
+  document.getElementById("total-counseling").innerText = detail.counseling.length
+  document.getElementById("total-points").innerText = s.total_points
+
+  // =====================
+  // 🔥 CASES TIMELINE
+  // =====================
+  const caseList = document.getElementById("case-list")
+  caseList.innerHTML = ""
+
+  if (!detail.cases.length) {
+    caseList.innerHTML = "<p class='text-muted'>Belum ada kasus</p>"
+  } else {
+    detail.cases.forEach(c => {
+      caseList.innerHTML += `
+        <div class="timeline-item">
+          <div class="timeline-card border-start border-danger border-3">
+            <strong>${c.custom_category || 'Kategori'}</strong>
+            <p class="mb-1 text-sm">${c.description || '-'}</p>
+            <span class="badge bg-danger">+${c.points} poin</span>
+          </div>
+        </div>
+      `
+    })
+  }
+
+  // =====================
+  // 🔥 COUNSELING TIMELINE
+  // =====================
+  const counselingList = document.getElementById("counseling-list")
+  counselingList.innerHTML = ""
+
+  if (!detail.counseling.length) {
+    counselingList.innerHTML = "<p class='text-muted'>Belum ada konseling</p>"
+  } else {
+    detail.counseling.forEach(c => {
+      counselingList.innerHTML += `
+        <div class="timeline-item">
+          <div class="timeline-card border-start border-success border-3">
+            <strong>Konseling</strong>
+            <p class="mb-1 text-sm">${c.notes || '-'}</p>
+            <span class="badge bg-success">${c.status}</span>
+          </div>
+        </div>
+      `
+    })
+  }
+
+  // =====================
+  // 🔥 CHART PROCESS
+  // =====================
+  const labels = trendData.map(d => d.date)
+  const values = trendData.map(d => d.total)
+
+  const events = []
+  const eventMap = {}
+
+  detail.cases.forEach(c => {
+    if (c.points >= 20) {
+      const date = c.date?.slice(0,10)
+      eventMap[date] = true
+    }
+  })
+
+  detail.counseling.forEach(c => {
+    if (c.status === "completed") {
+      const date = c.date?.slice(0,10)
+      eventMap[date] = true
+    }
+  })
+
+  labels.forEach((date, i) => {
+    events.push(eventMap[date] ? values[i] : null)
+  })
+
+  const trend = detectTrend(values)
+  showAlert(trend)
+
+  renderChart(labels, values, events)
+}
+
+// =====================
+// 🔥 CHART RENDER
+// =====================
+function renderChart(labels, values, events) {
+
+  const ctx = document.getElementById("pointChart").getContext("2d")
+
+  const gradient = ctx.createLinearGradient(0, 0, 0, 300)
+  gradient.addColorStop(0, "rgba(94,114,228,0.4)")
+  gradient.addColorStop(1, "rgba(94,114,228,0.05)")
+
+  new Chart(ctx, {
+    type: "line",
+    data: {
+      labels: labels,
+      datasets: [
+        {
+          label: "Total Poin",
+          data: values,
+          fill: true,
+          backgroundColor: gradient,
+          borderColor: "#5e72e4",
+          tension: 0.4,
+          pointBackgroundColor: values.map(getColorByValue),
+          pointRadius: 5
+        },
+        {
+          label: "Event",
+          data: events,
+          showLine: false,
+          pointBackgroundColor: "#000",
+          pointRadius: 6
+        }
+      ]
+    },
+    options: {
+      plugins: {
+        legend: { display: false }
+      },
+      scales: {
+        y: { beginAtZero: true }
+      }
+    }
+  })
+}
+
+// =====================
+// INIT
+// =====================
+init()
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+.timeline {
+  position: relative;
+  padding-left: 20px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background: #dee2e6;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 20px;
+}
+
+.timeline-item::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 5px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #5e72e4;
+}
+
+.timeline-card {
+  margin-left: 20px;
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: #f8f9fa;
+  transition: 0.2s;
+}
+
+.timeline-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+</style>
+
+{% endblock %}

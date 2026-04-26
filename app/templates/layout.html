@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  {% include 'komponen/header.html' %}
+
+</head>
+
+<body class="g-sidenav-show bg-gray-100">
+  <div class="min-height-300 bg-gradient-info position-absolute w-100"></div>
+  {% include 'komponen/aside.html' %}
+
+  <main class="main-content position-relative border-radius-lg">
+    
+    {% block content %}{% endblock %}
+
+  </main>
+
+  <!-- Core JS -->
+  <script src="{{ url_for('static', filename='js/core/bootstrap.min.js') }}"></script>
+
+  <!-- Argon JS -->
+  <script src="{{ url_for('static', filename='js/argon-dashboard.min.js') }}"></script>
+
+</body>
+
+</html>
