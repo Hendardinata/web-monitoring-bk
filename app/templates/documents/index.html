@@ -1,0 +1,255 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container-fluid py-4">
+
+  <!-- HEADER -->
+  <div class="card shadow-lg border-0 mb-4">
+    <div class="card-body d-flex justify-content-between align-items-center">
+      <div>
+        <h4 class="mb-1">Documentation</h4>
+        <p class="text-sm text-muted mb-0">Manajemen surat & dokumen BK</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEARCH -->
+  <div class="row mb-3">
+    <div class="col-md-4">
+      <input 
+        type="text" 
+        id="search-input" 
+        class="form-control" 
+        placeholder="Cari dokumen..."
+      >
+    </div>
+  </div>
+
+  <!-- UPLOAD CARD -->
+  <div class="card shadow border-0 mb-4">
+    <div class="card-header pb-0">
+      <h6>Upload Dokumen</h6>
+    </div>
+    <div class="card-body">
+      <form id="uploadForm" class="row g-3">
+
+        <div class="col-md-4">
+          <input 
+            type="text" 
+            name="title" 
+            class="form-control" 
+            placeholder="Judul dokumen" 
+            required
+          >
+        </div>
+
+        <div class="col-md-3">
+          <select name="category" id="category" class="form-control">
+            <option value="Umum">Umum</option>
+            <option value="Pelanggaran">Pelanggaran</option>
+            <option value="Panggilan Orang Tua">Panggilan Orang Tua</option>
+          </select>
+        </div>
+
+        <div class="col-md-3">
+          <input 
+            type="file" 
+            name="file" 
+            class="form-control" 
+            required
+          >
+        </div>
+
+        <div class="col-md-2">
+          <button class="btn bg-gradient-primary w-100">
+            <i class="fas fa-upload me-1"></i> Upload
+          </button>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- LIST CARD -->
+  <div class="card shadow border-0">
+    <div class="card-header pb-0">
+      <h6>Daftar Dokumen</h6>
+    </div>
+
+    <div class="card-body px-0 pt-0 pb-2">
+      <div class="table-responsive p-0">
+
+        <table class="table align-items-center mb-0">
+          <thead class="bg-light">
+            <tr>
+              <th>Judul</th>
+              <th class="text-center">Kategori</th>
+              <th class="text-center">Tipe</th>
+              <th class="text-center">Tanggal</th>
+              <th class="text-center">Aksi</th>
+            </tr>
+          </thead>
+
+          <tbody id="doc-table"></tbody>
+        </table>
+
+        <!-- EMPTY -->
+        <div id="empty-state" class="text-center py-5 d-none">
+          <i class="fas fa-folder-open fa-2x text-muted mb-3"></i>
+          <p class="text-muted">Belum ada dokumen</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+let allDocs = []
+
+function formatDate(dateStr) {
+  if (!dateStr) return "-"
+  return new Date(dateStr).toLocaleDateString("id-ID")
+}
+
+function renderDocs(data) {
+  const table = document.getElementById("doc-table")
+  const empty = document.getElementById("empty-state")
+
+  table.innerHTML = ""
+  empty.classList.add("d-none")
+
+  if (!data || data.length === 0) {
+    empty.classList.remove("d-none")
+    return
+  }
+
+  let html = ""
+
+  data.forEach(d => {
+    html += `
+      <tr>
+        <td class="px-3">
+          <h6 class="mb-0 text-sm">${d.title || "-"}</h6>
+        </td>
+
+        <td class="text-center">
+          <span class="badge bg-gradient-info">
+            ${d.category || "Umum"}
+          </span>
+        </td>
+
+        <td class="text-center">
+          <span class="badge bg-gradient-dark">
+            ${(d.file_type || "-").toUpperCase()}
+          </span>
+        </td>
+
+        <td class="text-center text-sm">
+          ${formatDate(d.created_at)}
+        </td>
+
+        <td class="text-center">
+
+          <a href="/documents/download/${d._id}?preview=true" 
+             target="_blank"
+             class="btn btn-sm btn-outline-info">
+             <i class="fas fa-eye"></i>
+          </a>
+
+          <a href="/documents/download/${d._id}" 
+             class="btn btn-sm btn-outline-primary">
+             <i class="fas fa-download"></i>
+          </a>
+
+          <button onclick="deleteDoc('${d._id}')" 
+            class="btn btn-sm btn-outline-danger">
+            <i class="fas fa-trash"></i>
+          </button>
+
+        </td>
+      </tr>
+    `
+  })
+
+  table.innerHTML = html
+}
+
+function loadDocs() {
+  fetch("/documents")
+    .then(res => res.json())
+    .then(data => {
+      allDocs = data
+      renderDocs(data)
+    })
+    .catch(() => {
+      alert("Gagal load dokumen")
+    })
+}
+
+function deleteDoc(id) {
+  if (!confirm("Hapus dokumen ini?")) return
+
+  fetch(`/documents/delete/${id}`, {
+    method: "DELETE"
+  })
+  .then(res => res.json())
+  .then(res => {
+    alert(res.message || res.error)
+    loadDocs()
+  })
+}
+
+document.getElementById("search-input").addEventListener("keyup", function() {
+  const val = this.value.toLowerCase()
+
+  const filtered = allDocs.filter(d =>
+    (d.title || "").toLowerCase().includes(val)
+  )
+
+  renderDocs(filtered)
+})
+
+document.getElementById("uploadForm").addEventListener("submit", function(e) {
+  e.preventDefault()
+
+  const formData = new FormData(this)
+
+  // 🔥 FIX: kirim category manual (penting)
+  formData.append("category", document.getElementById("category").value)
+
+  fetch("/documents/upload", {
+    method: "POST",
+    body: formData
+  })
+  .then(res => res.json())
+  .then(data => {
+    alert(data.message || data.error)
+
+    if (data.message) {
+      this.reset()
+      loadDocs()
+    }
+  })
+  .catch(err => {
+    console.error(err)
+    alert("Terjadi kesalahan")
+  })
+})
+
+// INIT
+loadDocs()
+</script>
+
+<style>
+.card {
+  border-radius: 1rem;
+}
+
+.table tr:hover {
+  background-color: rgba(0,0,0,0.02);
+}
+</style>
+
+{% endblock %}

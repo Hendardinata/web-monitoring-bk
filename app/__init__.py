@@ -27,4 +27,10 @@ def create_app():
     from app.routes.point_routes import point_bp
     app.register_blueprint(point_bp)
     
+    from app.routes.email_routes import email_bp
+    app.register_blueprint(email_bp)
+    
+    from app.routes.document_routes import document_bp
+    app.register_blueprint(document_bp)
+    
     return app

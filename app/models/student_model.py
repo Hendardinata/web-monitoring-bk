@@ -5,10 +5,25 @@ def student_schema(data):
         "nis": data.get("nis"),
         "name": data.get("name"),
         "class": data.get("class"),
+
+        # 🔥 KONTAK
+        "email": data.get("email", ""),
+        "parent_email": data.get("parent_email", ""),
         "parent_contact": data.get("parent_contact", ""),
-        "total_points": 0,        
+
+        # 🔥 STATISTIK
+        "total_points": 0,
         "total_cases": 0,
         "total_counseling": 0,
+
+        # 🔥 RISK
         "risk_level": "Aman",
+
+        # 🔥 EMAIL SYSTEM (WAJIB)
+        "email_notification_ready": False,
+        "last_notified_level": "Aman",
+        "email_sent_at": None,
+
+        # 🔥 META
         "created_at": datetime.utcnow()
     }

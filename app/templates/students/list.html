@@ -130,6 +130,18 @@ function renderTable(data) {
           <a href="/students/detail/${s._id}" class="btn btn-sm btn-outline-info">
             Detail
           </a>
+          ${
+            s.email_notification_ready
+            ? `
+              <button 
+                class="btn btn-sm btn-outline-danger"
+                onclick="sendEmail('${s._id}')"
+              >
+                <i class="fas fa-envelope me-1"></i> Email
+              </button>
+            `
+            : ""
+          }
         </td>
       </tr>
     `
@@ -157,6 +169,31 @@ document.getElementById("search-input").addEventListener("keyup", function() {
 
   renderTable(filtered)
 })
+
+function sendEmail(studentId) {
+  if (!confirm("Kirim email peringatan ke siswa & orang tua?")) return;
+
+  fetch(`/send-email/${studentId}`, {
+    method: "POST"
+  })
+  .then(res => res.json())
+  .then(data => {
+    alert(data.message || data.error)
+
+    // 🔥 reload data biar tombol hilang setelah kirim
+    return fetch("/students/")
+  })
+  .then(res => res.json())
+  .then(data => {
+    allStudents = data
+    renderTable(data)
+  })
+  .catch(err => {
+    console.error(err)
+    alert("Terjadi kesalahan")
+  })
+}
+
 </script>
 
 <style>

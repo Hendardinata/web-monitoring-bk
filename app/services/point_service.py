@@ -23,7 +23,9 @@ def calculate_risk(points):
 def update_points(student_id, points, type, reason, case_id=None):
     db = get_db()
 
+    # ======================
     # 🔥 NORMALISASI
+    # ======================
     student_id = to_object_id(student_id)
     case_id = to_object_id(case_id) if case_id else None
 
@@ -33,25 +35,47 @@ def update_points(student_id, points, type, reason, case_id=None):
         print("❌ Student tidak ditemukan:", student_id)
         return {"error": "Student not found"}
 
+    # ======================
+    # 🔥 HITUNG POINT & RISK
+    # ======================
+    old_risk = student.get("risk_level", "Aman")
+
     new_points = student.get("total_points", 0) + points
 
     if new_points < 0:
         new_points = 0
 
-    risk = calculate_risk(new_points)
+    new_risk = calculate_risk(new_points)
 
-    # 🔥 UPDATE STUDENT
+    # ======================
+    # 🔥 DETEKSI NAIK LEVEL
+    # ======================
+    levels = ["Aman", "Perhatian", "Risiko Tinggi", "Kasus Khusus"]
+
+    trigger_email = False
+    if levels.index(new_risk) > levels.index(old_risk):
+        trigger_email = True
+
+    # ======================
+    # 🔥 UPDATE DATA STUDENT
+    # ======================
+    update_data = {
+        "total_points": new_points,
+        "risk_level": new_risk
+    }
+
+    # 🔥 AKTIFKAN NOTIF EMAIL
+    if trigger_email:
+        update_data["email_notification_ready"] = True
+
     db.students.update_one(
         {"_id": student_id},
-        {
-            "$set": {
-                "total_points": new_points,
-                "risk_level": risk
-            }
-        }
+        {"$set": update_data}
     )
 
+    # ======================
     # 🔥 LOG POINT
+    # ======================
     db.point_logs.insert_one({
         "student_id": student_id,
         "type": type,
@@ -62,6 +86,13 @@ def update_points(student_id, points, type, reason, case_id=None):
     })
 
     print("✅ POINT UPDATED:", student_id, points)
+
+    return {
+        "message": "Points updated",
+        "new_points": new_points,
+        "risk_level": new_risk,
+        "email_triggered": trigger_email
+    }
 
 
 def get_point_trend(student_id):

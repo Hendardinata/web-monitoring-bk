@@ -1,36 +1,110 @@
 from app.utils.db import get_db
+from collections import defaultdict
+from datetime import datetime
 
 
+# ======================
+# SUMMARY (tetap)
+# ======================
 def get_summary():
     db = get_db()
 
     total_students = db.students.count_documents({})
     total_cases = db.cases.count_documents({})
-    high_risk = db.students.count_documents({"risk_level": "Risiko Tinggi"})
+
+    risk_pipeline = [
+        {"$group": {"_id": "$risk_level", "count": {"$sum": 1}}}
+    ]
+
+    risk_data = list(db.students.aggregate(risk_pipeline))
+
+    risk_map = {r["_id"]: r["count"] for r in risk_data}
 
     return {
         "total_students": total_students,
         "total_cases": total_cases,
-        "high_risk_students": high_risk
+        "risk_distribution": risk_map
     }
 
 
-def get_category_distribution():
+# ======================
+# 1. CHART RISK DISTRIBUTION (PIE)
+# ======================
+def get_risk_distribution():
     db = get_db()
 
     pipeline = [
-        {"$match": {"category_id": {"$ne": None}}},
         {
             "$group": {
-                "_id": "$category_id",
+                "_id": "$risk_level",
                 "count": {"$sum": 1}
             }
         }
     ]
 
-    return list(db.cases.aggregate(pipeline))
+    data = list(db.students.aggregate(pipeline))
+
+    return {
+        "labels": [d["_id"] or "Aman" for d in data],
+        "values": [d["count"] for d in data]
+    }
 
 
+# ======================
+# 2. CHART TREND CASES (LINE)
+# ======================
+def get_case_trend():
+    db = get_db()
+
+    pipeline = [
+        {
+            "$project": {
+                "month": {"$dateToString": {"format": "%Y-%m", "date": "$created_at"}}
+            }
+        },
+        {
+            "$group": {
+                "_id": "$month",
+                "count": {"$sum": 1}
+            }
+        },
+        {"$sort": {"_id": 1}}
+    ]
+
+    data = list(db.cases.aggregate(pipeline))
+
+    return {
+        "labels": [d["_id"] for d in data],
+        "values": [d["count"] for d in data]
+    }
+
+
+# ======================
+# 3. CHART CATEGORY DISTRIBUTION (BAR)
+# ======================
+def get_category_distribution():
+    db = get_db()
+
+    pipeline = [
+        {
+            "$group": {
+                "_id": "$custom_category",
+                "count": {"$sum": 1}
+            }
+        }
+    ]
+
+    data = list(db.cases.aggregate(pipeline))
+
+    return {
+        "labels": [d["_id"] or "Lainnya" for d in data],
+        "values": [d["count"] for d in data]
+    }
+
+
+# ======================
+# TOP STUDENTS
+# ======================
 def get_top_students():
     db = get_db()
 

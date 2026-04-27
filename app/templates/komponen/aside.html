@@ -81,6 +81,21 @@
 
       <hr class="horizontal dark mt-0">
 
+      <!-- DOCUMENTATION -->
+      <li class="nav-item">
+        <a class="nav-link {% if request.endpoint.startswith('document') %}active bg-gradient-info text-white{% endif %}" 
+          href="{{ url_for('document.page') }}">
+          
+          <div class="icon icon-sm me-2 d-flex align-items-center justify-content-center">
+            <i class="fas fa-folder-open {% if request.endpoint.startswith('document') %}text-white{% else %}text-dark{% endif %}"></i>
+          </div>
+
+          <span>Documentation</span>
+        </a>
+      </li>
+
+      <hr class="horizontal dark mt-0">
+
       <!-- LOGOUT -->
       <li class="nav-item">
         <a class="nav-link" href="#">

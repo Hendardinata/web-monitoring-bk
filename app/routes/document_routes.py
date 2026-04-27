@@ -1,0 +1,171 @@
+from flask import Blueprint, request, send_file, render_template, jsonify
+from app.services.document_service import save_document, get_documents
+from app.services.letter_service import generate_letter  # 🔥 FIX DI SINI
+from bson import ObjectId
+from app.utils.db import get_db
+import os
+
+document_bp = Blueprint("document", __name__)
+
+
+# ======================
+# PAGE
+# ======================
+@document_bp.route("/documents/page")
+def page():
+    return render_template("documents/index.html")
+
+
+# ======================
+# UPLOAD
+# ======================
+@document_bp.route("/documents/upload", methods=["POST"])
+def upload_document():
+    file = request.files.get("file")
+    title = request.form.get("title")
+
+    case_id = request.form.get("case_id")
+    counseling_id = request.form.get("counseling_id")
+
+    if not file:
+        return jsonify({"error": "File wajib diupload"}), 400
+
+    if not title:
+        return jsonify({"error": "Judul wajib diisi"}), 400
+
+    # 🔥 VALIDASI EXT
+    ALLOWED_EXTENSIONS = ["pdf", "docx"]
+
+    filename = file.filename
+
+    if "." not in filename:
+        return jsonify({"error": "Format file tidak valid"}), 400
+
+    ext = filename.split(".")[-1].lower()
+
+    if ext not in ALLOWED_EXTENSIONS:
+        return jsonify({"error": "Format file tidak didukung (PDF/DOCX)"}), 400
+
+    result = save_document(
+        file=file,
+        title=title,
+        case_id=case_id,
+        counseling_id=counseling_id
+    )
+
+    return jsonify(result)
+
+
+# ======================
+# DELETE
+# ======================
+@document_bp.route("/documents/delete/<doc_id>", methods=["DELETE"])
+def delete_document_route(doc_id):
+    db = get_db()
+
+    try:
+        doc = db.documents.find_one({"_id": ObjectId(doc_id)})
+    except:
+        return jsonify({"error": "ID tidak valid"}), 400
+
+    if not doc:
+        return jsonify({"error": "Document tidak ditemukan"}), 404
+
+    file_path = doc.get("file_path")
+
+    if file_path and os.path.exists(file_path):
+        os.remove(file_path)
+
+    db.documents.delete_one({"_id": ObjectId(doc_id)})
+
+    return jsonify({"message": "Document deleted"})
+
+
+# ======================
+# GET ALL
+# ======================
+@document_bp.route("/documents", methods=["GET"])
+def list_documents():
+    return jsonify(get_documents())
+
+
+# ======================
+# GET BY CASE
+# ======================
+@document_bp.route("/documents/case/<case_id>", methods=["GET"])
+def get_by_case(case_id):
+    db = get_db()
+
+    try:
+        data = list(db.documents.find({
+            "case_id": ObjectId(case_id)
+        }))
+    except:
+        return jsonify([])
+
+    for d in data:
+        d["_id"] = str(d["_id"])
+
+    return jsonify(data)
+
+
+# ======================
+# GET BY COUNSELING
+# ======================
+@document_bp.route("/documents/counseling/<cid>", methods=["GET"])
+def get_by_counseling(cid):
+    db = get_db()
+
+    try:
+        data = list(db.documents.find({
+            "counseling_id": ObjectId(cid)
+        }))
+    except:
+        return jsonify([])
+
+    for d in data:
+        d["_id"] = str(d["_id"])
+
+    return jsonify(data)
+
+
+# ======================
+# DOWNLOAD / PREVIEW
+# ======================
+@document_bp.route("/documents/download/<doc_id>", methods=["GET"])
+def download_document(doc_id):
+    db = get_db()
+
+    try:
+        doc = db.documents.find_one({"_id": ObjectId(doc_id)})
+    except:
+        return jsonify({"error": "ID tidak valid"}), 400
+
+    if not doc:
+        return jsonify({"error": "Document tidak ditemukan"}), 404
+
+    file_path = doc.get("file_path")
+
+    if not file_path or not os.path.exists(file_path):
+        return jsonify({"error": "File tidak ditemukan di server"}), 404
+
+    preview = request.args.get("preview")
+
+    return send_file(
+        file_path,
+        as_attachment=False if preview == "true" else True
+    )
+
+
+# ======================
+# 🔥 GENERATE LETTER
+# ======================
+@document_bp.route("/documents/generate-letter/<case_id>", methods=["POST"])
+def generate_letter_route(case_id):
+    result = generate_letter(case_id)
+
+    # handle error tuple (message, status)
+    if isinstance(result, tuple):
+        return jsonify(result[0]), result[1]
+
+    return jsonify(result)

@@ -4,20 +4,38 @@ from app.services.dashboard_service import *
 dashboard_bp = Blueprint("dashboard", __name__, url_prefix="/dashboard")
 
 
-# ✅ HALAMAN UTAMA (SERVER RENDER)
+# ======================
+# PAGE DASHBOARD
+# ======================
 @dashboard_bp.route("/")
 def index():
-    summary = get_summary()
-    top_students = get_top_students()
-
     return render_template(
         "dashboard/index.html",
-        summary=summary,
-        top_students=top_students
+        summary=get_summary(),
+        top_students=get_top_students()
     )
 
 
-# 🔹 OPTIONAL API (kalau nanti butuh AJAX)
-@dashboard_bp.route("/api/summary")
-def api_summary():
-    return jsonify(get_summary())
+# ======================
+# 🔥 SINGLE SOURCE OF TRUTH (FIXED)
+# ======================
+@dashboard_bp.route("/chart-data")
+def chart_data():
+
+    risk = get_risk_distribution()
+    category = get_category_distribution()
+    trend = get_case_trend()
+
+    return jsonify({
+        # PIE CHART
+        "risk_labels": risk.get("labels", []),
+        "risk_values": risk.get("values", []),
+
+        # BAR CHART
+        "category_labels": category.get("labels", []),
+        "category_values": category.get("values", []),
+
+        # LINE CHART
+        "trend_labels": trend.get("labels", []),
+        "trend_values": trend.get("values", [])
+    })

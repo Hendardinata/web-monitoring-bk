@@ -226,13 +226,13 @@ function renderCases(data) {
       <div class="timeline-item">
         <div class="timeline-card border-start border-4 border-danger">
 
-          <div class="d-flex justify-content-between">
+          <div class="d-flex justify-content-between align-items-center">
             <strong>${c.student_name || 'Siswa'}</strong>
             <span class="badge ${getStatusBadge(c.status)}">${c.status}</span>
           </div>
 
           <p class="text-sm mt-2">
-            ${c.custom_category || 'Kategori'}
+            ${c.category_name || c.custom_category || 'Kategori'}
           </p>
 
           <small class="text-muted">
@@ -243,6 +243,25 @@ function renderCases(data) {
             <span class="badge ${getPointColor(c.points)}">
               +${c.points} poin
             </span>
+          </div>
+
+          <!-- 🔥 ACTION BUTTON -->
+          <div class="mt-3 d-flex gap-2">
+
+            <button 
+              class="btn btn-sm btn-outline-warning"
+              onclick="generateLetter('${c._id}')"
+            >
+              <i class="fas fa-file-alt me-1"></i> Surat
+            </button>
+
+            <button 
+              class="btn btn-sm btn-outline-info"
+              onclick="viewDocuments('${c._id}')"
+            >
+              <i class="fas fa-folder me-1"></i> Dokumen
+            </button>
+
           </div>
 
         </div>
@@ -293,6 +312,33 @@ function createCase() {
     body: JSON.stringify(data)
   })
   .then(() => location.reload())
+}
+
+// ======================
+// 🔥 GENERATE SURAT
+// ======================
+function generateLetter(caseId) {
+  if (!confirm("Generate surat panggilan?")) return;
+
+  fetch(`/documents/generate-letter/${caseId}`, {
+    method: "POST"
+  })
+  .then(res => res.json())
+  .then(res => {
+    alert(res.message || res.error)
+  })
+  .catch(err => {
+    console.error(err)
+    alert("Terjadi kesalahan")
+  })
+}
+
+
+// ======================
+// 🔥 VIEW DOCUMENT (OPTIONAL)
+// ======================
+function viewDocuments(caseId) {
+  window.location.href = `/documents/page?case_id=${caseId}`
 }
 
 // =====================
