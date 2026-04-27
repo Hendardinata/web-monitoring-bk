@@ -390,7 +390,7 @@ function loadCasesByStudent(studentId) {
 
         select.innerHTML += `
           <option value="${c._id}" data-max="${max}">
-            ${c.custom_category} (max: ${max})
+            ${c.category_name || c.custom_category || 'Tidak ada nama'} (max: ${max})
           </option>
         `
       })

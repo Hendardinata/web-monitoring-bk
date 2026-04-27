@@ -3,20 +3,20 @@ from app.utils.db import get_db
 from app.models.category_model import category_schema, pending_category_schema
 
 
-def add_category(name):
+def add_category(name, points):
     db = get_db()
 
-    # cek apakah sudah ada di kategori resmi
     existing = db.case_categories.find_one({"name": name})
     if existing:
         return {"message": "Category already exists"}
 
-    # cek pending
     pending = db.pending_categories.find_one({"name": name})
     if pending:
         return {"message": "Category already pending"}
 
-    db.pending_categories.insert_one(pending_category_schema(name))
+    db.pending_categories.insert_one(
+        pending_category_schema(name, points)
+    )
 
     return {"message": "Category submitted for approval"}
 
@@ -41,20 +41,25 @@ def approve_category(pending_id):
         return {"error": "Not found"}
 
     name = pending["name"]
+    points = pending.get("points", 0)
 
-    # insert ke kategori resmi
-    result = db.case_categories.insert_one(category_schema(name))
+    result = db.case_categories.insert_one(
+        category_schema(name, points)
+    )
+
     category_id = result.inserted_id
 
     # 🔥 MIGRASI CASE LAMA
     db.cases.update_many(
         {"custom_category": name},
         {
-            "$set": {"category_id": category_id}
+            "$set": {
+                "category_id": category_id,
+                "points": points  # 🔥 sync point
+            }
         }
     )
 
-    # hapus pending
     db.pending_categories.delete_one({"_id": ObjectId(pending_id)})
 
     return {"message": "Category approved"}

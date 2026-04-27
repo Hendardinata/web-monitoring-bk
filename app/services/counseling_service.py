@@ -28,11 +28,7 @@ def create_counseling(data):
         return {"error": "Poin tidak boleh negatif"}, 400
 
     case_id = None
-    case = None
 
-    # ======================
-    # CASE
-    # ======================
     if ctype == "case":
         if not data.get("case_id"):
             return {"error": "Case wajib dipilih"}, 400
@@ -47,19 +43,12 @@ def create_counseling(data):
             return {"error": "Kasus sudah selesai"}, 400
 
         max_reduction = case["points"] // 2
-
-    # ======================
-    # GENERAL
-    # ======================
     else:
         max_reduction = student.get("total_points", 0) // 4
 
     if input_points > max_reduction:
         return {"error": f"Maksimal hanya {max_reduction} poin"}, 400
 
-    # ======================
-    # DEADLINE
-    # ======================
     deadline = None
     if data.get("deadline"):
         try:
@@ -67,9 +56,6 @@ def create_counseling(data):
         except:
             return {"error": "Format deadline tidak valid"}, 400
 
-    # ======================
-    # INSERT (NO POINT REDUCTION)
-    # ======================
     counseling = {
         "student_id": student_id,
         "case_id": case_id,
@@ -83,6 +69,12 @@ def create_counseling(data):
     }
 
     result = db.counselings.insert_one(counseling)
+
+    # 🔥 TAMBAH TOTAL COUNSELING
+    db.students.update_one(
+        {"_id": student_id},
+        {"$inc": {"total_counseling": 1}}
+    )
 
     return {
         "message": "Counseling created",
@@ -195,7 +187,6 @@ def auto_cancel_expired():
 def get_counseling():
     db = get_db()
 
-    # 🔥 AUTO CHECK
     auto_cancel_expired()
 
     data = list(db.counselings.find())
@@ -204,6 +195,38 @@ def get_counseling():
         d["_id"] = str(d["_id"])
         d["student_id"] = str(d["student_id"])
 
+        # =====================
+        # 🔥 STUDENT
+        # =====================
+        student = db.students.find_one({"_id": ObjectId(d["student_id"])})
+        d["student_name"] = student["name"] if student else "Unknown"
+
+        # =====================
+        # 🔥 CASE + CATEGORY NAME (FIX UTAMA)
+        # =====================
+        case_name = None
+
+        if d.get("case_id"):
+            case = db.cases.find_one({"_id": d["case_id"]})
+
+            if case:
+                # kalau pakai kategori resmi
+                if case.get("category_id"):
+                    category = db.case_categories.find_one({
+                        "_id": case["category_id"]
+                    })
+                    if category:
+                        case_name = category["name"]
+
+                # fallback custom
+                if not case_name:
+                    case_name = case.get("custom_category")
+
+        d["case_name"] = case_name or "-"
+
+        # =====================
+        # 🔥 FORMAT DATE
+        # =====================
         if d.get("case_id"):
             d["case_id"] = str(d["case_id"])
 
@@ -212,8 +235,5 @@ def get_counseling():
 
         if d.get("deadline"):
             d["deadline"] = d["deadline"].isoformat()
-
-        student = db.students.find_one({"_id": ObjectId(d["student_id"])})
-        d["student_name"] = student["name"] if student else "Unknown"
 
     return data

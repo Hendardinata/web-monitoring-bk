@@ -1,0 +1,222 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container-fluid py-4">
+
+  <!-- HEADER -->
+  <div class="card shadow-lg border-0 mb-4">
+    <div class="card-body d-flex justify-content-between align-items-center">
+      <div>
+        <h4 class="mb-1">Manajemen Kategori</h4>
+        <p class="text-muted mb-0">Approve kategori pelanggaran dari guru</p>
+      </div>
+
+      <button class="btn bg-gradient-primary" data-bs-toggle="modal" data-bs-target="#modalAddCategory">
+        <i class="fas fa-plus me-2"></i>Tambah Kategori
+      </button>
+    </div>
+  </div>
+
+  <!-- OFFICIAL CATEGORY -->
+  <div class="card shadow border-0 mb-4">
+    <div class="card-header pb-0">
+      <h6>Kategori Resmi</h6>
+    </div>
+    <div class="card-body">
+      <div id="category-list" class="row"></div>
+    </div>
+  </div>
+
+  <!-- PENDING CATEGORY -->
+  <div class="card shadow border-0">
+    <div class="card-header pb-0">
+      <h6>Menunggu Approval</h6>
+    </div>
+    <div class="card-body">
+      <div id="pending-list"></div>
+
+      <div id="empty-pending" class="text-center py-4 d-none">
+        <p class="text-muted mb-0">Tidak ada kategori pending</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- MODAL ADD -->
+<div class="modal fade" id="modalAddCategory">
+  <div class="modal-dialog">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">Tambah Kategori</h5>
+        <button class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+
+      <div class="modal-body">
+        <label class="form-label">Nama Kategori</label>
+        <input type="text" id="category_name" class="form-control">
+
+        <label class="form-label mt-3">Point Pelanggaran</label>
+        <input type="number" id="category_points" class="form-control" min="1">
+      </div>
+
+      <div class="modal-footer">
+        <button class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
+        <button class="btn bg-gradient-primary" onclick="addCategory()">Simpan</button>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+  loadCategories()
+  loadPending()
+})
+
+// ======================
+// 🔥 LOAD CATEGORY RESMI
+// ======================
+function loadCategories() {
+  fetch("/categories/all")
+    .then(res => res.json())
+    .then(data => {
+
+      const el = document.getElementById("category-list")
+      el.innerHTML = ""
+
+      if (data.length === 0) {
+        el.innerHTML = `<p class="text-muted">Belum ada kategori</p>`
+        return
+      }
+
+      data.forEach(cat => {
+        el.innerHTML += `
+          <div class="col-md-4 mb-3">
+            <div class="card border shadow-sm h-100">
+              <div class="card-body">
+                <strong>${cat.name}</strong>
+                <br>
+                <span class="badge bg-danger mt-2">
+                  ${cat.points} poin
+                </span>
+              </div>
+            </div>
+          </div>
+        `
+      })
+    })
+}
+
+// ======================
+// 🔥 LOAD PENDING
+// ======================
+function loadPending() {
+  fetch("/categories/pending")
+    .then(res => res.json())
+    .then(data => {
+
+      const el = document.getElementById("pending-list")
+      const empty = document.getElementById("empty-pending")
+
+      el.innerHTML = ""
+
+      if (data.length === 0) {
+        empty.classList.remove("d-none")
+        return
+      }
+
+      empty.classList.add("d-none")
+
+      data.forEach(item => {
+        el.innerHTML += `
+          <div class="card mb-3 shadow-sm border">
+            <div class="card-body d-flex justify-content-between align-items-center">
+
+              <div>
+                <strong>${item.name}</strong>
+                <br>
+                <span class="badge bg-warning text-dark mt-1">
+                  ${item.points} poin
+                </span>
+              </div>
+
+              <div class="d-flex gap-2">
+                <button class="btn btn-sm btn-success" onclick="approveCategory('${item._id}')">
+                  Approve
+                </button>
+
+                <button class="btn btn-sm btn-danger" onclick="rejectCategory('${item._id}')">
+                  Reject
+                </button>
+              </div>
+
+            </div>
+          </div>
+        `
+      })
+    })
+}
+
+// ======================
+// 🔥 ADD CATEGORY
+// ======================
+function addCategory() {
+  const name = document.getElementById("category_name").value.trim()
+  const points = parseInt(document.getElementById("category_points").value)
+
+  if (!name) return alert("Nama wajib diisi")
+  if (isNaN(points) || points <= 0) return alert("Point harus lebih dari 0")
+
+  fetch("/categories/add", {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ name, points })
+  })
+  .then(res => res.json())
+  .then(res => {
+
+    alert(res.message)
+
+    // reset form
+    document.getElementById("category_name").value = ""
+    document.getElementById("category_points").value = ""
+
+    // reload tanpa refresh halaman
+    loadPending()
+
+    // tutup modal
+    const modal = bootstrap.Modal.getInstance(document.getElementById('modalAddCategory'))
+    modal.hide()
+  })
+}
+
+// ======================
+// 🔥 APPROVE
+// ======================
+function approveCategory(id) {
+  fetch(`/categories/approve/${id}`, { method: "POST" })
+    .then(res => res.json())
+    .then(res => {
+      alert(res.message)
+      loadCategories()
+      loadPending()
+    })
+}
+
+// ======================
+// 🔥 REJECT
+// ======================
+function rejectCategory(id) {
+  fetch(`/categories/reject/${id}`, { method: "POST" })
+    .then(res => res.json())
+    .then(res => {
+      alert(res.message)
+      loadPending()
+    })
+}
+</script>
+
+{% endblock %}

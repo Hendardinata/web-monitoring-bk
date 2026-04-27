@@ -4,69 +4,54 @@
 <div class="container-fluid py-4">
 
   <!-- HEADER -->
-<div class="card shadow-lg border-0 mb-4">
-  <div class="card-body py-3 px-4">
+  <div class="card shadow-lg border-0 mb-4">
+    <div class="card-body py-3 px-4">
+      <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center">
 
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center">
+        <div>
+          <h4 class="mb-1">Manajemen Kasus</h4>
+          <p class="text-sm text-muted mb-0">Kelola kasus siswa</p>
+        </div>
 
-      <!-- LEFT: TITLE -->
-      <div>
-        <h4 class="mb-1">Manajemen Kasus</h4>
-        <p class="text-sm text-muted mb-0">
-          Kelola kasus siswa
-        </p>
+        <div class="mt-3 mt-md-0">
+          <button class="btn bg-gradient-primary d-flex align-items-center"
+            data-bs-toggle="modal" data-bs-target="#modalAdd">
+            <i class="fas fa-plus me-2"></i>Tambah Kasus
+          </button>
+        </div>
+
       </div>
-
-      <!-- RIGHT: BUTTON -->
-      <div class="mt-3 mt-md-0">
-        <button 
-          class="btn bg-gradient-primary d-flex align-items-center"
-          data-bs-toggle="modal"
-          data-bs-target="#modalAdd"
-        >
-          <i class="fas fa-plus me-2"></i>
-          Tambah Kasus
-        </button>
-      </div>
-
     </div>
-
   </div>
-</div>
 
   <!-- FILTER -->
   <div class="card shadow border-0 mb-3">
     <div class="card-body d-flex gap-2">
-
       <input type="text" id="search" class="form-control" placeholder="Cari siswa...">
-
-        <select id="filter-status" class="form-control">
-          <option value="">Semua Status</option>
-          <option value="open">Open</option>
-          <option value="ongoing">Ongoing</option>
-          <option value="completed">Selesai</option>
-        </select>
-
+      <select id="filter-status" class="form-control">
+        <option value="">Semua Status</option>
+        <option value="open">Open</option>
+        <option value="ongoing">Ongoing</option>
+        <option value="completed">Selesai</option>
+      </select>
     </div>
   </div>
 
   <!-- LIST -->
   <div class="card shadow-lg border-0">
     <div class="card-body">
-
       <div id="case-list" class="timeline"></div>
 
       <div id="empty-state" class="text-center py-5 d-none">
         <i class="fas fa-exclamation-circle fa-2x text-muted mb-3"></i>
         <p class="text-muted">Belum ada data kasus</p>
       </div>
-
     </div>
   </div>
 
 </div>
 
-<!-- MODAL TAMBAH -->
+<!-- MODAL -->
 <div class="modal fade" id="modalAdd">
   <div class="modal-dialog">
     <div class="modal-content">
@@ -78,13 +63,23 @@
 
       <div class="modal-body">
 
+        <!-- SISWA -->
         <div class="mb-3">
           <label>Siswa</label>
           <select id="student_id" class="form-control"></select>
         </div>
 
+        <!-- 🔥 KATEGORI DROPDOWN -->
         <div class="mb-3">
           <label>Kategori</label>
+          <select id="category_select" class="form-control">
+            <option value="">-- Pilih Kategori --</option>
+          </select>
+        </div>
+
+        <!-- 🔥 CUSTOM INPUT -->
+        <div class="mb-3 d-none" id="custom-category-box">
+          <label>Kategori Baru</label>
           <input type="text" id="category_name" class="form-control" placeholder="Contoh: Bolos / Merokok">
         </div>
 
@@ -93,6 +88,7 @@
           <textarea id="description" class="form-control"></textarea>
         </div>
 
+        <!-- 🔥 POINT AUTO -->
         <div class="mb-3">
           <label>Poin</label>
           <input type="number" id="points" class="form-control">
@@ -144,6 +140,57 @@ function loadStudents() {
       })
     })
 }
+
+// =====================
+// 🔥 LOAD CATEGORY
+// =====================
+function loadCategories() {
+  fetch("/categories/all")
+    .then(res => res.json())
+    .then(data => {
+
+      const select = document.getElementById("category_select")
+
+      select.innerHTML = `
+        <option value="">-- Pilih Kategori --</option>
+        <option value="custom">+ Tambah Kategori Baru</option>
+      `
+
+      data.forEach(c => {
+        select.innerHTML += `
+          <option value="${c.name}" data-points="${c.points}">
+            ${c.name} (${c.points} poin)
+          </option>
+        `
+      })
+    })
+}
+
+// =====================
+// 🔥 HANDLE CATEGORY CHANGE
+// =====================
+document.addEventListener("change", function(e) {
+  if (e.target.id === "category_select") {
+
+    const selected = e.target.value
+    const selectedOption = e.target.options[e.target.selectedIndex]
+
+    const pointInput = document.getElementById("points")
+    const customBox = document.getElementById("custom-category-box")
+
+    if (selected === "custom") {
+      customBox.classList.remove("d-none")
+      pointInput.value = ""
+      pointInput.readOnly = false
+    } else {
+      customBox.classList.add("d-none")
+
+      const points = parseInt(selectedOption.getAttribute("data-points")) || 0
+      pointInput.value = points
+      pointInput.readOnly = true
+    }
+  }
+})
 
 // =====================
 // 🔥 LOAD CASES
@@ -215,14 +262,10 @@ function filterData() {
   const status = document.getElementById("filter-status").value.toLowerCase().trim()
 
   const filtered = rawData.filter(c => {
-
     const name = (c.student_name || "").toLowerCase()
-    const caseStatus = (c.status || "").toLowerCase().trim()
+    const caseStatus = (c.status || "").toLowerCase()
 
-    const matchName = name.includes(keyword)
-    const matchStatus = status ? (caseStatus === status) : true
-
-    return matchName && matchStatus
+    return name.includes(keyword) && (!status || caseStatus === status)
   })
 
   renderCases(filtered)
@@ -233,9 +276,13 @@ function filterData() {
 // =====================
 function createCase() {
 
+  const categorySelect = document.getElementById("category_select").value
+
   const data = {
     student_id: document.getElementById("student_id").value,
-    category_name: document.getElementById("category_name").value,
+    category_name: categorySelect === "custom"
+      ? document.getElementById("category_name").value
+      : categorySelect,
     description: document.getElementById("description").value,
     points: parseInt(document.getElementById("points").value)
   }
@@ -252,6 +299,7 @@ function createCase() {
 // INIT
 // =====================
 loadStudents()
+loadCategories()
 loadCases()
 
 </script>
@@ -261,7 +309,6 @@ loadCases()
   position: relative;
   padding-left: 20px;
 }
-
 .timeline::before {
   content: "";
   position: absolute;
@@ -271,12 +318,10 @@ loadCases()
   height: 100%;
   background: #dee2e6;
 }
-
 .timeline-item {
   position: relative;
   margin-bottom: 20px;
 }
-
 .timeline-item::before {
   content: "";
   position: absolute;
@@ -287,7 +332,6 @@ loadCases()
   border-radius: 50%;
   background: #f5365c;
 }
-
 .timeline-card {
   margin-left: 20px;
   padding: 14px;
@@ -295,7 +339,6 @@ loadCases()
   background: #f8f9fa;
   transition: 0.2s;
 }
-
 .timeline-card:hover {
   transform: translateY(-3px);
   box-shadow: 0 6px 14px rgba(0,0,0,0.08);
