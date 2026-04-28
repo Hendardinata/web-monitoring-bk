@@ -109,10 +109,38 @@ def get_top_students():
     db = get_db()
 
     students = list(
-        db.students.find().sort("total_points", -1).limit(5)
+        db.students.find().sort("priority_score", -1).limit(10)
     )
 
     for s in students:
         s["_id"] = str(s["_id"])
 
     return students
+
+def get_ml_distribution():
+    db = get_db()
+
+    pipeline = [
+        {
+            "$group": {
+                "_id": "$risk_level_ml",
+                "count": {"$sum": 1}
+            }
+        }
+    ]
+
+    data = list(db.students.aggregate(pipeline))
+
+    return {
+        "labels": [d["_id"] or "Aman" for d in data],
+        "values": [d["count"] for d in data]
+    }
+    
+def get_anomaly_count():
+    db = get_db()
+
+    count = db.students.count_documents({
+        "is_anomaly": True
+    })
+
+    return count

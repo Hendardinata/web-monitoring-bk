@@ -33,4 +33,7 @@ def create_app():
     from app.routes.document_routes import document_bp
     app.register_blueprint(document_bp)
     
+    from app.routes.ml_routes import ml_bp
+    app.register_blueprint(ml_bp)
+    
     return app
