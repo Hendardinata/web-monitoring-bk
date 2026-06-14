@@ -1,160 +1,191 @@
-from app.utils.db import get_db
-from sklearn.preprocessing import StandardScaler
-from sklearn.cluster import KMeans, DBSCAN
-from datetime import datetime
 import numpy as np
-from app.services.recommendation_service import run_recommendation
-from app.services.behavior_service import analyze_behavior
+from datetime import datetime, timedelta
+from sklearn.cluster import KMeans, DBSCAN
+from sklearn.preprocessing import StandardScaler
+from bson import ObjectId
+from app.utils.db import get_db
 
 
-# ======================
-# 🔥 RULE SOURCE OF TRUTH
-# ======================
-def sync_rule(points):
-    if points <= 20:
-        return "Aman"
-    elif points <= 50:
-        return "Perhatian"
-    elif points <= 100:
-        return "Risiko Tinggi"
-    else:
-        return "Kasus Khusus"
+# =========================
+# CONFIG
+# =========================
+KMEANS_K = 3
+DBSCAN_EPS = 1.8
+DBSCAN_MIN_SAMPLES = 4
 
 
-# ======================
-# FEATURE ENGINEERING
-# ======================
-def build_features():
+# =========================
+# FEATURE EXTRACTION
+# =========================
+def extract_features():
     db = get_db()
+
     students = list(db.students.find())
+    logs = list(db.point_logs.find())
 
-    X, ids, raw_points = [], [], []
+    now = datetime.utcnow()
+    last_7d = now - timedelta(days=7)
+    last_30d = now - timedelta(days=30)
 
-    for s in students:
-        total_points = int(s.get("total_points", 0) or 0)
-        total_cases = int(s.get("total_cases", 0) or 0)
-        total_counseling = int(s.get("total_counseling", 0) or 0)
+    # 🔥 GROUP LOG BY STUDENT (OPTIMIZED)
+    log_map = {}
+    for l in logs:
+        sid = l["student_id"]
+        log_map.setdefault(sid, []).append(l)
 
-        avg_points = total_points / total_cases if total_cases else 0
+    X = []
+    mapping = {}
 
-        recovery_score = total_counseling / (total_cases + 1)
-        effective_points = total_points * (1 - recovery_score)
+    for i, s in enumerate(students):
+        sid = s["_id"]
+        student_logs = log_map.get(sid, [])
 
-        X.append([effective_points, avg_points, recovery_score])
-        ids.append(s["_id"])
-        raw_points.append(total_points)
-
-    return ids, X, raw_points
-
-
-def normalize(X):
-    scaler = StandardScaler()
-    return scaler.fit_transform(X)
-
-
-def run_kmeans(X):
-    model = KMeans(n_clusters=3, random_state=42, n_init=10)
-    labels = model.fit_predict(X)
-    return model, labels
-
-
-def run_dbscan(X):
-    model = DBSCAN(eps=2.2, min_samples=2)
-    labels = model.fit_predict(X)
-    return labels
-
-
-def map_clusters(X_scaled, labels):
-    cluster_scores = {}
-
-    for i, label in enumerate(labels):
-        cluster_scores.setdefault(label, []).append(X_scaled[i][0])
-
-    avg_scores = {k: np.mean(v) for k, v in cluster_scores.items()}
-    sorted_clusters = sorted(avg_scores, key=avg_scores.get)
-
-    return {
-        sorted_clusters[0]: "Aman",
-        sorted_clusters[1]: "Waspada",
-        sorted_clusters[2]: "Bahaya"
-    }
-
-
-# ======================
-# MAIN EXECUTOR (FIXED TOTAL)
-# ======================
-def run_full_ml():
-    db = get_db()
-
-    # 🔥 1. BEHAVIOR HARUS DULUAN
-    analyze_behavior()
-
-    ids, X, raw_points = build_features()
-
-    if len(X) < 3:
-        return {"error": "Data siswa belum cukup"}
-
-    if len(set(tuple(x) for x in X)) == 1:
-        return {"error": "Data terlalu homogen"}
-
-    X_scaled = normalize(X)
-
-    kmeans_model, kmeans_labels = run_kmeans(X_scaled)
-    dbscan_labels = run_dbscan(X_scaled)
-
-    risk_map = map_clusters(X_scaled, kmeans_labels)
-
-    updated = 0
-    anomaly_count = 0
-
-    for i, student_id in enumerate(ids):
-        cluster_id = int(kmeans_labels[i])
-        risk_ml = str(risk_map.get(cluster_id, "Aman"))
-        is_anomaly = bool(dbscan_labels[i] == -1)
-
-        total_points = raw_points[i]
-
-        # ======================
-        # 🔥 RULE (SOURCE OF TRUTH)
-        # ======================
-        rule_risk = sync_rule(total_points)
-
-        # ======================
-        # 🔥 OVERRIDE ML LOGIC
-        # ======================
-        if total_points <= 20:
-            risk_ml = "Aman"
-            is_anomaly = False
-        elif total_points <= 40 and risk_ml == "Bahaya":
-            risk_ml = "Waspada"
-
-        if is_anomaly:
-            risk_ml = "Bahaya"
-            anomaly_count += 1
-
-        # ======================
-        # 🔥 SAVE FINAL (FIX UTAMA)
-        # ======================
-        db.students.update_one(
-            {"_id": student_id},
-            {
-                "$set": {
-                    "cluster_id": cluster_id,
-                    "risk_level_ml": risk_ml,
-                    "risk_level": rule_risk,  # 🔥 FIX UTAMA
-                    "is_anomaly": is_anomaly,
-                    "ml_last_updated": datetime.utcnow()
-                }
-            }
+        recent_7d = sum(
+            l["points"] for l in student_logs if l["date"] >= last_7d
         )
 
-        updated += 1
+        recent_30d = sum(
+            l["points"] for l in student_logs if l["date"] >= last_30d
+        )
 
-    # 🔥 2. DECISION TERAKHIR
-    run_recommendation()
+        active_cases = db.cases.count_documents({
+            "student_id": sid,
+            "status": {"$in": ["open", "ongoing"]}
+        })
+
+        ongoing_counseling = db.counselings.count_documents({
+            "student_id": sid,
+            "status": "ongoing"
+        })
+
+        X.append([
+            float(s.get("total_points", 0)),
+            float(recent_7d),
+            float(recent_30d),
+            float(active_cases),
+            float(ongoing_counseling)
+        ])
+
+        mapping[i] = str(sid)
+
+    return np.array(X), mapping
+
+
+# =========================
+# ANOMALY OVERRIDE (DOMAIN LOGIC)
+# =========================
+def apply_override(student, anomaly, features):
+    total_points = student.get("total_points", 0)
+    recent_30d = features[2]
+    active_cases = features[3]
+
+    # 🔥 LOW RISK FILTER
+    if total_points <= 20 and recent_30d <= 10 and active_cases == 0:
+        return False
+
+    # 🔥 NO ACTIVITY
+    if recent_30d == 0:
+        return False
+
+    return anomaly
+
+
+# =========================
+# CLUSTER INTERPRETATION
+# =========================
+def build_cluster_rank(centroids):
+    scores = []
+
+    for idx, c in enumerate(centroids):
+        # 🔥 WEIGHTED SCORE (DOMAIN-AWARE)
+        score = (
+            c[0] * 1.0 +   # total points
+            c[1] * 1.5 +   # 7d activity
+            c[2] * 2.0 +   # 30d activity
+            c[3] * 3.0 +   # cases
+            c[4] * 3.0     # counseling
+        )
+        scores.append((idx, score))
+
+    # sort ascending (low risk → high risk)
+    scores.sort(key=lambda x: x[1])
 
     return {
-        "message": "ML berhasil dijalankan",
-        "updated": updated,
-        "anomaly_detected": anomaly_count
+        scores[0][0]: "Aman",
+        scores[1][0]: "Perhatian",
+        scores[2][0]: "Risiko Tinggi"
     }
+
+
+# =========================
+# MAIN ML PIPELINE
+# =========================
+def run_clustering():
+    db = get_db()
+
+    X, mapping = extract_features()
+
+    if len(X) < 3:
+        return []
+
+    # =========================
+    # SCALING
+    # =========================
+    scaler = StandardScaler()
+    X_scaled = scaler.fit_transform(X)
+
+    # =========================
+    # KMEANS
+    # =========================
+    kmeans = KMeans(n_clusters=KMEANS_K, random_state=42, n_init=10)
+    k_labels = kmeans.fit_predict(X_scaled)
+
+    cluster_rank = build_cluster_rank(kmeans.cluster_centers_)
+
+    # =========================
+    # DBSCAN
+    # =========================
+    dbscan = DBSCAN(eps=DBSCAN_EPS, min_samples=DBSCAN_MIN_SAMPLES)
+    d_labels = dbscan.fit_predict(X_scaled)
+
+    results = []
+
+    # =========================
+    # LOOP STUDENTS
+    # =========================
+    for i in range(len(X)):
+        sid = mapping[i]
+        student = db.students.find_one({"_id": ObjectId(sid)})
+
+        if not student:
+            continue
+
+        # 🔥 SAFE TYPE CONVERSION
+        raw_anomaly = bool(d_labels[i] == -1)
+        anomaly = apply_override(student, raw_anomaly, X[i])
+
+        risk = cluster_rank[int(k_labels[i])]
+
+        # =========================
+        # SAVE ML RESULT (NO OVERRIDE BUSINESS LOGIC)
+        # =========================
+        db.students.update_one(
+            {"_id": ObjectId(sid)},
+            {"$set": {
+                "ml_risk": risk,
+                "ml_anomaly": anomaly,
+                "ml_cluster": int(k_labels[i])
+            }}
+        )
+
+        results.append({
+            "student_id": sid,
+            "name": student.get("name"),
+            "class": student.get("class"),
+            "points": student.get("total_points", 0),
+            "risk_level": student.get("risk_level"),  # 🔥 ORIGINAL
+            "ml_risk": risk,
+            "anomaly": anomaly
+        })
+
+    return results

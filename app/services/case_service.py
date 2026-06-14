@@ -2,6 +2,7 @@ from bson import ObjectId
 from app.utils.db import get_db
 from app.models.case_model import case_schema
 from app.services.point_service import update_points
+from datetime import datetime
 
 def create_case(data):
     db = get_db()
@@ -23,6 +24,7 @@ def create_case(data):
         if not add_pending:
             db.pending_categories.insert_one({
                 "name": category_name,
+                "points": int(data.get("points", 0)),
                 "status": "pending"
             })
 
@@ -44,7 +46,8 @@ def create_case(data):
         "custom_category": custom_category,
         "description": data.get("description"),
         "points": points,
-        "status": "open"
+        "status": "open",
+        "date": datetime.utcnow()
     }
 
     result = db.cases.insert_one(case)

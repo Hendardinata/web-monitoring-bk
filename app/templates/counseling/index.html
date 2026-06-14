@@ -1,350 +1,619 @@
 {% extends "layout.html" %}
 
 {% block content %}
-<div class="container-fluid py-4">
+<!-- PREMIUM DESIGN - Manajemen Konseling (Selaras dengan Category & Student) -->
+<style>
+    /* Premium Color System - SAMA DENGAN CATEGORY & STUDENT */
+    :root {
+        --primary: #4f46e5;
+        --primary-dark: #4338ca;
+        --primary-light: #818cf8;
+        --secondary: #64748b;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --info: #3b82f6;
+        --gradient-primary: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        --gradient-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        --gradient-warning: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        --gradient-danger: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        --gradient-info: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        --glass-white: rgba(255, 255, 255, 0.98);
+        --card-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.02);
+        --card-hover: 0 25px 40px -12px rgba(0, 0, 0, 0.15);
+        --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
 
-<div class="card shadow-lg border-0 mb-4">
-  <div class="card-body py-3 px-4">
+    body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #f0f2f5 100%);
+    }
 
-    <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center">
+    /* Modern Card Base */
+    .card-premium {
+        background: var(--glass-white);
+        backdrop-filter: blur(0px);
+        border-radius: 32px;
+        border: 1px solid rgba(255,255,255,0.5);
+        box-shadow: var(--card-shadow);
+        transition: var(--transition-smooth);
+        overflow: hidden;
+    }
 
-      <!-- LEFT: TITLE -->
-      <div>
-        <h4 class="mb-1">Manajemen Konseling</h4>
-        <p class="text-sm text-muted mb-0">
-          Kelola sesi konseling siswa
-        </p>
-      </div>
+    .card-premium:hover {
+        box-shadow: var(--card-hover);
+    }
 
-      <!-- RIGHT: BUTTON -->
-      <div class="mt-3 mt-md-0">
-        <button 
-          class="btn bg-gradient-primary d-flex align-items-center"
-          data-bs-toggle="modal"
-          data-bs-target="#modalAdd"
-        >
-          <i class="fas fa-plus me-2"></i>
-          Tambah Konseling
-        </button>
-      </div>
+    /* Header Premium - SAMA DENGAN CATEGORY */
+    .header-premium {
+        background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        border-radius: 32px;
+        padding: 2rem 2rem;
+        position: relative;
+        overflow: hidden;
+    }
 
+    .header-premium::before {
+        content: '';
+        position: absolute;
+        top: -30%;
+        right: -10%;
+        width: 300px;
+        height: 300px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .header-premium::after {
+        content: '';
+        position: absolute;
+        bottom: -20%;
+        left: -5%;
+        width: 200px;
+        height: 200px;
+        background: rgba(255,255,255,0.08);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    /* Button Primary Premium */
+    .btn-premium-primary {
+        background: white;
+        color: #4f46e5;
+        border: none;
+        border-radius: 60px;
+        padding: 0.75rem 1.8rem;
+        font-weight: 700;
+        font-size: 0.9rem;
+        transition: var(--transition-smooth);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    .btn-premium-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        background: white;
+        color: #4338ca;
+    }
+
+    /* Stats Badge */
+    .stats-badge {
+        background: rgba(255,255,255,0.2);
+        backdrop-filter: blur(10px);
+        border-radius: 40px;
+        padding: 0.3rem 1rem;
+        color: white;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+
+    /* Icon Circle */
+    .icon-circle {
+        width: 48px;
+        height: 48px;
+        background: linear-gradient(135deg, rgba(79,70,229,0.1) 0%, rgba(124,58,237,0.1) 100%);
+        border-radius: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Filter Section */
+    .filter-premium {
+        background: white;
+        border-radius: 20px;
+        padding: 0.5rem;
+        border: 1px solid #e2e8f0;
+    }
+
+    .select-premium {
+        border-radius: 16px;
+        border: 1px solid #e2e8f0;
+        padding: 0.6rem 1rem;
+        font-size: 0.85rem;
+        transition: var(--transition-smooth);
+        background: white;
+    }
+    .select-premium:focus {
+        border-color: #4f46e5;
+        box-shadow: 0 0 0 3px rgba(79,70,229,0.1);
+        outline: none;
+    }
+
+    /* Timeline Premium */
+    .timeline-premium {
+        position: relative;
+        padding-left: 28px;
+    }
+
+    .timeline-premium::before {
+        content: "";
+        position: absolute;
+        left: 8px;
+        top: 0;
+        width: 2px;
+        height: 100%;
+        background: linear-gradient(180deg, #4f46e5 0%, #c7d2fe 100%);
+        border-radius: 2px;
+    }
+
+    .timeline-item-premium {
+        position: relative;
+        margin-bottom: 24px;
+    }
+
+    .timeline-item-premium::before {
+        content: "";
+        position: absolute;
+        left: -20px;
+        top: 20px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--gradient-primary);
+        border: 2px solid white;
+        box-shadow: 0 2px 6px rgba(79,70,229,0.3);
+        z-index: 2;
+    }
+
+    .timeline-card-premium {
+        margin-left: 0;
+        padding: 1.25rem;
+        border-radius: 24px;
+        background: white;
+        transition: var(--transition-smooth);
+        border: 1px solid #f0f2f5;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .timeline-card-premium::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 3px;
+        background: var(--gradient-primary);
+        transform: scaleX(0);
+        transition: transform 0.3s ease;
+    }
+
+    .timeline-card-premium:hover::before {
+        transform: scaleX(1);
+    }
+
+    .timeline-card-premium:hover {
+        transform: translateX(6px);
+        border-color: #e0e7ff;
+        box-shadow: 0 12px 24px -12px rgba(79,70,229,0.15);
+    }
+
+    /* Badge Status Premium */
+    .badge-status-ongoing {
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        color: #92400e;
+        padding: 5px 14px;
+        border-radius: 40px;
+        font-weight: 600;
+        font-size: 0.7rem;
+    }
+    .badge-status-completed {
+        background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+        color: #065f46;
+        padding: 5px 14px;
+        border-radius: 40px;
+        font-weight: 600;
+        font-size: 0.7rem;
+    }
+    .badge-status-canceled {
+        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+        color: #991b1b;
+        padding: 5px 14px;
+        border-radius: 40px;
+        font-weight: 600;
+        font-size: 0.7rem;
+    }
+
+    /* Badge Point */
+    .badge-point-premium {
+        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+        color: #b91c1c;
+        padding: 5px 14px;
+        border-radius: 40px;
+        font-weight: 700;
+        font-size: 0.7rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    /* Button Actions */
+    .btn-complete {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        border: none;
+        border-radius: 40px;
+        padding: 0.45rem 1.2rem;
+        color: white;
+        font-weight: 600;
+        font-size: 0.75rem;
+        transition: var(--transition-smooth);
+    }
+    .btn-complete:hover {
+        transform: scale(0.96);
+        box-shadow: 0 6px 14px rgba(16,185,129,0.3);
+    }
+    .btn-cancel-premium {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        border: none;
+        border-radius: 40px;
+        padding: 0.45rem 1.2rem;
+        color: white;
+        font-weight: 600;
+        font-size: 0.75rem;
+        transition: var(--transition-smooth);
+    }
+    .btn-cancel-premium:hover {
+        transform: scale(0.96);
+        box-shadow: 0 6px 14px rgba(239,68,68,0.3);
+    }
+
+    /* Modal Premium */
+    .modal-premium .modal-content {
+        border-radius: 40px;
+        border: none;
+        box-shadow: 0 40px 60px -20px rgba(0,0,0,0.3);
+    }
+
+    .input-premium, .select-premium-modal {
+        border-radius: 20px;
+        border: 2px solid #e2e8f0;
+        padding: 0.8rem 1rem;
+        transition: var(--transition-smooth);
+        font-size: 0.9rem;
+        width: 100%;
+    }
+    .input-premium:focus, .select-premium-modal:focus {
+        border-color: #4f46e5;
+        box-shadow: 0 0 0 4px rgba(79,70,229,0.1);
+        outline: none;
+    }
+    textarea.input-premium {
+        resize: vertical;
+        min-height: 80px;
+    }
+
+    /* Empty State Premium */
+    .empty-premium {
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        border-radius: 48px;
+        padding: 3rem;
+        text-align: center;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .fade-in-up {
+        animation: fadeInUp 0.5s ease-out;
+    }
+
+    /* Small text utility */
+    .text-small {
+        font-size: 0.7rem;
+    }
+</style>
+
+<div class="container-fluid py-4 px-3 px-lg-5">
+
+    <!-- HEADER PREMIUM - SAMA DENGAN CATEGORY & STUDENT -->
+    <div class="header-premium mb-5 fade-in-up">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center">
+            <div class="text-white mb-3 mb-md-0">
+                <div class="d-flex align-items-center gap-3 mb-2">
+                    <i class="fas fa-hand-holding-heart fa-2x"></i>
+                    <div>
+                        <h2 class="fw-bold mb-0" style="letter-spacing: -0.02em;">Manajemen Konseling</h2>
+                        <p class="text-white-50 mb-0 small">Kelola sesi konseling & bimbingan siswa</p>
+                    </div>
+                </div>
+            </div>
+            <button class="btn-premium-primary" data-bs-toggle="modal" data-bs-target="#modalAdd">
+                <i class="fas fa-plus-circle me-2"></i>Tambah Konseling
+            </button>
+        </div>
+        <div class="row mt-4 g-3">
+            <div class="col-auto">
+                <div class="stats-badge">
+                    <i class="fas fa-calendar-check me-1"></i> Total Sesi: <span id="stat-total">0</span>
+                </div>
+            </div>
+            <div class="col-auto">
+                <div class="stats-badge">
+                    <i class="fas fa-spinner me-1"></i> Ongoing: <span id="stat-ongoing">0</span>
+                </div>
+            </div>
+            <div class="col-auto">
+                <div class="stats-badge">
+                    <i class="fas fa-check-circle me-1"></i> Selesai: <span id="stat-completed">0</span>
+                </div>
+            </div>
+        </div>
     </div>
 
-  </div>
-</div>
-
-
-<!-- 🔥 FILTER -->
-<div class="card shadow border-0 mb-3">
-  <div class="card-body d-flex gap-2">
-
-    <!-- FILTER SISWA -->
-    <select id="filter-student" class="form-control">
-      <option value="">Semua Siswa</option>
-    </select>
-
-    <!-- FILTER STATUS -->
-    <select id="filter-status" class="form-control">
-      <option value="">Semua Status</option>
-      <option value="ongoing">Ongoing</option>
-      <option value="completed">Selesai</option>
-      <option value="canceled">Dibatalkan</option>
-    </select>
-
-  </div>
-</div>
-
-<!-- 🔥 LIST -->
-<div class="card shadow-lg border-0">
-  <div class="card-body">
-
-    <div id="counseling-list" class="timeline"></div>
-
-    <div id="empty-state" class="text-center py-5 d-none">
-      <i class="fas fa-user-md fa-2x text-muted mb-3"></i>
-      <p class="text-muted">Belum ada data konseling</p>
+    <!-- FILTER SECTION PREMIUM -->
+    <div class="card-premium mb-4 fade-in-up" style="animation-delay: 0.05s;">
+        <div class="px-4 py-3">
+            <div class="d-flex flex-column flex-lg-row gap-3 align-items-lg-center">
+                <div class="d-flex align-items-center gap-2">
+                    <i class="fas fa-filter text-primary"></i>
+                    <span class="fw-semibold small">Filter Data</span>
+                </div>
+                <div class="flex-grow-1 d-flex flex-column flex-sm-row gap-3">
+                    <select id="filter-student" class="form-control select-premium">
+                        <option value="">Semua Siswa</option>
+                    </select>
+                    <select id="filter-status" class="form-control select-premium">
+                        <option value="">Semua Status</option>
+                        <option value="ongoing">Ongoing</option>
+                        <option value="completed">Selesai</option>
+                        <option value="canceled">Dibatalkan</option>
+                    </select>
+                </div>
+            </div>
+        </div>
     </div>
 
-  </div>
-</div>
-
-</div>
-
-
-<!-- 🔥 MODAL -->
-<div class="modal fade" id="modalAdd">
-  <div class="modal-dialog">
-    <div class="modal-content">
-
-      <!-- HEADER -->
-      <div class="modal-header">
-        <h5 class="modal-title">Tambah Konseling</h5>
-        <button class="btn-close" data-bs-dismiss="modal"></button>
-      </div>
-
-      <!-- BODY -->
-      <div class="modal-body">
-
-        <!-- 🔥 PILIH SISWA -->
-        <div class="mb-3">
-          <label class="form-label">Pilih Siswa</label>
-          <select id="student_id" class="form-control"></select>
+    <!-- COUNSELING LIST PREMIUM -->
+    <div class="card-premium fade-in-up" style="animation-delay: 0.1s;">
+        <div class="px-4 pt-4 pb-2">
+            <div class="d-flex align-items-center gap-2">
+                <div class="icon-circle">
+                    <i class="fas fa-list-ul text-primary" style="font-size: 1.3rem;"></i>
+                </div>
+                <div>
+                    <h5 class="fw-bold mb-0">Daftar Sesi Konseling</h5>
+                    <p class="text-muted small mb-0">Riwayat dan monitoring sesi konseling siswa</p>
+                </div>
+            </div>
         </div>
-
-        <!-- 🔥 TIPE -->
-        <div class="mb-3">
-          <label class="form-label">Tipe Konseling</label>
-          <select id="type" class="form-control">
-            <option value="case">Dengan Kasus</option>
-            <option value="general">Tanpa Kasus</option>
-          </select>
+        <div class="card-body px-4 pt-2 pb-4">
+            <div id="counseling-list" class="timeline-premium"></div>
+            <div id="empty-state" class="text-center py-5 d-none">
+                <div class="empty-premium d-inline-block px-5 py-4">
+                    <i class="fas fa-calendar-times fa-3x text-muted opacity-25 mb-3"></i>
+                    <h6 class="fw-semibold mb-1">Belum Ada Data Konseling</h6>
+                    <p class="text-muted small mb-0">Klik "Tambah Konseling" untuk memulai sesi baru</p>
+                </div>
+            </div>
         </div>
-
-        <!-- 🔥 KASUS -->
-        <div class="mb-3" id="case-container">
-          <label class="form-label">Pilih Kasus</label>
-          <select id="case_id" class="form-control">
-            <option value="">-- Pilih Kasus --</option>
-          </select>
-          <small class="text-muted">Hanya kasus yang masih aktif</small>
-        </div>
-
-        <!-- 🔥 POINT -->
-        <div class="mb-3">
-          <label class="form-label">Pengurangan Poin</label>
-          <input 
-            type="number" 
-            id="points" 
-            class="form-control" 
-            placeholder="Masukkan jumlah poin"
-            oninput="handlePointInput()"
-          >
-          <small id="point-info" class="text-muted">
-            * Akan divalidasi sesuai aturan sistem
-          </small>
-        </div>
-
-        <!-- 🔥 DEADLINE -->
-        <div class="mb-3">
-          <label class="form-label">Batas Tanggal</label>
-          <input 
-            type="date" 
-            id="deadline" 
-            class="form-control"
-            min="{{ today }}"
-          >
-          <small class="text-muted">
-            Jika melewati tanggal ini, konseling otomatis dibatalkan
-          </small>
-        </div>
-
-        <!-- 🔥 CATATAN -->
-        <div class="mb-3">
-          <label class="form-label">Catatan</label>
-          <textarea id="notes" class="form-control"></textarea>
-        </div>
-
-        <!-- 🔥 TINDAK LANJUT -->
-        <div class="mb-3">
-          <label class="form-label">Tindak Lanjut</label>
-          <textarea id="follow_up" class="form-control"></textarea>
-        </div>
-
-      </div>
-
-      <!-- FOOTER -->
-      <div class="modal-footer">
-        <button class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-        <button class="btn bg-gradient-primary" onclick="createCounseling()">Simpan</button>
-      </div>
-
     </div>
-  </div>
 </div>
 
-
-<!-- 🔥 TEMPLATE (UNTUK JS RENDER) -->
-<template id="counseling-item-template">
-  <div class="timeline-item">
-    <div class="timeline-card">
-
-      <div class="d-flex justify-content-between align-items-center">
-
-        <strong class="student-name"></strong>
-
-        <div class="d-flex align-items-center gap-2">
-
-          <!-- STATUS -->
-          <span class="badge status-badge"></span>
-
-          <!-- POINT BADGE -->
-          <span class="badge bg-danger point-badge"></span>
-
+<!-- MODAL ADD COUNSELING PREMIUM -->
+<div class="modal fade" id="modalAdd" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content modal-premium">
+            <div class="modal-header border-0 pt-4 px-4">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="icon-circle">
+                        <i class="fas fa-plus-circle text-primary"></i>
+                    </div>
+                    <h5 class="modal-title fw-bold">Tambah Sesi Konseling</h5>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body px-4 pb-3">
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold small text-secondary">Pilih Siswa <span class="text-danger">*</span></label>
+                        <select id="student_id" class="form-control select-premium-modal"></select>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold small text-secondary">Tipe Konseling <span class="text-danger">*</span></label>
+                        <select id="type" class="form-control select-premium-modal">
+                            <option value="case">Dengan Kasus</option>
+                            <option value="general">Tanpa Kasus (Umum)</option>
+                        </select>
+                    </div>
+                    <div class="col-12" id="case-container">
+                        <label class="form-label fw-semibold small text-secondary">Pilih Kasus</label>
+                        <select id="case_id" class="form-control select-premium-modal">
+                            <option value="">-- Pilih Kasus --</option>
+                        </select>
+                        <small class="text-muted text-small">Hanya kasus yang masih aktif (open/ongoing)</small>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold small text-secondary">Pengurangan Poin</label>
+                        <input type="number" id="points" class="form-control input-premium" placeholder="Masukkan jumlah poin" oninput="handlePointInput()">
+                        <small id="point-info" class="text-muted text-small">* Akan divalidasi sesuai aturan sistem</small>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold small text-secondary">Batas Tanggal</label>
+                        <input type="date" id="deadline" class="form-control input-premium" min="{{ today }}">
+                        <small class="text-muted text-small">Jika melewati deadline, otomatis dibatalkan</small>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-semibold small text-secondary">Catatan Konseling</label>
+                        <textarea id="notes" class="form-control input-premium" rows="2" placeholder="Catatan selama sesi konseling..."></textarea>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-semibold small text-secondary">Tindak Lanjut</label>
+                        <textarea id="follow_up" class="form-control input-premium" rows="2" placeholder="Rencana tindak lanjut setelah konseling..."></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0 pb-4 px-4 gap-2">
+                <button class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
+                <button class="btn btn-premium-primary px-4" onclick="createCounseling()" id="submitCounselingBtn">
+                    <i class="fas fa-save me-2"></i>Simpan Sesi
+                </button>
+            </div>
         </div>
-
-      </div>
-
-      <p class="text-sm mt-2 notes"></p>
-      <small class="text-muted follow-up"></small>
-
-      <!-- DEADLINE -->
-      <div class="mt-1">
-        <small class="text-warning deadline-text"></small>
-      </div>
-
-      <!-- ACTION BUTTON -->
-      <div class="mt-2 action-buttons"></div>
-
     </div>
-  </div>
-</template>
+</div>
 
 <script>
-
+// ========== SEMUA FUNGSI ASLI DIJAGA ==========
 let rawData = []
 let currentMaxPoint = 0
 
 const urlParams = new URLSearchParams(window.location.search)
 const selectedStudentId = urlParams.get("student_id")
 
+function updateStats(data) {
+    const totalSpan = document.getElementById("stat-total")
+    const ongoingSpan = document.getElementById("stat-ongoing")
+    const completedSpan = document.getElementById("stat-completed")
+    
+    if (totalSpan) totalSpan.innerText = data.length
+    if (ongoingSpan) ongoingSpan.innerText = data.filter(c => c.status === "ongoing").length
+    if (completedSpan) completedSpan.innerText = data.filter(c => c.status === "completed").length
+}
+
 // =====================
 // 🔥 LOAD STUDENTS
 // =====================
 function loadStudents() {
-  fetch("/students/")
-    .then(res => res.json())
-    .then(data => {
-
-      const formSelect = document.getElementById("student_id")
-      const filterSelect = document.getElementById("filter-student")
-
-      formSelect.innerHTML = "<option value=''>-- Pilih Siswa --</option>"
-      filterSelect.innerHTML = "<option value=''>Semua Siswa</option>"
-
-      data.forEach(s => {
-        formSelect.innerHTML += `
-          <option value="${s._id}">
-            ${s.name} (${s.class})
-          </option>
-        `
-
-        filterSelect.innerHTML += `
-          <option value="${s._id}">
-            ${s.name}
-          </option>
-        `
-      })
-
-      if (selectedStudentId) {
-        setTimeout(() => {
-          formSelect.value = selectedStudentId
-          handleStudentChange(selectedStudentId)
-        }, 100)
-      }
-    })
+    fetch("/students/")
+        .then(res => res.json())
+        .then(data => {
+            const formSelect = document.getElementById("student_id")
+            const filterSelect = document.getElementById("filter-student")
+            
+            formSelect.innerHTML = "<option value=''>-- Pilih Siswa --</option>"
+            filterSelect.innerHTML = "<option value=''>Semua Siswa</option>"
+            
+            data.forEach(s => {
+                formSelect.innerHTML += `<option value="${s._id}">${s.name} (${s.class || '-'})</option>`
+                filterSelect.innerHTML += `<option value="${s._id}">${s.name}</option>`
+            })
+            
+            if (selectedStudentId) {
+                setTimeout(() => {
+                    formSelect.value = selectedStudentId
+                    handleStudentChange(selectedStudentId)
+                }, 100)
+            }
+        })
 }
 
 // =====================
 // 🔥 LOAD COUNSELING
 // =====================
 function loadData() {
-  fetch("/counseling/")
-    .then(res => res.json())
-    .then(data => {
-      rawData = data
-      renderData(data)
-    })
+    fetch("/counseling/")
+        .then(res => res.json())
+        .then(data => {
+            rawData = data
+            updateStats(data)
+            renderData(data)
+        })
 }
 
 // =====================
-// 🔥 RENDER
+// 🔥 RENDER PREMIUM
 // =====================
 function renderData(data) {
-
-  const el = document.getElementById("counseling-list")
-  el.innerHTML = ""
-
-  if (data.length === 0) {
-    document.getElementById("empty-state").classList.remove("d-none")
-    return
-  }
-
-  document.getElementById("empty-state").classList.add("d-none")
-
-  const today = new Date().toISOString().slice(0,10)
-
-  data.forEach(c => {
-
-    // =====================
-    // 🔥 AUTO CANCEL (FRONTEND GUARD)
-    // =====================
-    if (c.status === "ongoing" && c.deadline) {
-      if (c.deadline.slice(0,10) < today) {
-        cancel(c._id, true) // silent auto cancel
-      }
+    const el = document.getElementById("counseling-list")
+    el.innerHTML = ""
+    
+    if (!data || data.length === 0) {
+        document.getElementById("empty-state").classList.remove("d-none")
+        return
     }
-
-    let statusClass = "bg-warning"
-    if (c.status === "completed") statusClass = "bg-success"
-    if (c.status === "canceled") statusClass = "bg-danger"
-
-    el.innerHTML += `
-      <div class="timeline-item">
-        <div class="timeline-card">
-
-          <div class="d-flex justify-content-between">
-            <strong>${c.student_name || 'Siswa'}</strong>
-
-            <div class="d-flex align-items-center gap-2">
-
-              ${c.points > 0 ? `
-                <span class="badge bg-danger-subtle text-danger">
-                  -${c.points} poin
-                </span>
-              ` : ''}
-
-              <span class="badge ${statusClass}">
-                ${c.status}
-              </span>
-
+    
+    document.getElementById("empty-state").classList.add("d-none")
+    const today = new Date().toISOString().slice(0,10)
+    
+    data.forEach(c => {
+        // Auto cancel if deadline passed
+        if (c.status === "ongoing" && c.deadline && c.deadline.slice(0,10) < today) {
+            cancel(c._id, true)
+        }
+        
+        let statusClass = "badge-status-ongoing"
+        let statusText = "Ongoing"
+        if (c.status === "completed") {
+            statusClass = "badge-status-completed"
+            statusText = "Selesai"
+        }
+        if (c.status === "canceled") {
+            statusClass = "badge-status-canceled"
+            statusText = "Dibatalkan"
+        }
+        
+        el.innerHTML += `
+            <div class="timeline-item-premium">
+                <div class="timeline-card-premium">
+                    <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-start gap-2">
+                        <div>
+                            <div class="d-flex align-items-center gap-2 mb-1">
+                                <i class="fas fa-user-graduate text-primary" style="font-size: 0.9rem;"></i>
+                                <strong class="fw-bold">${escapeHtml(c.student_name || 'Siswa')}</strong>
+                            </div>
+                            ${c.notes ? `<p class="text-muted small mb-2">📝 ${escapeHtml(c.notes.substring(0, 100))}${c.notes.length > 100 ? '...' : ''}</p>` : ''}
+                            ${c.follow_up ? `<small class="text-muted d-block mb-2"><i class="fas fa-clipboard-list me-1"></i> Tindak Lanjut: ${escapeHtml(c.follow_up.substring(0, 80))}${c.follow_up.length > 80 ? '...' : ''}</small>` : ''}
+                            ${c.deadline ? `<small class="text-warning d-flex align-items-center gap-1"><i class="fas fa-calendar-alt"></i> Deadline: ${c.deadline.slice(0,10)}</small>` : ''}
+                        </div>
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            ${c.points > 0 ? `<span class="badge-point-premium"><i class="fas fa-minus-circle"></i> -${c.points} Poin</span>` : ''}
+                            <span class="${statusClass}">${statusText}</span>
+                        </div>
+                    </div>
+                    ${c.status === "ongoing" ? `
+                        <div class="mt-3 d-flex gap-2">
+                            <button class="btn-complete" onclick="complete('${c._id}')">
+                                <i class="fas fa-check-circle me-1"></i> Selesai
+                            </button>
+                            <button class="btn-cancel-premium" onclick="cancel('${c._id}')">
+                                <i class="fas fa-times-circle me-1"></i> Batalkan
+                            </button>
+                        </div>
+                    ` : ''}
+                </div>
             </div>
-          </div>
+        `
+    })
+}
 
-          <p class="text-sm mt-2">${c.notes || '-'}</p>
-          <small class="text-muted">${c.follow_up || ''}</small>
-
-          ${c.deadline ? `
-            <div class="mt-1">
-              <small class="text-warning">
-                ⏳ Deadline: ${c.deadline.slice(0,10)}
-              </small>
-            </div>
-          ` : ''}
-
-          <div class="mt-2">
-
-            ${
-              c.status === "ongoing"
-              ? `
-                <button class="btn btn-sm btn-success me-1"
-                  onclick="complete('${c._id}')">
-                  Selesai
-                </button>
-
-                <button class="btn btn-sm btn-danger"
-                  onclick="cancel('${c._id}')">
-                  Batal
-                </button>
-              `
-              : ''
-            }
-
-          </div>
-
-        </div>
-      </div>
-    `
-  })
+function escapeHtml(str) {
+    if (!str) return ''
+    return str.replace(/[&<>]/g, function(m) {
+        if (m === '&') return '&amp;';
+        if (m === '<') return '&lt;';
+        if (m === '>') return '&gt;';
+        return m;
+    })
 }
 
 // =====================
@@ -354,223 +623,166 @@ document.getElementById("filter-student").addEventListener("change", filterData)
 document.getElementById("filter-status").addEventListener("change", filterData)
 
 function filterData() {
-
-  const studentId = document.getElementById("filter-student").value
-  const status = document.getElementById("filter-status").value
-
-  const filtered = rawData.filter(c => {
-
-    const matchStudent = studentId ? c.student_id === studentId : true
-    const matchStatus = status ? c.status === status : true
-
-    return matchStudent && matchStatus
-  })
-
-  renderData(filtered)
+    const studentId = document.getElementById("filter-student").value
+    const status = document.getElementById("filter-status").value
+    const filtered = rawData.filter(c => {
+        const matchStudent = studentId ? c.student_id === studentId : true
+        const matchStatus = status ? c.status === status : true
+        return matchStudent && matchStatus
+    })
+    renderData(filtered)
 }
 
 // =====================
 // 🔥 CASE LOGIC
 // =====================
 function loadCasesByStudent(studentId) {
-  fetch("/cases/")
-    .then(res => res.json())
-    .then(data => {
-
-      const select = document.getElementById("case_id")
-      select.innerHTML = "<option value=''>-- Pilih Kasus --</option>"
-
-      const filtered = data.filter(c => 
-        c.student_id === studentId &&
-        (c.status === "open" || c.status === "ongoing")
-      )
-
-      filtered.forEach(c => {
-        const max = Math.floor(c.points / 2)
-
-        select.innerHTML += `
-          <option value="${c._id}" data-max="${max}">
-            ${c.category_name || c.custom_category || 'Tidak ada nama'} (max: ${max})
-          </option>
-        `
-      })
-    })
+    fetch("/cases/")
+        .then(res => res.json())
+        .then(data => {
+            const select = document.getElementById("case_id")
+            select.innerHTML = "<option value=''>-- Pilih Kasus --</option>"
+            const filtered = data.filter(c => c.student_id === studentId && (c.status === "open" || c.status === "ongoing"))
+            filtered.forEach(c => {
+                const max = Math.floor(c.points / 2)
+                select.innerHTML += `<option value="${c._id}" data-max="${max}">${c.category_name || c.custom_category || 'Kasus'} (max poin: ${max})</option>`
+            })
+        })
 }
 
 function setGeneralMax(studentId) {
-  fetch(`/students/${studentId}`)
-    .then(res => res.json())
-    .then(s => {
-      currentMaxPoint = Math.floor((s.total_points || 0) / 4)
-
-      const input = document.getElementById("points")
-      input.value = ""
-      input.max = currentMaxPoint
-      input.placeholder = `Max: ${currentMaxPoint}`
-    })
+    fetch(`/students/${studentId}`)
+        .then(res => res.json())
+        .then(s => {
+            currentMaxPoint = Math.floor((s.total_points || 0) / 4)
+            const input = document.getElementById("points")
+            input.value = ""
+            input.max = currentMaxPoint
+            input.placeholder = `Max: ${currentMaxPoint} poin`
+        })
 }
 
 function handleTypeChange() {
-  const type = document.getElementById("type").value
-  const studentId = document.getElementById("student_id").value
-  const caseContainer = document.getElementById("case-container")
-
-  if (type === "general") {
-    caseContainer.style.display = "none"
-    if (studentId) setGeneralMax(studentId)
-  } else {
-    caseContainer.style.display = "block"
-    currentMaxPoint = 0
-  }
+    const type = document.getElementById("type").value
+    const studentId = document.getElementById("student_id").value
+    const caseContainer = document.getElementById("case-container")
+    if (type === "general") {
+        caseContainer.style.display = "none"
+        if (studentId) setGeneralMax(studentId)
+    } else {
+        caseContainer.style.display = "block"
+        currentMaxPoint = 0
+    }
 }
 
 function handleStudentChange(studentId) {
-  const type = document.getElementById("type").value
-  if (type === "case") {
-    loadCasesByStudent(studentId)
-  } else {
-    setGeneralMax(studentId)
-  }
+    const type = document.getElementById("type").value
+    if (type === "case") {
+        loadCasesByStudent(studentId)
+    } else {
+        setGeneralMax(studentId)
+    }
 }
 
 function handleCaseChange() {
-  const select = document.getElementById("case_id")
-  const selected = select.options[select.selectedIndex]
-
-  const max = parseInt(selected.getAttribute("data-max")) || 0
-  currentMaxPoint = max
-
-  const input = document.getElementById("points")
-  input.value = ""
-  input.max = max
-  input.placeholder = `Max: ${max}`
+    const select = document.getElementById("case_id")
+    const selected = select.options[select.selectedIndex]
+    const max = parseInt(selected.getAttribute("data-max")) || 0
+    currentMaxPoint = max
+    const input = document.getElementById("points")
+    input.value = ""
+    input.max = max
+    input.placeholder = `Max: ${max} poin`
 }
 
 function handlePointInput() {
-  const input = document.getElementById("points")
-  let value = parseInt(input.value)
-
-  if (isNaN(value)) return
-
-  if (value > currentMaxPoint) input.value = currentMaxPoint
-  if (value < 0) input.value = 0
+    const input = document.getElementById("points")
+    let value = parseInt(input.value)
+    if (isNaN(value)) return
+    if (value > currentMaxPoint) input.value = currentMaxPoint
+    if (value < 0) input.value = 0
 }
 
 // =====================
 // 🔥 CREATE
 // =====================
 function createCounseling() {
-
-  const studentId = document.getElementById("student_id").value
-  const type = document.getElementById("type").value
-  const caseId = document.getElementById("case_id").value
-  const points = parseInt(document.getElementById("points").value || 0)
-  const deadline = document.getElementById("deadline").value
-
-  if (!studentId) return alert("Pilih siswa")
-  if (type === "case" && !caseId) return alert("Pilih kasus")
-
-  const data = {
-    student_id: studentId,
-    type: type,
-    case_id: type === "case" ? caseId : null,
-    points: points,
-    deadline: deadline,
-    notes: document.getElementById("notes").value,
-    follow_up: document.getElementById("follow_up").value
-  }
-
-  fetch("/counseling/", {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(data)
-  })
-  .then(() => location.reload())
+    const btn = document.getElementById("submitCounselingBtn")
+    const studentId = document.getElementById("student_id").value
+    const type = document.getElementById("type").value
+    const caseId = document.getElementById("case_id").value
+    const points = parseInt(document.getElementById("points").value || 0)
+    const deadline = document.getElementById("deadline").value
+    
+    if (!studentId) return alert("⚠️ Pilih siswa terlebih dahulu")
+    if (type === "case" && !caseId) return alert("⚠️ Pilih kasus yang akan ditangani")
+    
+    const originalText = btn.innerHTML
+    btn.disabled = true
+    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Menyimpan...'
+    
+    const data = {
+        student_id: studentId,
+        type: type,
+        case_id: type === "case" ? caseId : null,
+        points: points,
+        deadline: deadline,
+        notes: document.getElementById("notes").value,
+        follow_up: document.getElementById("follow_up").value
+    }
+    
+    fetch("/counseling/", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+    })
+    .then(res => res.json())
+    .then(() => {
+        const modal = bootstrap.Modal.getInstance(document.getElementById('modalAdd'))
+        if (modal) modal.hide()
+        document.getElementById("notes").value = ""
+        document.getElementById("follow_up").value = ""
+        document.getElementById("points").value = ""
+        document.getElementById("deadline").value = ""
+        loadData()
+        alert("✅ Sesi konseling berhasil ditambahkan")
+    })
+    .catch(() => alert("❌ Gagal menyimpan data"))
+    .finally(() => {
+        btn.disabled = false
+        btn.innerHTML = originalText
+    })
 }
 
 // =====================
 // 🔥 COMPLETE
 // =====================
 function complete(id) {
-  fetch(`/counseling/complete/${id}`, { method: "POST" })
-    .then(() => location.reload())
+    if (!confirm("✅ Selesaikan sesi konseling ini?")) return
+    fetch(`/counseling/complete/${id}`, { method: "POST" })
+        .then(() => loadData())
+        .catch(() => alert("Gagal update status"))
 }
 
 // =====================
 // 🔥 CANCEL
 // =====================
-function cancel(id, silent=false) {
-  fetch(`/counseling/cancel/${id}`, { method: "POST" })
-    .then(res => res.json())
-    .then(res => {
-      if (!silent) alert(res.message || "Dibatalkan")
-      location.reload()
-    })
+function cancel(id, silent = false) {
+    if (!silent && !confirm("❌ Batalkan sesi konseling ini?")) return
+    fetch(`/counseling/cancel/${id}`, { method: "POST" })
+        .then(() => loadData())
+        .catch(() => alert("Gagal membatalkan"))
 }
 
 // =====================
 // 🔥 EVENTS
 // =====================
 document.addEventListener("DOMContentLoaded", () => {
-
-  document.getElementById("type").addEventListener("change", handleTypeChange)
-  document.getElementById("student_id").addEventListener("change", e => handleStudentChange(e.target.value))
-  document.getElementById("case_id").addEventListener("change", handleCaseChange)
-
+    document.getElementById("type").addEventListener("change", handleTypeChange)
+    document.getElementById("student_id").addEventListener("change", e => handleStudentChange(e.target.value))
+    document.getElementById("case_id").addEventListener("change", handleCaseChange)
+    loadStudents()
+    loadData()
 })
-
-// =====================
-// 🔥 INIT
-// =====================
-loadStudents()
-loadData()
-
 </script>
-
-<style>
-.timeline {
-  position: relative;
-  padding-left: 20px;
-}
-
-.timeline::before {
-  content: "";
-  position: absolute;
-  left: 6px;
-  top: 0;
-  width: 2px;
-  height: 100%;
-  background: #dee2e6;
-}
-
-.timeline-item {
-  position: relative;
-  margin-bottom: 20px;
-}
-
-.timeline-item::before {
-  content: "";
-  position: absolute;
-  left: -2px;
-  top: 5px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #5e72e4;
-}
-
-.timeline-card {
-  margin-left: 20px;
-  padding: 12px;
-  border-radius: 10px;
-  background: #f8f9fa;
-  transition: 0.2s;
-}
-
-.timeline-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-}
-</style>
-
 {% endblock %}

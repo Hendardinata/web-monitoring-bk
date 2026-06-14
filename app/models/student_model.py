@@ -33,41 +33,6 @@ def student_schema(data):
         "email_sent_at": None,
 
         # ======================
-        # 🔥 ML SYSTEM
-        # ======================
-        "cluster_id": None,
-        "risk_level_ml": "Aman",
-        "is_anomaly": False,
-        "ml_last_updated": None,
-
-        # ======================
-        # 🔥 BEHAVIOR TRACKING (LEVEL 4 🔥)
-        # ======================
-        # menyimpan poin sebelumnya untuk dibandingkan
-        "previous_points": 0,
-
-        # hasil analisis: Membaik / Memburuk / Stabil
-        "behavior_trend": "Stabil",
-
-        # selisih perubahan poin (previous - current)
-        "trend_score": 0,
-
-        # kapan terakhir perubahan poin dianalisis
-        "last_points_update": None,
-
-        # counter untuk mendeteksi pola berulang (optional advanced)
-        "improvement_streak": 0,
-        "worsening_streak": 0,
-
-        # ======================
-        # 🔥 RECOMMENDATION SYSTEM
-        # ======================
-        "priority_score": 0,
-        "needs_attention": False,
-        "recommended_action": "Aman",
-        "last_recommendation_at": None,
-
-        # ======================
         # 🔥 META
         # ======================
         "created_at": datetime.utcnow()

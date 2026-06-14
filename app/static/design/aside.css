@@ -1,0 +1,36 @@
+    /* Hover effect for nav links */
+    .nav-link:not(.active):hover {
+        background: rgba(79, 70, 229, 0.08);
+        transform: translateX(4px);
+    }
+    
+    .nav-link.active {
+        background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        box-shadow: 0 8px 16px -8px rgba(79, 70, 229, 0.3);
+    }
+    
+    /* Scrollbar styling */
+    .navbar-nav::-webkit-scrollbar {
+        width: 4px;
+    }
+    
+    .navbar-nav::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 10px;
+    }
+    
+    .navbar-nav::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 10px;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 1200px) {
+        .sidenav {
+        transform: translateX(-100%);
+        transition: transform 0.3s ease;
+        }
+        .sidenav.show {
+        transform: translateX(0);
+        }
+    }

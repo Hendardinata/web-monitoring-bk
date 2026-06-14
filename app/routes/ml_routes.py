@@ -1,25 +1,16 @@
 from flask import Blueprint, jsonify
-from app.services.ml_service import run_full_ml
-from app.services.recommendation_service import run_recommendation
+from app.services.ml_service import run_clustering
 
-ml_bp = Blueprint("ml", __name__)
+ml_bp = Blueprint("ml", __name__, url_prefix="/ml")
 
 
-@ml_bp.route("/ml/run", methods=["POST"])
+# =========================
+# RUN FULL ML PIPELINE
+# =========================
+@ml_bp.route("/run")
 def run_ml():
-    try:
-        result = run_full_ml()
-        return jsonify(result)
-    except Exception as e:
-        print("❌ ERROR ML:", e)
-        return jsonify({"error": str(e)}), 500
-
-
-@ml_bp.route("/ml/recommendation", methods=["POST"])
-def recommendation():
-    try:
-        result = run_recommendation()
-        return jsonify(result)
-    except Exception as e:
-        print("❌ ERROR RECOMMENDATION:", e)
-        return jsonify({"error": str(e)}), 500
+    result = run_clustering()
+    return jsonify({
+        "message": "ML executed successfully",
+        "data": result
+    })

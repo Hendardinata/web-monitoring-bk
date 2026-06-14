@@ -1,308 +1,667 @@
 {% extends "layout.html" %}
 
 {% block content %}
-<div class="container-fluid py-4">
+<!-- PREMIUM DESIGN - Detail Student (Selaras dengan Halaman Lain) -->
+<style>
+    /* Premium Color System */
+    :root {
+        --primary: #4f46e5;
+        --primary-dark: #4338ca;
+        --primary-light: #818cf8;
+        --secondary: #64748b;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --info: #3b82f6;
+        --gradient-primary: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        --gradient-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        --gradient-warning: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        --gradient-danger: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        --gradient-info: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        --glass-white: rgba(255, 255, 255, 0.98);
+        --card-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.02);
+        --card-hover: 0 25px 40px -12px rgba(0, 0, 0, 0.15);
+        --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
 
-  <!-- 🔷 HERO PROFILE -->
-  <div class="card shadow-lg border-0 mb-4 text-white">
-    <div class="card-body d-flex align-items-center">
+    body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #f0f2f5 100%);
+    }
 
-      <!-- Avatar -->
-      <div class="avatar avatar-xl bg-gradient-info text-white me-4 d-flex align-items-center justify-content-center">
-        <span id="student-initial" class="fw-bold fs-4">S</span>
-      </div>
+    /* Modern Card Base */
+    .card-premium {
+        background: var(--glass-white);
+        backdrop-filter: blur(0px);
+        border-radius: 32px;
+        border: 1px solid rgba(255,255,255,0.5);
+        box-shadow: var(--card-shadow);
+        transition: var(--transition-smooth);
+        overflow: hidden;
+    }
 
-      <!-- Info -->
-      <div class="flex-grow-1 text-black-50">
-        <h3 id="student-name" class="mb-1">Loading...</h3>
-        <p id="student-info" class="mb-2 opacity-8"></p>
+    .card-premium:hover {
+        box-shadow: var(--card-hover);
+    }
 
-        <span id="student-risk" class="badge px-3 py-2"></span>
-      </div>
+    /* Hero Profile Premium */
+    .hero-premium {
+        background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        border-radius: 32px;
+        padding: 2rem;
+        position: relative;
+        overflow: hidden;
+    }
 
-      <!-- Action -->
-      <div>
-        <a href="/counseling/page?student_id={{ student_id }}" 
-          class="btn bg-gradient-primary btn-sm">
-          <i class="fas fa-user-md me-1"></i> Tambah Konseling
-        </a>
-      </div>
+    .hero-premium::before {
+        content: '';
+        position: absolute;
+        top: -30%;
+        right: -10%;
+        width: 300px;
+        height: 300px;
+        background: rgba(255,255,255,0.1);
+        border-radius: 50%;
+        pointer-events: none;
+    }
 
-    </div>
-  </div>
+    .hero-premium::after {
+        content: '';
+        position: absolute;
+        bottom: -20%;
+        left: -5%;
+        width: 200px;
+        height: 200px;
+        background: rgba(255,255,255,0.08);
+        border-radius: 50%;
+        pointer-events: none;
+    }
 
-  <!-- 🔷 STATS -->
-  <div class="row mb-4">
+    /* Avatar Premium */
+    .avatar-premium-lg {
+        width: 80px;
+        height: 80px;
+        background: rgba(255,255,255,0.2);
+        backdrop-filter: blur(10px);
+        border-radius: 28px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: 800;
+        font-size: 2rem;
+        box-shadow: 0 12px 24px -8px rgba(0,0,0,0.2);
+        transition: var(--transition-smooth);
+    }
 
-    <div class="col-md-4">
-      <div class="card shadow border-0">
-        <div class="card-body text-center">
-          <p class="text-sm text-muted mb-1">Total Kasus</p>
-          <h4 id="total-cases">0</h4>
+    /* Stats Card Premium */
+    .stat-card-premium {
+        background: white;
+        border-radius: 24px;
+        padding: 1.25rem;
+        text-align: center;
+        transition: var(--transition-smooth);
+        border: 1px solid #f0f2f5;
+    }
+    .stat-card-premium:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--card-hover);
+    }
+    .stat-icon {
+        width: 48px;
+        height: 48px;
+        background: linear-gradient(135deg, rgba(79,70,229,0.1) 0%, rgba(124,58,237,0.1) 100%);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 0.75rem;
+    }
+    .stat-value {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #1e293b;
+        margin-bottom: 0.25rem;
+    }
+    .stat-label {
+        font-size: 0.75rem;
+        color: #64748b;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+
+    /* Badge Risk Premium */
+    .badge-risk-aman {
+        background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+        color: #065f46;
+        padding: 8px 20px;
+        border-radius: 40px;
+        font-weight: 700;
+        font-size: 0.75rem;
+    }
+    .badge-risk-perhatian {
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        color: #92400e;
+        padding: 8px 20px;
+        border-radius: 40px;
+        font-weight: 700;
+        font-size: 0.75rem;
+    }
+    .badge-risk-risiko {
+        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+        color: #991b1b;
+        padding: 8px 20px;
+        border-radius: 40px;
+        font-weight: 700;
+        font-size: 0.75rem;
+    }
+
+    /* Button Premium */
+    .btn-premium-outline {
+        background: rgba(255,255,255,0.15);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255,255,255,0.3);
+        border-radius: 60px;
+        padding: 0.6rem 1.5rem;
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: white;
+        transition: var(--transition-smooth);
+    }
+    .btn-premium-outline:hover {
+        background: white;
+        color: #4f46e5;
+        transform: translateY(-2px);
+    }
+
+    /* Tabs Premium */
+    .nav-tabs-premium {
+        border-bottom: 2px solid #e2e8f0;
+        padding: 0 0.5rem;
+    }
+    .nav-tabs-premium .nav-link {
+        border: none;
+        font-weight: 600;
+        font-size: 0.85rem;
+        padding: 0.85rem 1.5rem;
+        color: #64748b;
+        transition: var(--transition-smooth);
+        border-radius: 40px 40px 0 0;
+        margin-right: 0.5rem;
+    }
+    .nav-tabs-premium .nav-link:hover {
+        color: #4f46e5;
+        background: rgba(79,70,229,0.05);
+    }
+    .nav-tabs-premium .nav-link.active {
+        color: #4f46e5;
+        background: transparent;
+        border-bottom: 3px solid #4f46e5;
+    }
+
+    /* Timeline Premium */
+    .timeline-premium {
+        position: relative;
+        padding-left: 28px;
+    }
+    .timeline-premium::before {
+        content: "";
+        position: absolute;
+        left: 8px;
+        top: 0;
+        width: 2px;
+        height: 100%;
+        background: linear-gradient(180deg, #4f46e5 0%, #c7d2fe 100%);
+        border-radius: 2px;
+    }
+    .timeline-item-premium {
+        position: relative;
+        margin-bottom: 20px;
+    }
+    .timeline-item-premium::before {
+        content: "";
+        position: absolute;
+        left: -20px;
+        top: 16px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--gradient-primary);
+        border: 2px solid white;
+        box-shadow: 0 2px 6px rgba(79,70,229,0.3);
+        z-index: 2;
+    }
+    .timeline-card-premium {
+        margin-left: 0;
+        padding: 1rem 1.25rem;
+        border-radius: 20px;
+        background: #f8fafc;
+        transition: var(--transition-smooth);
+        border-left: 3px solid;
+    }
+    .timeline-card-premium:hover {
+        transform: translateX(6px);
+        background: white;
+        box-shadow: 0 8px 20px -8px rgba(0,0,0,0.1);
+    }
+    .timeline-card-case {
+        border-left-color: #ef4444;
+    }
+    .timeline-card-counseling {
+        border-left-color: #10b981;
+    }
+
+    /* Chart Container */
+    .chart-container {
+        padding: 1rem;
+        background: white;
+        border-radius: 24px;
+    }
+
+    /* Icon Circle */
+    .icon-circle {
+        width: 40px;
+        height: 40px;
+        background: linear-gradient(135deg, rgba(79,70,229,0.1) 0%, rgba(124,58,237,0.1) 100%);
+        border-radius: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+    .fade-in-up {
+        animation: fadeInUp 0.5s ease-out;
+    }
+    .fade-in-up-delay-1 { animation: fadeInUp 0.5s ease-out 0.1s both; }
+    .fade-in-up-delay-2 { animation: fadeInUp 0.5s ease-out 0.2s both; }
+    .fade-in-up-delay-3 { animation: fadeInUp 0.5s ease-out 0.3s both; }
+</style>
+
+<div class="container-fluid py-4 px-3 px-lg-5">
+
+    <!-- HERO PROFILE PREMIUM -->
+    <div class="hero-premium mb-5 fade-in-up">
+        <div class="d-flex flex-column flex-md-row align-items-md-center gap-4">
+            <div class="avatar-premium-lg" id="student-avatar">
+                <span id="student-initial">S</span>
+            </div>
+            <div class="flex-grow-1">
+                <h2 id="student-name" class="fw-bold mb-2 text-white" style="letter-spacing: -0.02em;">Loading...</h2>
+                <p id="student-info" class="text-white-50 mb-2">Memuat data siswa...</p>
+                <span id="student-risk-badge" class="badge-risk-aman">Aman</span>
+            </div>
+            <div>
+                <a href="/counseling/page?student_id={{ student_id }}" 
+                   class="btn-premium-outline">
+                    <i class="fas fa-hand-holding-heart me-2"></i>Tambah Konseling
+                </a>
+            </div>
         </div>
-      </div>
     </div>
 
-    <div class="col-md-4">
-      <div class="card shadow border-0">
-        <div class="card-body text-center">
-          <p class="text-sm text-muted mb-1">Total Konseling</p>
-          <h4 id="total-counseling">0</h4>
+    <!-- STATISTICS CARDS PREMIUM -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-4 fade-in-up-delay-1">
+            <div class="stat-card-premium">
+                <div class="stat-icon mx-auto">
+                    <i class="fas fa-exclamation-triangle text-danger" style="font-size: 1.3rem;"></i>
+                </div>
+                <div class="stat-value" id="total-cases">0</div>
+                <div class="stat-label">Total Kasus</div>
+            </div>
         </div>
-      </div>
-    </div>
-
-    <div class="col-md-4">
-      <div class="card shadow border-0">
-        <div class="card-body text-center">
-          <p class="text-sm text-muted mb-1">Total Poin</p>
-          <h4 id="total-points">0</h4>
+        <div class="col-md-4 fade-in-up-delay-2">
+            <div class="stat-card-premium">
+                <div class="stat-icon mx-auto">
+                    <i class="fas fa-hand-holding-heart text-success" style="font-size: 1.3rem;"></i>
+                </div>
+                <div class="stat-value" id="total-counseling">0</div>
+                <div class="stat-label">Total Konseling</div>
+            </div>
         </div>
-      </div>
-    </div>
-
-  </div>
-
-  <div class="card shadow-lg border-0 mb-4">
-    <div class="card-header">
-      <h6 class="mb-0">Grafik Perubahan Poin</h6>
-    </div>
-    <div class="card-body">
-      <canvas id="pointChart" height="100"></canvas>
-    </div>
-  </div>
-
-  <!-- 🔷 TABS -->
-  <div class="card shadow-lg border-0">
-    <div class="card-header pb-0">
-
-      <ul class="nav nav-tabs">
-        <li class="nav-item">
-          <a class="nav-link active" data-bs-toggle="tab" href="#cases-tab">
-            <i class="fas fa-exclamation-circle me-1"></i> Kasus
-          </a>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" data-bs-toggle="tab" href="#counseling-tab">
-            <i class="fas fa-user-md me-1"></i> Konseling
-          </a>
-        </li>
-      </ul>
-
-    </div>
-
-    <div class="card-body">
-
-      <div class="tab-content">
-
-        <!-- CASES -->
-        <div class="tab-pane fade show active" id="cases-tab">
-          <div id="case-list" class="timeline"></div>
+        <div class="col-md-4 fade-in-up-delay-3">
+            <div class="stat-card-premium">
+                <div class="stat-icon mx-auto">
+                    <i class="fas fa-star text-warning" style="font-size: 1.3rem;"></i>
+                </div>
+                <div class="stat-value" id="total-points">0</div>
+                <div class="stat-label">Total Poin</div>
+            </div>
         </div>
-
-        <!-- COUNSELING -->
-        <div class="tab-pane fade" id="counseling-tab">
-          <div id="counseling-list" class="timeline"></div>
-        </div>
-
-      </div>
-
     </div>
-  </div>
 
+    <!-- CHART SECTION PREMIUM -->
+    <div class="card-premium mb-5 fade-in-up">
+        <div class="px-4 pt-4 pb-2">
+            <div class="d-flex align-items-center gap-2">
+                <div class="icon-circle">
+                    <i class="fas fa-chart-line text-primary" style="font-size: 1.3rem;"></i>
+                </div>
+                <div>
+                    <h5 class="fw-bold mb-0">Grafik Perubahan Poin</h5>
+                    <p class="text-muted small mb-0">Tren perkembangan poin pelanggaran siswa</p>
+                </div>
+            </div>
+        </div>
+        <div class="card-body pt-2 pb-4">
+            <div class="chart-container">
+                <canvas id="pointChart" height="100"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- TABS SECTION PREMIUM -->
+    <div class="card-premium fade-in-up">
+        <div class="px-4 pt-3">
+            <ul class="nav nav-tabs-premium">
+                <li class="nav-item">
+                    <a class="nav-link active" data-bs-toggle="tab" href="#cases-tab">
+                        <i class="fas fa-gavel me-2"></i>Kasus Pelanggaran
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="tab" href="#counseling-tab">
+                        <i class="fas fa-hand-holding-heart me-2"></i>Riwayat Konseling
+                    </a>
+                </li>
+            </ul>
+        </div>
+        <div class="card-body px-4 pt-3 pb-4">
+            <div class="tab-content">
+                <!-- CASES TAB -->
+                <div class="tab-pane fade show active" id="cases-tab">
+                    <div id="case-list" class="timeline-premium"></div>
+                </div>
+                <!-- COUNSELING TAB -->
+                <div class="tab-pane fade" id="counseling-tab">
+                    <div id="counseling-list" class="timeline-premium"></div>
+                </div>
+            </div>
+        </div>
+    </div>
 </div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
 <script>
 const studentId = "{{ student_id }}"
 
 // =====================
-// 🔥 UTIL
+// 🔥 UTIL FUNCTIONS
 // =====================
-function getRiskBadge(risk) {
-  if (risk === "Aman") return "bg-gradient-success"
-  if (risk === "Perhatian") return "bg-gradient-warning"
-  if (risk === "Risiko Tinggi") return "bg-gradient-danger"
-  return "bg-gradient-dark"
+function getRiskClass(risk) {
+    if (risk === "Aman") return "badge-risk-aman"
+    if (risk === "Perhatian") return "badge-risk-perhatian"
+    if (risk === "Risiko Tinggi") return "badge-risk-risiko"
+    return "badge-risk-aman"
+}
+
+function getRiskText(risk) {
+    if (risk === "Aman") return "✅ Aman"
+    if (risk === "Perhatian") return "⚠️ Perhatian"
+    if (risk === "Risiko Tinggi") return "🔴 Risiko Tinggi"
+    return risk || "Aman"
 }
 
 function getColorByValue(v) {
-  if (v <= 20) return "#2dce89"
-  if (v <= 50) return "#fb6340"
-  return "#f5365c"
+    if (v <= 20) return "#10b981"
+    if (v <= 50) return "#f59e0b"
+    return "#ef4444"
 }
 
 function detectTrend(values) {
-  if (values.length < 2) return "stable"
-
-  const last = values[values.length - 1]
-  const prev = values[values.length - 2]
-
-  if (last > prev) return "up"
-  if (last < prev) return "down"
-  return "stable"
+    if (values.length < 2) return "stable"
+    const last = values[values.length - 1]
+    const prev = values[values.length - 2]
+    if (last > prev) return "up"
+    if (last < prev) return "down"
+    return "stable"
 }
 
-function showAlert(trend) {
-  if (trend === "up") {
-    console.warn("⚠️ Tren poin meningkat")
-  }
+function escapeHtml(str) {
+    if (!str) return ''
+    return str.replace(/[&<>]/g, function(m) {
+        if (m === '&') return '&amp;';
+        if (m === '<') return '&lt;';
+        if (m === '>') return '&gt;';
+        return m;
+    })
+}
+
+function formatDate(dateStr) {
+    if (!dateStr) return '-'
+    const date = new Date(dateStr)
+    return date.toLocaleDateString('id-ID', {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+    })
 }
 
 // =====================
-// 🔥 INIT LOAD (SINGLE FETCH)
+// 🔥 INIT LOAD
 // =====================
 async function init() {
+    try {
+        const [detail, trendData] = await Promise.all([
+            fetch(`/students/detail-data/${studentId}`).then(r => r.json()),
+            fetch(`/points/trend/${studentId}`).then(r => r.json())
+        ])
 
-  const [detail, trendData] = await Promise.all([
-    fetch(`/students/detail-data/${studentId}`).then(r => r.json()),
-    fetch(`/points/trend/${studentId}`).then(r => r.json())
-  ])
+        const s = detail.student
 
-  const s = detail.student
+        // STUDENT INFO
+        const initial = s.name ? s.name.charAt(0).toUpperCase() : "?"
+        document.getElementById("student-initial").innerText = initial
+        document.getElementById("student-name").innerText = escapeHtml(s.name)
+        document.getElementById("student-info").innerHTML = `<i class="fas fa-building me-1"></i> Kelas: ${escapeHtml(s.class || '-')} | <i class="fas fa-chart-simple me-1"></i> Poin: ${s.total_points || 0}`
+        
+        const riskBadge = document.getElementById("student-risk-badge")
+        riskBadge.className = getRiskClass(s.risk_level)
+        riskBadge.innerText = getRiskText(s.risk_level)
 
-  // =====================
-  // 🔥 STUDENT INFO
-  // =====================
-  document.getElementById("student-name").innerText = s.name
-  document.getElementById("student-info").innerText =
-    `Kelas: ${s.class} | Poin: ${s.total_points}`
+        // STATS
+        document.getElementById("total-cases").innerText = detail.cases.length
+        document.getElementById("total-counseling").innerText = detail.counseling.length
+        document.getElementById("total-points").innerText = s.total_points || 0
 
-  document.getElementById("student-risk").className =
-    "badge " + getRiskBadge(s.risk_level)
+        // CASES TIMELINE
+        const caseList = document.getElementById("case-list")
+        caseList.innerHTML = ""
+        if (!detail.cases.length) {
+            caseList.innerHTML = `
+                <div class="text-center py-5">
+                    <i class="fas fa-folder-open fa-2x text-muted opacity-50 mb-2"></i>
+                    <p class="text-muted small">Belum ada kasus pelanggaran</p>
+                </div>
+            `
+        } else {
+            detail.cases.forEach(c => {
+                const category = c.category_name || c.custom_category || 'Kategori tidak tersedia'
+                const points = c.points || 0
+                const pointClass = points <= 5 ? 'badge-point-low' : (points <= 15 ? 'badge-point-medium' : 'badge-point-high')
+                caseList.innerHTML += `
+                    <div class="timeline-item-premium">
+                        <div class="timeline-card-premium timeline-card-case">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="fas fa-gavel text-danger"></i>
+                                    <strong class="fw-semibold">${escapeHtml(category)}</strong>
+                                </div>
+                                <span class="badge badge-point-high" style="background:linear-gradient(135deg,#fee2e2,#fecaca);color:#991b1b;padding:4px 12px;border-radius:40px;">
+                                    +${points} poin
+                                </span>
+                            </div>
+                            ${c.description ? `<p class="text-muted small mb-2">📝 ${escapeHtml(c.description)}</p>` : ''}
+                            <small class="text-muted"><i class="far fa-calendar-alt me-1"></i> ${c.date ? formatDate(c.date) : 'Tanggal tidak tersedia'}</small>
+                        </div>
+                    </div>
+                `
+            })
+        }
 
-  document.getElementById("student-risk").innerText = s.risk_level
+        // COUNSELING TIMELINE
+        const counselingList = document.getElementById("counseling-list")
+        counselingList.innerHTML = ""
+        if (!detail.counseling.length) {
+            counselingList.innerHTML = `
+                <div class="text-center py-5">
+                    <i class="fas fa-folder-open fa-2x text-muted opacity-50 mb-2"></i>
+                    <p class="text-muted small">Belum ada riwayat konseling</p>
+                </div>
+            `
+        } else {
+            detail.counseling.forEach(c => {
+                const statusClass = c.status === "completed" ? "badge-status-completed" : (c.status === "ongoing" ? "badge-status-ongoing" : "badge-status-canceled")
+                const statusText = c.status === "completed" ? "Selesai" : (c.status === "ongoing" ? "Ongoing" : "Dibatalkan")
+                counselingList.innerHTML += `
+                    <div class="timeline-item-premium">
+                        <div class="timeline-card-premium timeline-card-counseling">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="fas fa-hand-holding-heart text-success"></i>
+                                    <strong class="fw-semibold">Sesi Konseling</strong>
+                                </div>
+                                <span class="badge ${statusClass === 'badge-status-completed' ? 'bg-success' : (statusClass === 'badge-status-ongoing' ? 'bg-warning' : 'bg-danger')} bg-opacity-10 text-${statusClass === 'badge-status-completed' ? 'success' : (statusClass === 'badge-status-ongoing' ? 'warning' : 'danger')} px-3 py-1 rounded-pill" style="font-size:0.7rem;">
+                                    ${statusText}
+                                </span>
+                            </div>
+                            ${c.notes ? `<p class="text-muted small mb-2">📝 ${escapeHtml(c.notes.substring(0, 100))}${c.notes.length > 100 ? '...' : ''}</p>` : ''}
+                            ${c.follow_up ? `<small class="text-muted d-block mb-2"><i class="fas fa-clipboard-list me-1"></i> Tindak Lanjut: ${escapeHtml(c.follow_up.substring(0, 80))}${c.follow_up.length > 80 ? '...' : ''}</small>` : ''}
+                            ${c.deadline ? `<small class="text-warning"><i class="far fa-calendar-alt me-1"></i> Deadline: ${c.deadline.slice(0,10)}</small>` : ''}
+                        </div>
+                    </div>
+                `
+            })
+        }
 
-  document.getElementById("student-initial").innerText =
-    s.name ? s.name.charAt(0).toUpperCase() : "?"
-
-  // =====================
-  // 🔥 STATS
-  // =====================
-  document.getElementById("total-cases").innerText = detail.cases.length
-  document.getElementById("total-counseling").innerText = detail.counseling.length
-  document.getElementById("total-points").innerText = s.total_points
-
-  // =====================
-  // 🔥 CASES TIMELINE
-  // =====================
-  const caseList = document.getElementById("case-list")
-  caseList.innerHTML = ""
-
-  if (!detail.cases.length) {
-    caseList.innerHTML = "<p class='text-muted'>Belum ada kasus</p>"
-  } else {
-    detail.cases.forEach(c => {
-      caseList.innerHTML += `
-        <div class="timeline-item">
-          <div class="timeline-card border-start border-danger border-3">
-            <strong>${c.custom_category || 'Kategori'}</strong>
-            <p class="mb-1 text-sm">${c.description || '-'}</p>
-            <span class="badge bg-danger">+${c.points} poin</span>
-          </div>
-        </div>
-      `
-    })
-  }
-
-  // =====================
-  // 🔥 COUNSELING TIMELINE
-  // =====================
-  const counselingList = document.getElementById("counseling-list")
-  counselingList.innerHTML = ""
-
-  if (!detail.counseling.length) {
-    counselingList.innerHTML = "<p class='text-muted'>Belum ada konseling</p>"
-  } else {
-    detail.counseling.forEach(c => {
-      counselingList.innerHTML += `
-        <div class="timeline-item">
-          <div class="timeline-card border-start border-success border-3">
-            <strong>Konseling</strong>
-            <p class="mb-1 text-sm">${c.notes || '-'}</p>
-            <span class="badge bg-success">${c.status}</span>
-          </div>
-        </div>
-      `
-    })
-  }
-
-  // =====================
-  // 🔥 CHART PROCESS
-  // =====================
-  const labels = trendData.map(d => d.date)
-  const values = trendData.map(d => d.total)
-
-  const events = []
-  const eventMap = {}
-
-  detail.cases.forEach(c => {
-    if (c.points >= 20) {
-      const date = c.date?.slice(0,10)
-      eventMap[date] = true
+        // CHART
+        const labels = trendData.map(d => d.date)
+        const values = trendData.map(d => d.total)
+        
+        const events = []
+        const eventMap = {}
+        
+        detail.cases.forEach(c => {
+            if (c.points >= 20 && c.date) {
+                const date = c.date.slice(0,10)
+                eventMap[date] = true
+            }
+        })
+        
+        detail.counseling.forEach(c => {
+            if (c.status === "completed" && c.date) {
+                const date = c.date.slice(0,10)
+                eventMap[date] = true
+            }
+        })
+        
+        labels.forEach((date, i) => {
+            events.push(eventMap[date] ? values[i] : null)
+        })
+        
+        renderChart(labels, values, events)
+        
+    } catch (err) {
+        console.error(err)
+        alert("Gagal memuat data siswa")
     }
-  })
-
-  detail.counseling.forEach(c => {
-    if (c.status === "completed") {
-      const date = c.date?.slice(0,10)
-      eventMap[date] = true
-    }
-  })
-
-  labels.forEach((date, i) => {
-    events.push(eventMap[date] ? values[i] : null)
-  })
-
-  const trend = detectTrend(values)
-  showAlert(trend)
-
-  renderChart(labels, values, events)
 }
 
 // =====================
 // 🔥 CHART RENDER
 // =====================
 function renderChart(labels, values, events) {
-
-  const ctx = document.getElementById("pointChart").getContext("2d")
-
-  const gradient = ctx.createLinearGradient(0, 0, 0, 300)
-  gradient.addColorStop(0, "rgba(94,114,228,0.4)")
-  gradient.addColorStop(1, "rgba(94,114,228,0.05)")
-
-  new Chart(ctx, {
-    type: "line",
-    data: {
-      labels: labels,
-      datasets: [
-        {
-          label: "Total Poin",
-          data: values,
-          fill: true,
-          backgroundColor: gradient,
-          borderColor: "#5e72e4",
-          tension: 0.4,
-          pointBackgroundColor: values.map(getColorByValue),
-          pointRadius: 5
+    const ctx = document.getElementById("pointChart").getContext("2d")
+    
+    const gradient = ctx.createLinearGradient(0, 0, 0, 300)
+    gradient.addColorStop(0, "rgba(79,70,229,0.3)")
+    gradient.addColorStop(1, "rgba(79,70,229,0.02)")
+    
+    new Chart(ctx, {
+        type: "line",
+        data: {
+            labels: labels,
+            datasets: [
+                {
+                    label: "Total Poin",
+                    data: values,
+                    fill: true,
+                    backgroundColor: gradient,
+                    borderColor: "#4f46e5",
+                    borderWidth: 2,
+                    tension: 0.4,
+                    pointBackgroundColor: values.map(getColorByValue),
+                    pointBorderColor: "white",
+                    pointBorderWidth: 2,
+                    pointRadius: 6,
+                    pointHoverRadius: 8
+                },
+                {
+                    label: "Event Penting",
+                    data: events,
+                    showLine: false,
+                    pointBackgroundColor: "#f59e0b",
+                    pointBorderColor: "white",
+                    pointBorderWidth: 2,
+                    pointRadius: 8,
+                    pointStyle: "triangle"
+                }
+            ]
         },
-        {
-          label: "Event",
-          data: events,
-          showLine: false,
-          pointBackgroundColor: "#000",
-          pointRadius: 6
+        options: {
+            responsive: true,
+            maintainAspectRatio: true,
+            plugins: {
+                legend: {
+                    position: "top",
+                    labels: {
+                        usePointStyle: true,
+                        boxWidth: 8,
+                        font: { size: 11 }
+                    }
+                },
+                tooltip: {
+                    backgroundColor: "white",
+                    titleColor: "#1e293b",
+                    bodyColor: "#64748b",
+                    borderColor: "#e2e8f0",
+                    borderWidth: 1,
+                    padding: 10,
+                    callbacks: {
+                        label: function(context) {
+                            if (context.dataset.label === "Event Penting" && context.raw) {
+                                return "🎯 Event: Kasus atau Konseling"
+                            }
+                            return `Total Poin: ${context.raw}`
+                        }
+                    }
+                }
+            },
+            scales: {
+                y: { 
+                    beginAtZero: true,
+                    grid: { color: "#e2e8f0", drawBorder: false },
+                    title: { display: true, text: "Total Poin", font: { size: 11 } }
+                },
+                x: {
+                    grid: { display: false },
+                    ticks: { maxRotation: 45, minRotation: 45, font: { size: 10 } }
+                }
+            }
         }
-      ]
-    },
-    options: {
-      plugins: {
-        legend: { display: false }
-      },
-      scales: {
-        y: { beginAtZero: true }
-      }
-    }
-  })
+    })
 }
 
 // =====================
@@ -311,52 +670,31 @@ function renderChart(labels, values, events) {
 init()
 </script>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
 <style>
-.timeline {
-  position: relative;
-  padding-left: 20px;
-}
-
-.timeline::before {
-  content: "";
-  position: absolute;
-  left: 6px;
-  top: 0;
-  width: 2px;
-  height: 100%;
-  background: #dee2e6;
-}
-
-.timeline-item {
-  position: relative;
-  margin-bottom: 20px;
-}
-
-.timeline-item::before {
-  content: "";
-  position: absolute;
-  left: -2px;
-  top: 5px;
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  background: #5e72e4;
-}
-
-.timeline-card {
-  margin-left: 20px;
-  padding: 12px 16px;
-  border-radius: 10px;
-  background: #f8f9fa;
-  transition: 0.2s;
-}
-
-.timeline-card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
-}
+    /* Additional inline styles for badges */
+    .badge-status-completed {
+        background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+        color: #065f46;
+    }
+    .badge-status-ongoing {
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        color: #92400e;
+    }
+    .badge-status-canceled {
+        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+        color: #991b1b;
+    }
+    .badge-point-low {
+        background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+        color: #065f46;
+    }
+    .badge-point-medium {
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        color: #92400e;
+    }
+    .badge-point-high {
+        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
+        color: #991b1b;
+    }
 </style>
-
 {% endblock %}
