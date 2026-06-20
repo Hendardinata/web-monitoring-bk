@@ -6,19 +6,27 @@ from bson import ObjectId
 from app.utils.db import get_db
 
 
+import os
+
 # ======================
 # 🔥 KONFIG SMTP (GMAIL)
 # ======================
 SMTP_SERVER = "smtp.gmail.com"
 SMTP_PORT = 587
-EMAIL_SENDER = "your_email@gmail.com"
-EMAIL_PASSWORD = "your_app_password"  # 🔥 gunakan App Password!
+EMAIL_SENDER = os.getenv("EMAIL_SENDER", "")
+EMAIL_PASSWORD = os.getenv("EMAIL_PASSWORD", "")
 
 
 # ======================
 # 🔥 CORE SEND FUNCTION
 # ======================
 def send_email(to_emails, subject, message):
+    # SIMULASI JIKA TIDAK ADA KREDENSIAL (Untuk Local Development)
+    if not EMAIL_SENDER or not EMAIL_PASSWORD:
+        print(f"⚠️ [MOCK EMAIL] To: {to_emails} | Subject: {subject}")
+        print(f"Message: {message[:50]}...")
+        return True
+
     try:
         msg = MIMEMultipart()
         msg["From"] = EMAIL_SENDER
@@ -54,10 +62,8 @@ def send_warning_email(student_id):
         return {"error": "Student tidak ditemukan"}, 404
 
     # ======================
-    # 🔥 VALIDASI TRIGGER
+    # 🔥 VALIDASI TRIGGER (REMOVED FOR MANUAL SENDING)
     # ======================
-    if not student.get("email_notification_ready", False):
-        return {"error": "Belum ada trigger email"}, 400
 
     # ======================
     # 🔥 AMBIL EMAIL

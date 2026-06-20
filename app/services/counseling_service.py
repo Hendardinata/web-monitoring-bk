@@ -14,7 +14,7 @@ def create_counseling(data):
 
     try:
         student_id = ObjectId(data["student_id"])
-    except:
+    except Exception as e:
         return {"error": "student_id tidak valid"}, 400
 
     student = db.students.find_one({"_id": student_id})
@@ -53,7 +53,7 @@ def create_counseling(data):
     if data.get("deadline"):
         try:
             deadline = datetime.fromisoformat(data["deadline"])
-        except:
+        except Exception as e:
             return {"error": "Format deadline tidak valid"}, 400
 
     counseling = {
@@ -191,6 +191,21 @@ def get_counseling():
 
     data = list(db.counselings.find())
 
+    # =====================
+    # 🔥 PRE-FETCH DATA (FIX N+1)
+    # =====================
+    student_ids = list(set([ObjectId(d["student_id"]) for d in data if d.get("student_id")]))
+    students = list(db.students.find({"_id": {"$in": student_ids}}))
+    student_map = {str(s["_id"]): s for s in students}
+
+    case_ids = list(set([d["case_id"] for d in data if d.get("case_id")]))
+    cases = list(db.cases.find({"_id": {"$in": case_ids}}))
+    case_map = {str(c["_id"]): c for c in cases}
+
+    category_ids = list(set([c["category_id"] for c in cases if c.get("category_id")]))
+    categories = list(db.case_categories.find({"_id": {"$in": category_ids}}))
+    category_map = {str(c["_id"]): c for c in categories}
+
     for d in data:
         d["_id"] = str(d["_id"])
         d["student_id"] = str(d["student_id"])
@@ -198,23 +213,23 @@ def get_counseling():
         # =====================
         # 🔥 STUDENT
         # =====================
-        student = db.students.find_one({"_id": ObjectId(d["student_id"])})
+        student = student_map.get(d["student_id"])
         d["student_name"] = student["name"] if student else "Unknown"
 
         # =====================
-        # 🔥 CASE + CATEGORY NAME (FIX UTAMA)
+        # 🔥 CASE + CATEGORY NAME
         # =====================
         case_name = None
 
         if d.get("case_id"):
-            case = db.cases.find_one({"_id": d["case_id"]})
+            case_id_str = str(d["case_id"])
+            case = case_map.get(case_id_str)
 
             if case:
                 # kalau pakai kategori resmi
                 if case.get("category_id"):
-                    category = db.case_categories.find_one({
-                        "_id": case["category_id"]
-                    })
+                    cat_id_str = str(case["category_id"])
+                    category = category_map.get(cat_id_str)
                     if category:
                         case_name = category["name"]
 

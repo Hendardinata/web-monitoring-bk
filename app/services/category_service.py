@@ -1,6 +1,7 @@
 from bson import ObjectId
 from app.utils.db import get_db
 from app.models.category_model import category_schema, pending_category_schema
+from app.services.point_service import update_points
 
 
 def add_category(name, points):
@@ -48,6 +49,19 @@ def approve_category(pending_id):
     )
 
     category_id = result.inserted_id
+
+    # 🔥 CARI KASUS LAMA UNTUK UPDATE POIN SISWA
+    cases_to_update = list(db.cases.find({"custom_category": name}))
+    for case in cases_to_update:
+        diff = points - case.get("points", 0)
+        if diff != 0:
+            update_points(
+                student_id=case["student_id"],
+                points=diff,
+                type="adjustment",
+                reason=f"Kategori '{name}' disetujui",
+                case_id=case["_id"]
+            )
 
     # 🔥 MIGRASI CASE LAMA
     db.cases.update_many(

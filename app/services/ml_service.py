@@ -36,8 +36,22 @@ def extract_features():
     X = []
     mapping = {}
 
+    # Pre-aggregate active cases per student
+    pipeline_cases = [
+        {"$match": {"status": {"$in": ["open", "ongoing"]}}},
+        {"$group": {"_id": "$student_id", "count": {"$sum": 1}}}
+    ]
+    active_cases_map = {str(r["_id"]): r["count"] for r in db.cases.aggregate(pipeline_cases)}
+
+    pipeline_counseling = [
+        {"$match": {"status": "ongoing"}},
+        {"$group": {"_id": "$student_id", "count": {"$sum": 1}}}
+    ]
+    ongoing_counseling_map = {str(r["_id"]): r["count"] for r in db.counselings.aggregate(pipeline_counseling)}
+
     for i, s in enumerate(students):
         sid = s["_id"]
+        sid_str = str(sid)
         student_logs = log_map.get(sid, [])
 
         recent_7d = sum(
@@ -48,15 +62,8 @@ def extract_features():
             l["points"] for l in student_logs if l["date"] >= last_30d
         )
 
-        active_cases = db.cases.count_documents({
-            "student_id": sid,
-            "status": {"$in": ["open", "ongoing"]}
-        })
-
-        ongoing_counseling = db.counselings.count_documents({
-            "student_id": sid,
-            "status": "ongoing"
-        })
+        active_cases = active_cases_map.get(sid_str, 0)
+        ongoing_counseling = ongoing_counseling_map.get(sid_str, 0)
 
         X.append([
             float(s.get("total_points", 0)),
@@ -66,7 +73,7 @@ def extract_features():
             float(ongoing_counseling)
         ])
 
-        mapping[i] = str(sid)
+        mapping[i] = {"sid": sid_str, "student": s}
 
     return np.array(X), mapping
 
@@ -154,8 +161,8 @@ def run_clustering():
     # LOOP STUDENTS
     # =========================
     for i in range(len(X)):
-        sid = mapping[i]
-        student = db.students.find_one({"_id": ObjectId(sid)})
+        sid = mapping[i]["sid"]
+        student = mapping[i]["student"]
 
         if not student:
             continue

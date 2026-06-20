@@ -7,6 +7,7 @@ from reportlab.lib.styles import getSampleStyleSheet
 
 from app.utils.db import get_db
 from app.services.point_service import calculate_risk
+from app.utils.helpers import to_object_id
 
 
 # ======================
@@ -21,11 +22,7 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 # ======================
 # 🔥 HELPER
 # ======================
-def to_object_id(val):
-    try:
-        return ObjectId(val) if not isinstance(val, ObjectId) else val
-    except:
-        return None
+
 
 
 # ======================

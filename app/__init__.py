@@ -1,5 +1,8 @@
-from flask import Flask
-from app.utils.db import init_db
+from flask import Flask, redirect, url_for
+from flask_login import LoginManager
+from bson import ObjectId
+from app.utils.db import init_db, get_db
+from app.models.user_model import User
 
 def create_app():
     app = Flask(__name__)
@@ -8,7 +11,23 @@ def create_app():
     # init database
     init_db(app)
 
+    # setup login manager
+    login_manager = LoginManager()
+    login_manager.login_view = "auth.login"
+    login_manager.login_message_category = "danger"
+    login_manager.init_app(app)
+
+    @login_manager.user_loader
+    def load_user(user_id):
+        db = get_db()
+        user_data = db.users.find_one({"_id": ObjectId(user_id)})
+        if user_data:
+            return User(user_data)
+        return None
+
     # register blueprints
+    from app.routes.auth_routes import auth_bp
+    app.register_blueprint(auth_bp)
     from app.routes.student_routes import student_bp
     app.register_blueprint(student_bp)
     
@@ -36,4 +55,16 @@ def create_app():
     from app.routes.ml_routes import ml_bp
     app.register_blueprint(ml_bp)
     
+    from flask import request
+    from flask_login import current_user
+
+    @app.before_request
+    def check_valid_login():
+        if request.endpoint and request.endpoint.startswith('static'):
+            return
+        if request.endpoint and request.endpoint.startswith('auth'):
+            return
+        if not current_user.is_authenticated:
+            return redirect(url_for('auth.login'))
+
     return app

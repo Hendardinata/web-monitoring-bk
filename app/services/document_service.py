@@ -4,6 +4,7 @@ from bson import ObjectId
 from werkzeug.utils import secure_filename
 from app.models.document_model import document_schema
 from app.utils.db import get_db
+from app.utils.helpers import to_object_id
 
 
 # ======================
@@ -27,13 +28,7 @@ def is_allowed(filename):
     return ext in ALLOWED_EXTENSIONS
 
 
-def to_object_id(val):
-    if not val:
-        return None
-    try:
-        return ObjectId(val)
-    except:
-        return None
+
 
 
 # ======================

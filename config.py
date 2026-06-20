@@ -6,4 +6,6 @@ load_dotenv()
 class Config:
     MONGO_URI = os.getenv("MONGO_URI")
     DB_NAME = os.getenv("DB_NAME")
-    SECRET_KEY = os.getenv("SECRET_KEY")
+    SECRET_KEY = os.getenv("SECRET_KEY", "default-dev-key")
+    EMAIL_SENDER = os.getenv("EMAIL_SENDER", "")
+    EMAIL_PASSWORD = os.getenv("EMAIL_PASSWORD", "")

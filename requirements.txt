@@ -6,3 +6,4 @@ Flask-Bcrypt
 scikit-learn
 pandas
 numpy
+reportlab  

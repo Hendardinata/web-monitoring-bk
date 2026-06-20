@@ -1,6 +1,6 @@
 from flask import Blueprint, request, send_file, render_template, jsonify
 from app.services.document_service import save_document, get_documents
-from app.services.letter_service import generate_letter  # 🔥 FIX DI SINI
+from app.services.letter_service import generate_letter
 from bson import ObjectId
 from app.utils.db import get_db
 import os
@@ -65,7 +65,7 @@ def delete_document_route(doc_id):
 
     try:
         doc = db.documents.find_one({"_id": ObjectId(doc_id)})
-    except:
+    except Exception as e:
         return jsonify({"error": "ID tidak valid"}), 400
 
     if not doc:
@@ -94,19 +94,17 @@ def list_documents():
 # ======================
 @document_bp.route("/documents/case/<case_id>", methods=["GET"])
 def get_by_case(case_id):
+    from app.services.document_service import _serialize
     db = get_db()
 
     try:
         data = list(db.documents.find({
             "case_id": ObjectId(case_id)
         }))
-    except:
+    except Exception as e:
         return jsonify([])
 
-    for d in data:
-        d["_id"] = str(d["_id"])
-
-    return jsonify(data)
+    return jsonify(_serialize(data))
 
 
 # ======================
@@ -114,19 +112,17 @@ def get_by_case(case_id):
 # ======================
 @document_bp.route("/documents/counseling/<cid>", methods=["GET"])
 def get_by_counseling(cid):
+    from app.services.document_service import _serialize
     db = get_db()
 
     try:
         data = list(db.documents.find({
             "counseling_id": ObjectId(cid)
         }))
-    except:
+    except Exception as e:
         return jsonify([])
 
-    for d in data:
-        d["_id"] = str(d["_id"])
-
-    return jsonify(data)
+    return jsonify(_serialize(data))
 
 
 # ======================
@@ -138,7 +134,7 @@ def download_document(doc_id):
 
     try:
         doc = db.documents.find_one({"_id": ObjectId(doc_id)})
-    except:
+    except Exception as e:
         return jsonify({"error": "ID tidak valid"}), 400
 
     if not doc:
@@ -148,6 +144,12 @@ def download_document(doc_id):
 
     if not file_path or not os.path.exists(file_path):
         return jsonify({"error": "File tidak ditemukan di server"}), 404
+
+    # Path traversal protection
+    from app.services.document_service import UPLOAD_FOLDER
+    real_path = os.path.realpath(file_path)
+    if not real_path.startswith(os.path.realpath(UPLOAD_FOLDER)):
+        return jsonify({"error": "Access denied"}), 403
 
     preview = request.args.get("preview")
 

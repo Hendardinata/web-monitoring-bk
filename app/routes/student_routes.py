@@ -1,5 +1,8 @@
 from flask import Blueprint, request, jsonify, render_template
-from app.services.student_service import *
+from app.services.student_service import create_student, get_all_students, get_student_by_id, delete_student, update_student, get_student_detail
+from app.utils.auth import admin_required
+from flask_login import current_user
+from app.services.audit_service import log_action
 
 student_bp = Blueprint("student", __name__, url_prefix="/students")
 
@@ -7,6 +10,8 @@ student_bp = Blueprint("student", __name__, url_prefix="/students")
 def create():
     data = request.json
     result, status = create_student(data)
+    if status == 201 and "id" in result:
+        log_action(current_user.id, "create", "student", result["id"], {"name": data.get("name")})
     return jsonify(result), status
 
 @student_bp.route("/create-page")
@@ -30,13 +35,18 @@ def get_one(id):
 
 
 @student_bp.route("/<id>", methods=["DELETE"])
+@admin_required
 def delete(id):
-    return jsonify(delete_student(id))
+    res = delete_student(id)
+    log_action(current_user.id, "delete", "student", id)
+    return jsonify(res)
 
 @student_bp.route("/<id>", methods=["PUT"])
 def update(id):
     data = request.json
     result, status = update_student(id, data)
+    if status == 200:
+        log_action(current_user.id, "update", "student", id, {"name": data.get("name")})
     return jsonify(result), status
 
 @student_bp.route("/list")

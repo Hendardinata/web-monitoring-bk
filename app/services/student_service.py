@@ -47,10 +47,17 @@ def get_student_by_id(student_id):
 
 def delete_student(student_id):
     db = get_db()
+    obj_id = ObjectId(student_id)
+    
+    # Cascade delete
+    db.cases.delete_many({"student_id": obj_id})
+    db.counselings.delete_many({"student_id": obj_id})
+    db.point_logs.delete_many({"student_id": obj_id})
+    db.documents.delete_many({"student_id": obj_id})
+    db.email_logs.delete_many({"student_id": obj_id})
+    db.students.delete_one({"_id": obj_id})
 
-    db.students.delete_one({"_id": ObjectId(student_id)})
-
-    return {"message": "Student deleted"}
+    return {"message": "Student and all related data deleted"}
 
 def update_student(student_id, data):
     db = get_db()
@@ -60,7 +67,7 @@ def update_student(student_id, data):
 
     try:
         obj_id = ObjectId(student_id)
-    except:
+    except Exception as e:
         return {"error": "ID tidak valid"}, 400
 
     # cek apakah student ada
@@ -98,7 +105,7 @@ def get_student_detail(student_id):
 
     try:
         obj_id = ObjectId(student_id)
-    except:
+    except Exception as e:
         return None
 
     # =====================
@@ -174,8 +181,50 @@ def get_student_detail(student_id):
         if c.get("date"):
             c["date"] = c["date"].isoformat()
 
+    # =====================
+    # 🔥 DOCUMENTS (FIX HYBRID)
+    # =====================
+    documents = list(db.documents.find({
+        "$or": [
+            {"student_id": obj_id},
+            {"student_id": student_id}
+        ]
+    }))
+
+    for d in documents:
+        d["_id"] = str(d["_id"])
+        d["student_id"] = str(d["student_id"])
+        if d.get("case_id"):
+            d["case_id"] = str(d["case_id"])
+        if d.get("counseling_id"):
+            d["counseling_id"] = str(d["counseling_id"])
+        if d.get("uploaded_by"):
+            d["uploaded_by"] = str(d["uploaded_by"])
+        if d.get("created_at"):
+            d["created_at"] = d["created_at"].isoformat()
+
+    # =====================
+    # 🔥 EMAIL LOGS (FIX HYBRID)
+    # =====================
+    emails = list(db.email_logs.find({
+        "$or": [
+            {"student_id": obj_id},
+            {"student_id": student_id}
+        ]
+    }))
+
+    for e in emails:
+        e["_id"] = str(e["_id"])
+        e["student_id"] = str(e["student_id"])
+        if e.get("sent_at"):
+            e["sent_at"] = e["sent_at"].isoformat()
+        if e.get("date"):
+            e["date"] = e["date"].isoformat()
+
     return {
         "student": student,
         "cases": cases,
-        "counseling": counseling
+        "counseling": counseling,
+        "documents": documents,
+        "emails": emails
     }

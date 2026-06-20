@@ -35,7 +35,7 @@
         background: var(--glass-white);
         backdrop-filter: blur(0px);
         border-radius: 32px;
-        border: 1px solid rgba(255,255,255,0.5);
+        border: 1px solid rgba(255, 255, 255, 0.5);
         box-shadow: var(--card-shadow);
         transition: var(--transition-smooth);
         overflow: hidden;
@@ -61,7 +61,7 @@
         right: -10%;
         width: 300px;
         height: 300px;
-        background: rgba(255,255,255,0.1);
+        background: rgba(255, 255, 255, 0.1);
         border-radius: 50%;
         pointer-events: none;
     }
@@ -73,7 +73,7 @@
         left: -5%;
         width: 200px;
         height: 200px;
-        background: rgba(255,255,255,0.08);
+        background: rgba(255, 255, 255, 0.08);
         border-radius: 50%;
         pointer-events: none;
     }
@@ -88,14 +88,14 @@
         font-weight: 700;
         font-size: 0.9rem;
         transition: var(--transition-smooth);
-        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
         position: relative;
         overflow: hidden;
     }
 
     .btn-premium-ml:hover {
         transform: translateY(-3px);
-        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
         background: white;
         color: #4338ca;
     }
@@ -135,7 +135,7 @@
     .kpi-premium:hover {
         transform: translateY(-4px);
         border-color: #e0e7ff;
-        box-shadow: 0 20px 30px -12px rgba(79,70,229,0.15);
+        box-shadow: 0 20px 30px -12px rgba(79, 70, 229, 0.15);
     }
 
     .kpi-icon-premium {
@@ -160,12 +160,12 @@
         background: white;
         border-radius: 20px;
         transition: var(--transition-smooth);
-        box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
     }
 
     .table-premium tbody tr:hover {
         transform: translateY(-2px);
-        box-shadow: 0 12px 20px -12px rgba(79,70,229,0.12);
+        box-shadow: 0 12px 20px -12px rgba(79, 70, 229, 0.12);
         background: #ffffff;
     }
 
@@ -197,26 +197,32 @@
         align-items: center;
         gap: 6px;
     }
+
     .badge-aman {
         background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
         color: #065f46;
     }
+
     .badge-perhatian {
         background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
         color: #92400e;
     }
+
     .badge-risiko {
         background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
         color: #991b1b;
     }
+
     .badge-anomaly {
         background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
         color: #92400e;
     }
+
     .badge-normal {
         background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
         color: #065f46;
     }
+
     .badge-ml {
         background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
         color: #3730a3;
@@ -226,7 +232,7 @@
     .icon-circle {
         width: 36px;
         height: 36px;
-        background: linear-gradient(135deg, rgba(79,70,229,0.1) 0%, rgba(124,58,237,0.1) 100%);
+        background: linear-gradient(135deg, rgba(79, 70, 229, 0.1) 0%, rgba(124, 58, 237, 0.1) 100%);
         border-radius: 18px;
         display: inline-flex;
         align-items: center;
@@ -244,6 +250,7 @@
         transition: var(--transition-smooth);
         color: #1e293b;
     }
+
     .btn-outline-premium:hover {
         background: #f8fafc;
         border-color: #4f46e5;
@@ -255,14 +262,16 @@
         display: inline-block;
         width: 24px;
         height: 24px;
-        border: 3px solid rgba(79,70,229,0.2);
+        border: 3px solid rgba(79, 70, 229, 0.2);
         border-radius: 50%;
         border-top-color: #4f46e5;
         animation: spin 0.8s ease-in-out infinite;
     }
 
     @keyframes spin {
-        to { transform: rotate(360deg); }
+        to {
+            transform: rotate(360deg);
+        }
     }
 
     /* Animations */
@@ -271,6 +280,7 @@
             opacity: 0;
             transform: translateY(20px);
         }
+
         to {
             opacity: 1;
             transform: translateY(0);
@@ -282,8 +292,15 @@
     }
 
     @keyframes pulseUpdate {
-        0%, 100% { opacity: 1; }
-        50% { opacity: 0.5; }
+
+        0%,
+        100% {
+            opacity: 1;
+        }
+
+        50% {
+            opacity: 0.5;
+        }
     }
 
     .pulse-update {
@@ -304,7 +321,7 @@
         border-radius: 40px;
         padding: 0.6rem 1.2rem;
         font-size: 0.75rem;
-        box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
         border: 1px solid #e2e8f0;
     }
 
@@ -316,7 +333,7 @@
         padding: 1rem 1.5rem;
         border-radius: 20px;
         background: white;
-        box-shadow: 0 20px 35px -12px rgba(0,0,0,0.15);
+        box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.15);
         z-index: 10000;
         animation: slideIn 0.3s ease;
         border-left: 4px solid;
@@ -327,6 +344,7 @@
             transform: translateX(100%);
             opacity: 0;
         }
+
         to {
             transform: translateX(0);
             opacity: 1;
@@ -338,103 +356,15 @@
             transform: translateX(0);
             opacity: 1;
         }
+
         to {
             transform: translateX(100%);
             opacity: 0;
         }
     }
 
-    /* Machine Loading Overlay */
-    .machine-loading-overlay {
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        background: rgba(0,0,0,0.7);
-        backdrop-filter: blur(8px);
-        z-index: 10001;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        animation: fadeIn 0.3s ease;
-    }
-
-    @keyframes fadeIn {
-        from { opacity: 0; }
-        to { opacity: 1; }
-    }
-
-    .machine-loading-card {
-        background: linear-gradient(135deg, #1e1b4b 0%, #2e1065 100%);
-        border-radius: 48px;
-        padding: 2rem 3rem;
-        text-align: center;
-        box-shadow: 0 40px 60px -20px rgba(0,0,0,0.4);
-        border: 1px solid rgba(139,92,246,0.3);
-        animation: pulseGlow 1s ease-in-out infinite;
-    }
-
-    @keyframes pulseGlow {
-        0%, 100% { box-shadow: 0 0 0 0 rgba(139,92,246,0.4); }
-        50% { box-shadow: 0 0 20px 10px rgba(139,92,246,0.2); }
-    }
-
-    .machine-icon {
-        font-size: 4rem;
-        color: #8b5cf6;
-        margin-bottom: 1rem;
-        animation: machineSpin 2s linear infinite;
-    }
-
-    @keyframes machineSpin {
-        0% { transform: rotate(0deg); }
-        100% { transform: rotate(360deg); }
-    }
-
-    .machine-text {
-        color: white;
-        font-family: 'Courier New', monospace;
-        letter-spacing: 2px;
-    }
-
     .machine-progress-bar {
-        width: 300px;
-        height: 6px;
-        background: rgba(255,255,255,0.2);
-        border-radius: 3px;
-        overflow: hidden;
-        margin: 1rem auto;
-    }
-
-    .machine-progress-fill {
-        height: 100%;
-        background: linear-gradient(90deg, #8b5cf6, #4f46e5);
-        border-radius: 3px;
-        animation: progressAnimation 0.5s ease-out infinite alternate;
-    }
-
-    @keyframes progressAnimation {
-        from { width: 10%; }
-        to { width: 90%; }
-    }
-
-    /* Responsive */
-    @media (max-width: 768px) {
-        .kpi-premium h3 {
-            font-size: 1.5rem;
-        }
-        .btn-premium-ml {
-            width: 100%;
-            margin-top: 1rem;
-        }
-        .machine-loading-card {
-            padding: 1.5rem 2rem;
-            margin: 1rem;
-        }
-        .machine-progress-bar {
-            width: 250px;
-        }
+        width: 250px;
     }
 </style>
 
@@ -452,308 +382,199 @@
                     </div>
                 </div>
             </div>
-            <button onclick="runML()" class="btn-premium-ml" id="ml-btn">
-                <i class="fas fa-brain me-2"></i>
-                <span id="btn-text">Jalankan Analisis ML</span>
-                <span id="btn-loading" style="display: none;">
-                    <span class="loading-spinner-premium ms-2" style="width: 16px; height: 16px;"></span>
-                </span>
-            </button>
-        </div>
-        <div class="row mt-4 g-3">
-            <div class="col-auto">
-                <div class="stats-badge" style="background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); border-radius: 40px; padding: 0.3rem 1rem; color: white;">
-                    <i class="fas fa-robot me-1"></i> AI Decision System Active
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- KPI CARDS PREMIUM -->
-    <div class="row mb-4 g-3" id="kpi-cards">
-        <div class="col-md-3 col-sm-6">
-            <div class="kpi-premium">
-                <div class="kpi-icon-premium" style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);">
-                    <i class="fas fa-users fa-lg text-primary"></i>
-                </div>
-                <h6 class="text-muted mb-1 small">Total Siswa</h6>
-                <h3 id="kpi-total" class="mb-0 fw-bold fs-1">-</h3>
-                <small class="text-muted">Terdaftar aktif</small>
-            </div>
-        </div>
-
-        <div class="col-md-2 col-sm-6">
-            <div class="kpi-premium">
-                <div class="kpi-icon-premium" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);">
-                    <i class="fas fa-shield-alt fa-lg text-success"></i>
-                </div>
-                <h6 class="text-muted mb-1 small">Aman</h6>
-                <h3 id="kpi-aman" class="mb-0 fw-bold fs-1 text-success">-</h3>
-                <small class="text-muted">Status rendah</small>
-            </div>
-        </div>
-
-        <div class="col-md-2 col-sm-6">
-            <div class="kpi-premium">
-                <div class="kpi-icon-premium" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);">
-                    <i class="fas fa-exclamation-triangle fa-lg text-warning"></i>
-                </div>
-                <h6 class="text-muted mb-1 small">Perhatian</h6>
-                <h3 id="kpi-perhatian" class="mb-0 fw-bold fs-1 text-warning">-</h3>
-                <small class="text-muted">Perlu monitoring</small>
-            </div>
-        </div>
-
-        <div class="col-md-2 col-sm-6">
-            <div class="kpi-premium">
-                <div class="kpi-icon-premium" style="background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);">
-                    <i class="fas fa-chart-line fa-lg text-danger"></i>
-                </div>
-                <h6 class="text-muted mb-1 small">Risiko Tinggi</h6>
-                <h3 id="kpi-tinggi" class="mb-0 fw-bold fs-1 text-danger">-</h3>
-                <small class="text-muted">Butuh intervensi</small>
-            </div>
-        </div>
-
-        <div class="col-md-3 col-sm-6">
-            <div class="kpi-premium">
-                <div class="kpi-icon-premium" style="background: linear-gradient(135deg, #e9d5ff 0%, #d8b4fe 100%);">
-                    <i class="fas fa-robot fa-lg text-purple"></i>
-                </div>
-                <h6 class="text-muted mb-1 small">Anomali</h6>
-                <h3 id="kpi-anomaly" class="mb-0 fw-bold fs-1" style="color: #7c3aed;">-</h3>
-                <small class="text-muted">Deteksi AI anomaly</small>
-            </div>
-        </div>
-    </div>
-
-    <!-- TABLE SECTION PREMIUM -->
-    <div class="card-premium fade-in-up" style="animation-delay: 0.1s;">
-        <div class="px-4 pt-4 pb-2">
-            <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
-                <div class="d-flex align-items-center gap-2">
-                    <div class="icon-circle">
-                        <i class="fas fa-chart-simple text-primary" style="font-size: 1.1rem;"></i>
-                    </div>
-                    <div>
-                        <h5 class="fw-bold mb-0">Prioritas Penanganan Siswa</h5>
-                        <p class="text-muted small mb-0">AI Decision System · Machine Learning Behavior Tracking</p>
+            <div class="row mt-4 g-3">
+                <div class="col-auto">
+                    <div class="stats-badge"
+                        style="background: rgba(255,255,255,0.2); backdrop-filter: blur(10px); border-radius: 40px; padding: 0.3rem 1rem; color: white;">
+                        <i class="fas fa-robot me-1"></i> AI Decision System Active
                     </div>
                 </div>
-                <div class="d-flex gap-2">
-                    <button class="btn-outline-premium" onclick="exportData()">
-                        <i class="fas fa-download me-1"></i> Export
-                    </button>
-                    <button class="btn-outline-premium" onclick="refreshData()">
-                        <i class="fas fa-sync-alt me-1"></i> Refresh
-                    </button>
+            </div>
+        </div>
+
+        <!-- KPI CARDS PREMIUM -->
+        <div class="row mb-4 g-3" id="kpi-cards">
+            <div class="col-md-3 col-sm-6">
+                <div class="kpi-premium">
+                    <div class="kpi-icon-premium"
+                        style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);">
+                        <i class="fas fa-users fa-lg text-primary"></i>
+                    </div>
+                    <h6 class="text-muted mb-1 small">Total Siswa</h6>
+                    <h3 id="kpi-total" class="mb-0 fw-bold fs-1">-</h3>
+                    <small class="text-muted">Terdaftar aktif</small>
+                </div>
+            </div>
+
+            <div class="col-md-2 col-sm-6">
+                <div class="kpi-premium">
+                    <div class="kpi-icon-premium"
+                        style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);">
+                        <i class="fas fa-shield-alt fa-lg text-success"></i>
+                    </div>
+                    <h6 class="text-muted mb-1 small">Aman</h6>
+                    <h3 id="kpi-aman" class="mb-0 fw-bold fs-1 text-success">-</h3>
+                    <small class="text-muted">Status rendah</small>
+                </div>
+            </div>
+
+            <div class="col-md-2 col-sm-6">
+                <div class="kpi-premium">
+                    <div class="kpi-icon-premium"
+                        style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);">
+                        <i class="fas fa-exclamation-triangle fa-lg text-warning"></i>
+                    </div>
+                    <h6 class="text-muted mb-1 small">Perhatian</h6>
+                    <h3 id="kpi-perhatian" class="mb-0 fw-bold fs-1 text-warning">-</h3>
+                    <small class="text-muted">Perlu monitoring</small>
+                </div>
+            </div>
+
+            <div class="col-md-2 col-sm-6">
+                <div class="kpi-premium">
+                    <div class="kpi-icon-premium"
+                        style="background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);">
+                        <i class="fas fa-chart-line fa-lg text-danger"></i>
+                    </div>
+                    <h6 class="text-muted mb-1 small">Risiko Tinggi</h6>
+                    <h3 id="kpi-tinggi" class="mb-0 fw-bold fs-1 text-danger">-</h3>
+                    <small class="text-muted">Butuh intervensi</small>
+                </div>
+            </div>
+
+            <div class="col-md-3 col-sm-6">
+                <div class="kpi-premium">
+                    <div class="kpi-icon-premium"
+                        style="background: linear-gradient(135deg, #e9d5ff 0%, #d8b4fe 100%);">
+                        <i class="fas fa-robot fa-lg text-purple"></i>
+                    </div>
+                    <h6 class="text-muted mb-1 small">Anomali</h6>
+                    <h3 id="kpi-anomaly" class="mb-0 fw-bold fs-1" style="color: #7c3aed;">-</h3>
+                    <small class="text-muted">Deteksi AI anomaly</small>
                 </div>
             </div>
         </div>
 
-        <div class="card-body px-0 pt-2 pb-4">
-            <div class="table-responsive px-3">
-                <table class="table-premium">
-                    <thead>
-                        <tr>
-                            <th class="ps-4">Siswa</th>
-                            <th>Kelas</th>
-                            <th class="text-center">Poin</th>
-                            <th class="text-center">Risk Level</th>
-                            <th class="text-center">ML Insight</th>
-                            <th class="text-center">Anomali</th>
-                            <th class="text-center pe-4">Rekomendasi</th>
-                        </tr>
-                    </thead>
-                    <tbody id="ml-table-body">
-                        <tr>
-                            <td colspan="7" class="text-center py-5">
-                                <div class="loading-spinner-premium" style="width: 40px; height: 40px; margin: 0 auto 1rem;"></div>
-                                <p class="text-muted">Klik "Jalankan Analisis ML" untuk memulai</p>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
+        <!-- TABLE SECTION PREMIUM -->
+        <div class="card-premium fade-in-up" style="animation-delay: 0.1s;">
+            <div class="px-4 pt-4 pb-2">
+                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+                    <div class="d-flex align-items-center gap-2">
+                        <div class="icon-circle">
+                            <i class="fas fa-chart-simple text-primary" style="font-size: 1.1rem;"></i>
+                        </div>
+                        <div>
+                            <h5 class="fw-bold mb-0">Prioritas Penanganan Siswa</h5>
+                            <p class="text-muted small mb-0">AI Decision System · Machine Learning Behavior Tracking</p>
+                        </div>
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn-outline-premium" onclick="exportData()">
+                            <i class="fas fa-download me-1"></i> Export
+                        </button>
+                        <button class="btn-outline-premium" onclick="refreshData()">
+                            <i class="fas fa-sync-alt me-1"></i> Refresh
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Filter Section -->
+                <div class="row g-2 mt-3 px-3">
+                    <div class="col-md-3">
+                        <div class="input-group">
+                            <span class="input-group-text bg-white border-end-0"><i
+                                    class="fas fa-search text-muted"></i></span>
+                            <input type="text" id="searchInput" class="form-control border-start-0 ps-0"
+                                placeholder="Cari nama atau kelas..." onkeyup="applyFilters()">
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <select id="riskFilter" class="form-select" onchange="applyFilters()">
+                            <option value="">Semua Risk Level</option>
+                            <option value="Aman">Aman</option>
+                            <option value="Perhatian">Perhatian</option>
+                            <option value="Risiko Tinggi">Risiko Tinggi</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select id="anomalyFilter" class="form-select" onchange="applyFilters()">
+                            <option value="">Semua Status ML</option>
+                            <option value="true">Anomali Terdeteksi</option>
+                            <option value="false">Normal</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <select id="sortFilter" class="form-select" onchange="applyFilters()">
+                            <option value="points_desc">Poin (Tertinggi)</option>
+                            <option value="points_asc">Poin (Terendah)</option>
+                            <option value="name_asc">Nama (A-Z)</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-body px-0 pt-2 pb-4">
+                <div class="table-responsive px-3">
+                    <table class="table-premium">
+                        <thead>
+                            <tr>
+                                <th class="ps-4">Siswa</th>
+                                <th>Kelas</th>
+                                <th class="text-center">Poin</th>
+                                <th class="text-center">Risk Level</th>
+                                <th class="text-center">ML Insight</th>
+                                <th class="text-center">Anomali</th>
+                                <th class="text-center pe-4">Rekomendasi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="ml-table-body">
+                            <tr>
+                                <td colspan="7" class="text-center py-5">
+                                    <div class="loading-spinner-premium"
+                                        style="width: 40px; height: 40px; margin: 0 auto 1rem;"></div>
+                                    <p class="text-muted">Klik "Jalankan Analisis ML" untuk memulai</p>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
             </div>
         </div>
     </div>
-</div>
 
-<!-- FLOATING STATS PREMIUM -->
-<div class="floating-stats-premium">
-    <div class="stat-card-premium" id="last-update">
-        <i class="fas fa-clock me-1 text-muted"></i>
-        <span>Belum dianalisis</span>
-    </div>
-</div>
-
-<script>
-// ========== MACHINE SOUND EFFECT ==========
-let audioContext = null;
-let isSoundPlaying = false;
-let soundInterval = null;
-
-// Create Web Audio API context for machine sound
-function initAudioContext() {
-    if (audioContext) return audioContext;
-    audioContext = new (window.AudioContext || window.webkitAudioContext)();
-    return audioContext;
-}
-
-// Play machine loading sound (industrial/computer processing sound)
-function startMachineSound() {
-    if (isSoundPlaying) return;
-    
-    try {
-        const ctx = initAudioContext();
-        if (ctx.state === 'suspended') {
-            ctx.resume();
-        }
-        
-        isSoundPlaying = true;
-        
-        // Create oscillator for continuous machine hum
-        const humOsc = ctx.createOscillator();
-        const humGain = ctx.createGain();
-        humOsc.type = 'sawtooth';
-        humOsc.frequency.value = 60;
-        humGain.gain.value = 0.15;
-        humOsc.connect(humGain);
-        humGain.connect(ctx.destination);
-        humOsc.start();
-        
-        // Create beep interval for data processing sound
-        let beepCount = 0;
-        soundInterval = setInterval(() => {
-            if (!isSoundPlaying) return;
-            
-            const now = ctx.currentTime;
-            const osc = ctx.createOscillator();
-            const gain = ctx.createGain();
-            
-            // Alternating beep frequencies for machine-like sound
-            const freq = beepCount % 2 === 0 ? 880 : 440;
-            osc.type = 'sine';
-            osc.frequency.value = freq;
-            
-            gain.gain.value = 0.3;
-            gain.gain.exponentialRampToValueAtTime(0.00001, now + 0.15);
-            
-            osc.connect(gain);
-            gain.connect(ctx.destination);
-            osc.start();
-            osc.stop(now + 0.15);
-            
-            beepCount++;
-        }, 800);
-        
-        // Store oscillator to stop later
-        window.currentHumOsc = humOsc;
-        window.currentHumGain = humGain;
-        
-    } catch (err) {
-        console.warn('Audio not supported:', err);
-    }
-}
-
-function stopMachineSound() {
-    isSoundPlaying = false;
-    
-    if (soundInterval) {
-        clearInterval(soundInterval);
-        soundInterval = null;
-    }
-    
-    if (window.currentHumOsc) {
-        try {
-            window.currentHumOsc.stop();
-        } catch(e) {}
-        window.currentHumOsc = null;
-    }
-    
-    if (window.currentHumGain) {
-        window.currentHumGain = null;
-    }
-}
-
-// Show machine loading overlay with animation
-function showMachineLoadingOverlay() {
-    const overlay = document.createElement('div');
-    overlay.className = 'machine-loading-overlay';
-    overlay.id = 'machineLoadingOverlay';
-    overlay.innerHTML = `
-        <div class="machine-loading-card">
-            <div class="machine-icon">
-                <i class="fas fa-microchip"></i>
-            </div>
-            <h4 class="machine-text mb-2">AI Processing</h4>
-            <p class="machine-text text-white-50 small mb-3">Machine Learning Algorithm Running...</p>
-            <div class="machine-progress-bar">
-                <div class="machine-progress-fill"></div>
-            </div>
-            <div class="mt-3">
-                <span class="machine-text" style="font-size: 0.7rem;">
-                    <i class="fas fa-database me-1"></i> Analyzing student behavior patterns
-                </span>
-            </div>
-            <div class="mt-2">
-                <span class="machine-text" style="font-size: 0.7rem;" id="loading-timer">
-                    Estimated time: 5-10 seconds
-                </span>
-            </div>
+    <!-- FLOATING STATS PREMIUM -->
+    <div class="floating-stats-premium">
+        <div class="stat-card-premium" id="last-update">
+            <i class="fas fa-clock me-1 text-muted"></i>
+            <span>Belum dianalisis</span>
         </div>
-    `;
-    document.body.appendChild(overlay);
-    
-    // Start machine sound
-    startMachineSound();
-    
-    // Update timer countdown every second
-    let seconds = 0;
-    const timerInterval = setInterval(() => {
-        seconds++;
-        const timerEl = document.getElementById('loading-timer');
-        if (timerEl && overlay.parentElement) {
-            timerEl.innerHTML = `Processing... ${seconds}s`;
-        } else {
-            clearInterval(timerInterval);
+    </div>
+
+    <script>
+        // ========== ML ANALYTICS FUNCTIONS ==========
+
+        // ========== OTHER FUNCTIONS ==========
+        let currentData = [];
+
+        function getRiskBadgeClass(risk) {
+            if (risk === "Aman") return "badge-aman";
+            if (risk === "Perhatian") return "badge-perhatian";
+            if (risk === "Risiko Tinggi") return "badge-risiko";
+            return "badge-aman";
         }
-    }, 1000);
-    
-    overlay.timerInterval = timerInterval;
-}
 
-function hideMachineLoadingOverlay() {
-    const overlay = document.getElementById('machineLoadingOverlay');
-    if (overlay) {
-        if (overlay.timerInterval) clearInterval(overlay.timerInterval);
-        overlay.remove();
-    }
-    stopMachineSound();
-}
+        function getRiskIcon(risk) {
+            if (risk === "Aman") return "fa-shield-alt";
+            if (risk === "Perhatian") return "fa-exclamation-triangle";
+            if (risk === "Risiko Tinggi") return "fa-skull-crosswalk";
+            return "fa-question-circle";
+        }
 
-// ========== OTHER FUNCTIONS ==========
-let currentData = [];
-
-function getRiskBadgeClass(risk) {
-    if (risk === "Aman") return "badge-aman";
-    if (risk === "Perhatian") return "badge-perhatian";
-    if (risk === "Risiko Tinggi") return "badge-risiko";
-    return "badge-aman";
-}
-
-function getRiskIcon(risk) {
-    if (risk === "Aman") return "fa-shield-alt";
-    if (risk === "Perhatian") return "fa-exclamation-triangle";
-    if (risk === "Risiko Tinggi") return "fa-skull-crosswalk";
-    return "fa-question-circle";
-}
-
-function showNotification(message, type) {
-    const notification = document.createElement('div');
-    notification.className = 'notification-premium';
-    notification.style.borderLeftColor = type === 'success' ? '#10b981' : '#ef4444';
-    notification.innerHTML = `
+        function showNotification(message, type) {
+            const notification = document.createElement('div');
+            notification.className = 'notification-premium';
+            notification.style.borderLeftColor = type === 'success' ? '#10b981' : '#ef4444';
+            notification.innerHTML = `
         <div class="d-flex align-items-center gap-3">
             <div class="icon-circle" style="background: ${type === 'success' ? 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)' : 'linear-gradient(135deg, #fee2e2 0%, #fecaca 100%)'};">
                 <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'} ${type === 'success' ? 'text-success' : 'text-danger'}"></i>
@@ -764,86 +585,144 @@ function showNotification(message, type) {
             </div>
         </div>
     `;
-    document.body.appendChild(notification);
-    setTimeout(() => {
-        notification.style.animation = 'slideOut 0.3s ease';
-        setTimeout(() => notification.remove(), 300);
-    }, 3000);
-}
-
-function animateKPI(elementId, newValue) {
-    const element = document.getElementById(elementId);
-    if (!element) return;
-    const oldValue = parseInt(element.innerText) || 0;
-    const difference = newValue - oldValue;
-    const duration = 500;
-    const steps = 30;
-    const stepDuration = duration / steps;
-    const increment = difference / steps;
-    let currentStep = 0;
-    const timer = setInterval(() => {
-        currentStep++;
-        const currentValue = oldValue + (increment * currentStep);
-        element.innerText = Math.round(currentValue);
-        if (currentStep >= steps) {
-            element.innerText = newValue;
-            clearInterval(timer);
-            element.closest('.kpi-premium')?.classList.add('pulse-update');
-            setTimeout(() => element.closest('.kpi-premium')?.classList.remove('pulse-update'), 300);
+            document.body.appendChild(notification);
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
         }
-    }, stepDuration);
-}
 
-async function updateKPIs() {
-    try {
-        const kpiRes = await fetch("/dashboard/kpi");
-        if (!kpiRes.ok) throw new Error('Failed to fetch KPI');
-        const kpi = await kpiRes.json();
-        animateKPI('kpi-total', kpi.total || 0);
-        animateKPI('kpi-aman', kpi.aman || 0);
-        animateKPI('kpi-perhatian', kpi.perhatian || 0);
-        animateKPI('kpi-tinggi', kpi.tinggi || 0);
-        animateKPI('kpi-anomaly', kpi.anomaly || 0);
-    } catch (err) {
-        console.error('KPI update error:', err);
-    }
-}
-
-function escapeHtml(str) {
-    if (!str) return '';
-    return str.replace(/[&<>]/g, function(m) {
-        if (m === '&') return '&amp;';
-        if (m === '<') return '&lt;';
-        if (m === '>') return '&gt;';
-        return m;
-    });
-}
-
-async function renderTable() {
-    const tbody = document.getElementById("ml-table-body");
-    try {
-        const res = await fetch("/dashboard/run-ml");
-        if (!res.ok) throw new Error('Failed to fetch data');
-        const data = await res.json();
-        currentData = data;
-        if (!data || data.length === 0) {
-            tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-muted">Tidak ada data siswa</td></tr>`;
-            return;
+        function animateKPI(elementId, newValue) {
+            const element = document.getElementById(elementId);
+            if (!element) return;
+            const oldValue = parseInt(element.innerText) || 0;
+            const difference = newValue - oldValue;
+            const duration = 500;
+            const steps = 30;
+            const stepDuration = duration / steps;
+            const increment = difference / steps;
+            let currentStep = 0;
+            const timer = setInterval(() => {
+                currentStep++;
+                const currentValue = oldValue + (increment * currentStep);
+                element.innerText = Math.round(currentValue);
+                if (currentStep >= steps) {
+                    element.innerText = newValue;
+                    clearInterval(timer);
+                    element.closest('.kpi-premium')?.classList.add('pulse-update');
+                    setTimeout(() => element.closest('.kpi-premium')?.classList.remove('pulse-update'), 300);
+                }
+            }, stepDuration);
         }
-        tbody.innerHTML = '';
-        data.forEach((s, index) => {
-            const riskBadgeClass = getRiskBadgeClass(s.risk_level);
-            const riskIcon = getRiskIcon(s.risk_level);
-            const mlRiskClass = s.ml_risk ? getRiskBadgeClass(s.ml_risk) : 'badge-ml';
-            const isMismatch = s.ml_risk && s.ml_risk !== s.risk_level;
-            const recList = (s.recommendations || [])
-                .map(r => `<li class="mb-1 text-muted small"><i class="fas fa-arrow-right me-2 text-primary" style="font-size: 0.65rem;"></i>${escapeHtml(r)}</li>`)
-                .join('');
-            const row = document.createElement('tr');
-            row.style.opacity = '0';
-            row.style.transform = 'translateY(10px)';
-            row.innerHTML = `
-                <td class="ps-4" style="border-radius: 20px 0 0 20px;">
+
+        async function updateKPIs() {
+            try {
+                const kpiRes = await fetch("/dashboard/kpi");
+                if (!kpiRes.ok) throw new Error('Failed to fetch KPI');
+                const kpi = await kpiRes.json();
+                animateKPI('kpi-total', kpi.total || 0);
+                animateKPI('kpi-aman', kpi.aman || 0);
+                animateKPI('kpi-perhatian', kpi.perhatian || 0);
+                animateKPI('kpi-tinggi', kpi.tinggi || 0);
+                animateKPI('kpi-anomaly', kpi.anomaly || 0);
+            } catch (err) {
+                console.error('KPI update error:', err);
+            }
+        }
+
+        function escapeHtml(str) {
+            if (!str) return '';
+            return str.replace(/[&<>]/g, function (m) {
+                if (m === '&') return '&amp;';
+                if (m === '<') return '&lt;';
+                if (m === '>') return '&gt;';
+                return m;
+            });
+        }
+
+        async function fetchMLData() {
+            const res = await fetch("/dashboard/run-ml");
+            if (!res.ok) throw new Error('Failed to fetch data');
+            const data = await res.json();
+            currentData = data;
+            return data;
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById("ml-table-body");
+            try {
+                const data = currentData;
+                if (!data || data.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-muted">Tidak ada data siswa</td></tr>`;
+                    return;
+                }
+                tbody.innerHTML = '';
+                const searchQuery = document.getElementById("searchInput")?.value.toLowerCase() || "";
+                const riskFilter = document.getElementById("riskFilter")?.value || "";
+                const anomalyFilter = document.getElementById("anomalyFilter")?.value || "";
+                const sortFilter = document.getElementById("sortFilter")?.value || "points_desc";
+
+                let filteredData = data.filter(s => {
+                    const matchSearch = (s.name || '').toLowerCase().includes(searchQuery) || (s.class || '').toLowerCase().includes(searchQuery);
+                    const matchRisk = riskFilter ? s.risk_level === riskFilter : true;
+                    const matchAnomaly = anomalyFilter ? (anomalyFilter === 'true' ? s.anomaly === true : s.anomaly === false) : true;
+                    return matchSearch && matchRisk && matchAnomaly;
+                });
+
+                filteredData.sort((a, b) => {
+                    if (sortFilter === 'points_desc') return (b.points || 0) - (a.points || 0);
+                    if (sortFilter === 'points_asc') return (a.points || 0) - (b.points || 0);
+                    if (sortFilter === 'name_asc') return (a.name || '').localeCompare(b.name || '');
+                    return 0;
+                });
+
+                if (filteredData.length === 0) {
+                    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-muted">Tidak ada data siswa yang sesuai filter</td></tr>`;
+                    return;
+                }
+
+                filteredData.forEach((s, index) => {
+                    const riskBadgeClass = getRiskBadgeClass(s.risk_level);
+                    const riskIcon = getRiskIcon(s.risk_level);
+                    const mlRiskClass = s.ml_risk ? getRiskBadgeClass(s.ml_risk) : 'badge-ml';
+                    const isMismatch = s.ml_risk && s.ml_risk !== s.risk_level;
+
+                    // Highlight row based on risk
+                    let rowStyle = '';
+                    if (s.risk_level === 'Risiko Tinggi') {
+                        rowStyle = 'background-color: rgba(239, 68, 68, 0.05);';
+                    } else if (s.risk_level === 'Perhatian') {
+                        rowStyle = 'background-color: rgba(245, 158, 11, 0.05);';
+                    }
+
+                    const recList = (s.recommendations || [])
+                        .map(r => {
+                            if (!r) return '';
+                            let badgeColor = '#3b82f6'; // info
+                            let badgeBg = '#eff6ff';
+                            if (r.priority === 'danger') { badgeColor = '#ef4444'; badgeBg = '#fef2f2'; }
+                            else if (r.priority === 'warning') { badgeColor = '#f59e0b'; badgeBg = '#fffbeb'; }
+                            else if (r.priority === 'success') { badgeColor = '#10b981'; badgeBg = '#ecfdf5'; }
+
+                            return `
+                    <div class="mb-2 p-2 border rounded-3 text-start" style="background: ${badgeBg}; border-color: rgba(0,0,0,0.05) !important;">
+                        <div class="d-flex align-items-center gap-2 mb-1">
+                            <div class="icon-circle" style="width: 24px; height: 24px; background: white; color: ${badgeColor}; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
+                                <i class="fas ${escapeHtml(r.icon)}" style="font-size: 0.65rem;"></i>
+                            </div>
+                            <span class="fw-bold" style="font-size: 0.75rem; color: ${badgeColor};">${escapeHtml(r.title)}</span>
+                        </div>
+                        <p class="mb-1 text-muted" style="font-size: 0.65rem; line-height: 1.3;">${escapeHtml(r.desc)}</p>
+                        <a href="${escapeHtml(r.action_url)}" class="btn btn-sm m-0 py-1 px-2" style="font-size: 0.6rem; font-weight: 600; color: ${badgeColor}; background: white; border: 1px solid ${badgeColor};">Aksi &rarr;</a>
+                    </div>
+                    `;
+                        })
+                        .join('');
+                    const row = document.createElement('tr');
+                    row.style.opacity = '0';
+                    row.style.transform = 'translateY(10px)';
+                    row.innerHTML = `
+                <td class="ps-4" style="border-radius: 20px 0 0 20px; ${rowStyle}">
                     <div class="d-flex align-items-center gap-2">
                         <div class="icon-circle" style="width: 32px; height: 32px;">
                             <i class="fas fa-user-graduate text-primary fa-sm"></i>
@@ -853,146 +732,95 @@ async function renderTable() {
                         </div>
                     </div>
                   </td>
-                  <td>
+                  <td style="${rowStyle}">
                     <span class="badge-premium" style="background: #f1f5f9; color: #1e293b;">${escapeHtml(s.class || '-')}</span>
                   </td>
-                 <td class="text-center">
+                 <td class="text-center" style="${rowStyle}">
                     <span class="fw-bold">${s.points || 0}</span>
                     <span class="text-muted small"> poin</span>
                   </td>
-                 <td class="text-center">
+                 <td class="text-center" style="${rowStyle}">
                     <span class="badge-premium ${riskBadgeClass}"><i class="fas ${riskIcon} me-1"></i>${s.risk_level}</span>
                   </td>
-                 <td class="text-center">
+                 <td class="text-center" style="${rowStyle}">
                     ${s.ml_risk ? `<span class="badge-premium ${mlRiskClass}"><i class="fas fa-microchip me-1"></i>${s.ml_risk}</span>` : '<span class="text-muted">-</span>'}
                     ${isMismatch ? `<div class="mt-1"><span class="badge-premium" style="background: #fef3c7; color: #92400e;"><i class="fas fa-exclamation-circle me-1"></i>Konflik</span></div>` : ''}
                   </td>
-                 <td class="text-center">
-                    ${s.anomaly ? 
-                        `<span class="badge-premium badge-anomaly"><i class="fas fa-robot me-1"></i>Anomali</span>` : 
-                        `<span class="badge-premium badge-normal"><i class="fas fa-check-circle me-1"></i>Normal</span>`
-                    }
+                 <td class="text-center" style="${rowStyle}">
+                    ${s.anomaly ?
+                            `<span class="badge-premium badge-anomaly"><i class="fas fa-robot me-1"></i>Anomali</span>` :
+                            `<span class="badge-premium badge-normal"><i class="fas fa-check-circle me-1"></i>Normal</span>`
+                        }
                   </td>
-                 <td class="text-center pe-4">
+                 <td class="text-center pe-4" style="${rowStyle} border-radius: 0 20px 20px 0;">
                     ${recList ? `<ul class="mb-0 ps-3 text-start" style="list-style: none;">${recList}</ul>` : '<span class="text-muted">-</span>'}
                   </td>
             `;
-            tbody.appendChild(row);
-            setTimeout(() => {
-                row.style.transition = 'all 0.3s ease';
-                row.style.opacity = '1';
-                row.style.transform = 'translateY(0)';
-            }, index * 50);
-        });
-    } catch (err) {
-        console.error('Render table error:', err);
-        tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-danger">Gagal memuat data</td></tr>`;
-    }
-}
-
-async function runML() {
-    const btn = document.getElementById('ml-btn');
-    const btnText = document.getElementById('btn-text');
-    const btnLoading = document.getElementById('btn-loading');
-    const tbody = document.getElementById("ml-table-body");
-    
-    btn.disabled = true;
-    btn.classList.add('loading');
-    btnText.style.opacity = '0.5';
-    btnLoading.style.display = 'inline-block';
-    btnText.innerHTML = 'Memproses Analisis';
-    
-    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5"><div class="loading-spinner-premium" style="width: 40px; height: 40px; margin: 0 auto 1rem;"></div><p class="text-muted">AI sedang menganalisis data siswa...</p></td></tr>`;
-    
-    // Show machine loading overlay with sound for 5-10 seconds
-    showMachineLoadingOverlay();
-    
-    // Simulate longer processing time (5-10 seconds) for the sound effect
-    const minDelay = 5000;
-    const maxDelay = 10000;
-    const randomDelay = Math.floor(Math.random() * (maxDelay - minDelay + 1) + minDelay);
-    
-    try {
-        // Start API call in background
-        const apiPromise = fetch("/dashboard/run-ml");
-        
-        // Wait for both API response AND minimum delay
-        const [res] = await Promise.all([
-            apiPromise,
-            new Promise(resolve => setTimeout(resolve, randomDelay))
-        ]);
-        
-        if (!res.ok) throw new Error('ML analysis failed');
-        
-        await updateKPIs();
-        await renderTable();
-        
-        const now = new Date();
-        document.getElementById('last-update').innerHTML = `<i class="fas fa-check-circle me-1 text-success"></i> Update: ${now.toLocaleTimeString()}`;
-        showNotification('Analisis ML berhasil!', 'success');
-        
-    } catch (err) {
-        console.error(err);
-        tbody.innerHTML = `<td><td colspan="7" class="text-center py-5 text-danger">Error: ${err.message}<br><button class="btn-outline-premium mt-2" onclick="runML()"><i class="fas fa-redo me-1"></i> Coba Lagi</button></td></tr>`;
-        showNotification('Gagal menganalisis data!', 'error');
-    } finally {
-        // Hide loading overlay and stop sound
-        hideMachineLoadingOverlay();
-        
-        btn.disabled = false;
-        btn.classList.remove('loading');
-        btnText.style.opacity = '1';
-        btnLoading.style.display = 'none';
-        btnText.innerHTML = 'Jalankan Analisis ML';
-    }
-}
-
-async function refreshData() {
-    await updateKPIs();
-    await renderTable();
-    showNotification('Data berhasil di-refresh', 'success');
-}
-
-function exportData() {
-    if (!currentData || currentData.length === 0) {
-        showNotification('Tidak ada data untuk diexport', 'error');
-        return;
-    }
-    const headers = ['Nama', 'Kelas', 'Poin', 'Risk Level', 'ML Risk', 'Anomali', 'Rekomendasi'];
-    const rows = currentData.map(s => [
-        s.name, s.class, s.points, s.risk_level, s.ml_risk || '-', s.anomaly ? 'Ya' : 'Tidak', (s.recommendations || []).join('; ')
-    ]);
-    const csv = [headers, ...rows].map(row => row.join(',')).join('\n');
-    const blob = new Blob([csv], { type: 'text/csv' });
-    const url = window.URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `student_analysis_${new Date().toISOString()}.csv`;
-    a.click();
-    window.URL.revokeObjectURL(url);
-    showNotification('Data berhasil diexport', 'success');
-}
-
-let autoRefreshInterval;
-function startAutoRefresh() {
-    if (autoRefreshInterval) clearInterval(autoRefreshInterval);
-    autoRefreshInterval = setInterval(() => {
-        if (currentData.length > 0) refreshData();
-    }, 30000);
-}
-
-document.addEventListener('DOMContentLoaded', () => {
-    startAutoRefresh();
-    updateKPIs();
-    
-    // Initialize audio context on user interaction (required by browsers)
-    document.addEventListener('click', function initAudio() {
-        if (audioContext && audioContext.state === 'suspended') {
-            audioContext.resume();
+                    tbody.appendChild(row);
+                    setTimeout(() => {
+                        row.style.transition = 'all 0.3s ease';
+                        row.style.opacity = '1';
+                        row.style.transform = 'translateY(0)';
+                    }, index * 50);
+                });
+            } catch (err) {
+                console.error('Render table error:', err);
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-danger">Gagal merender data</td></tr>`;
+            }
         }
-        document.removeEventListener('click', initAudio);
-    });
-});
-</script>
 
-{% endblock %}
+        async function runML() {
+            const tbody = document.getElementById("ml-table-body");
+
+            tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5"><div class="loading-spinner-premium" style="width: 40px; height: 40px; margin: 0 auto 1rem;"></div><p class="text-muted fw-bold">Memuat Analisis AI...</p></td></tr>`;
+
+            try {
+                await updateKPIs();
+                await fetchMLData();
+                renderTable();
+
+                const now = new Date();
+                document.getElementById('last-update').innerHTML = `<i class="fas fa-check-circle me-1 text-success"></i> Update: ${now.toLocaleTimeString()}`;
+
+            } catch (err) {
+                console.error(err);
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-danger">Error: ${err.message}<br><button class="btn-outline-premium mt-2" onclick="runML()"><i class="fas fa-redo me-1"></i> Coba Lagi</button></td></tr>`;
+                showNotification('Gagal menganalisis data!', 'error');
+            }
+        }
+
+        let isRefreshing = false;
+        async function refreshData() {
+            if (isRefreshing) return;
+            isRefreshing = true;
+            try {
+                await runML();
+                showNotification('Data berhasil di-refresh', 'success');
+            } finally {
+                isRefreshing = false;
+            }
+        }
+
+        let filterTimeout;
+        function applyFilters() {
+            clearTimeout(filterTimeout);
+            filterTimeout = setTimeout(() => {
+                renderTable();
+            }, 300);
+        }
+
+        let autoRefreshInterval;
+        function startAutoRefresh() {
+            if (autoRefreshInterval) clearInterval(autoRefreshInterval);
+            autoRefreshInterval = setInterval(() => {
+                if (currentData.length > 0) refreshData();
+            }, 30000);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            runML(); // Auto-run on load (which includes updateKPIs and renderTable)
+            startAutoRefresh();
+        });
+    </script>
+
+    {% endblock %}

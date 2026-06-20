@@ -1,6 +1,9 @@
 from flask import Blueprint, request, jsonify, render_template
 from app.services.category_service import *
 from app.utils.db import get_db
+from app.utils.auth import admin_required
+from flask_login import current_user
+from app.services.audit_service import log_action
 
 category_bp = Blueprint("category", __name__, url_prefix="/categories")
 
@@ -51,19 +54,28 @@ def add():
     if points is None:
         return jsonify({"error": "Point wajib diisi"}), 400
 
-    return jsonify(add_category(name, points))
+    res = add_category(name, points)
+    if "id" in res:
+        log_action(current_user.id, "add", "category", res["id"], {"name": name})
+    return jsonify(res)
 
 # ======================
 # 🔥 APPROVE
 # ======================
 @category_bp.route("/approve/<id>", methods=["POST"])
+@admin_required
 def approve(id):
-    return jsonify(approve_category(id))
+    res = approve_category(id)
+    log_action(current_user.id, "approve", "category", id)
+    return jsonify(res)
 
 
 # ======================
 # 🔥 REJECT
 # ======================
 @category_bp.route("/reject/<id>", methods=["POST"])
+@admin_required
 def reject(id):
-    return jsonify(reject_category(id))
+    res = reject_category(id)
+    log_action(current_user.id, "reject", "category", id)
+    return jsonify(res)

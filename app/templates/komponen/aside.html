@@ -68,11 +68,11 @@
 
       <!-- CASE -->
       <li class="nav-item">
-        <a class="nav-link {% if request.endpoint.startswith('case') %}active bg-gradient-info text-white{% endif %}" 
+        <a class="nav-link {% if request.endpoint and request.endpoint.startswith('case.') %}active bg-gradient-info text-white{% endif %}" 
            href="{{ url_for('case.page') }}">
           
           <div class="icon icon-sm me-2 d-flex align-items-center justify-content-center">
-            <i class="fas fa-exclamation-circle {% if request.endpoint.startswith('case') %}text-white{% else %}text-dark{% endif %}"></i>
+            <i class="fas fa-exclamation-circle {% if request.endpoint and request.endpoint.startswith('case.') %}text-white{% else %}text-dark{% endif %}"></i>
           </div>
 
           <span>Cases</span>
@@ -98,7 +98,7 @@
 
       <!-- LOGOUT -->
       <li class="nav-item">
-        <a class="nav-link" href="#">
+        <a class="nav-link" href="{{ url_for('auth.logout') }}">
           <div class="icon icon-sm me-2 d-flex align-items-center justify-content-center">
             <i class="fas fa-sign-out-alt text-dark"></i>
           </div>

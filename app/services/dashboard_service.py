@@ -33,10 +33,8 @@ def get_dashboard_kpi():
 
 
 def run_ml_dashboard():
-    # 1. run clustering update DB
-    run_clustering()
-
-    # 2. generate recommendation output (FOR FRONTEND)
+    # generate recommendation output (FOR FRONTEND)
+    # Note: RecommendationService().generate() internally calls run_clustering()
     return RecommendationService().generate()
 
 def get_full_dashboard():

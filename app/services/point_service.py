@@ -1,12 +1,7 @@
 from datetime import datetime
 from bson import ObjectId
 from app.utils.db import get_db
-
-
-def to_object_id(val):
-    if isinstance(val, ObjectId):
-        return val
-    return ObjectId(val)
+from app.utils.helpers import to_object_id
 
 
 def calculate_risk(points):

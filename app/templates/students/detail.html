@@ -364,15 +364,25 @@
     <!-- TABS SECTION PREMIUM -->
     <div class="card-premium fade-in-up">
         <div class="px-4 pt-3">
-            <ul class="nav nav-tabs-premium">
+            <ul class="nav nav-tabs-premium" id="studentTabs">
                 <li class="nav-item">
                     <a class="nav-link active" data-bs-toggle="tab" href="#cases-tab">
-                        <i class="fas fa-gavel me-2"></i>Kasus Pelanggaran
+                        <i class="fas fa-gavel me-2"></i>Kasus
                     </a>
                 </li>
                 <li class="nav-item">
                     <a class="nav-link" data-bs-toggle="tab" href="#counseling-tab">
-                        <i class="fas fa-hand-holding-heart me-2"></i>Riwayat Konseling
+                        <i class="fas fa-hand-holding-heart me-2"></i>Konseling
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="tab" href="#documents-tab">
+                        <i class="fas fa-file-alt me-2"></i>Dokumen
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-bs-toggle="tab" href="#email-tab">
+                        <i class="fas fa-envelope me-2"></i>Notifikasi
                     </a>
                 </li>
             </ul>
@@ -387,6 +397,53 @@
                 <div class="tab-pane fade" id="counseling-tab">
                     <div id="counseling-list" class="timeline-premium"></div>
                 </div>
+                <!-- DOCUMENTS TAB -->
+                <div class="tab-pane fade" id="documents-tab">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h6 class="fw-bold mb-0 text-primary"><i class="fas fa-file-signature me-2"></i>Riwayat Dokumen & Surat</h6>
+                        <button class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm" data-bs-toggle="modal" data-bs-target="#generateDocModal">
+                            <i class="fas fa-plus me-1"></i> Buat Surat
+                        </button>
+                    </div>
+                    <div id="document-list" class="timeline-premium"></div>
+                </div>
+                <!-- EMAIL TAB -->
+                <div class="tab-pane fade" id="email-tab">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <h6 class="fw-bold mb-0 text-purple"><i class="fas fa-envelope-open-text me-2"></i>Riwayat Notifikasi Email</h6>
+                        <button class="btn btn-purple btn-sm rounded-pill px-3 shadow-sm" onclick="sendEmailNotification()">
+                            <i class="fas fa-paper-plane me-1"></i> Kirim Notifikasi
+                        </button>
+                    </div>
+                    <div id="email-list" class="timeline-premium"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Generate Document -->
+<div class="modal fade" id="generateDocModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content border-0 shadow-lg" style="border-radius: 16px;">
+            <div class="modal-header border-0 pb-0">
+                <h5 class="modal-title fw-bold"><i class="fas fa-file-signature text-primary me-2"></i>Buat Surat Panggilan / Peringatan</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body pt-4">
+                <p class="text-muted small mb-3">Pilih kasus pelanggaran yang akan dijadikan dasar pembuatan surat. Sistem akan secara otomatis menentukan jenis surat berdasarkan tingkat risiko (Surat Peringatan, Surat Panggilan Orang Tua, dsb).</p>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Pilih Kasus Pelanggaran</label>
+                    <select id="select-case-for-doc" class="form-select bg-light">
+                        <option value="">Pilih kasus...</option>
+                    </select>
+                </div>
+            </div>
+            <div class="modal-footer border-0 pt-0">
+                <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
+                <button type="button" class="btn btn-primary rounded-pill px-4 shadow-sm" onclick="generateDocument()">
+                    <i class="fas fa-magic me-2"></i>Generate Surat
+                </button>
             </div>
         </div>
     </div>
@@ -478,16 +535,25 @@ async function init() {
 
         // CASES TIMELINE
         const caseList = document.getElementById("case-list")
+        const selectCaseDoc = document.getElementById("select-case-for-doc")
+        
         caseList.innerHTML = ""
-        if (!detail.cases.length) {
+        selectCaseDoc.innerHTML = '<option value="">Pilih kasus...</option>'
+        
+        if (!detail.cases || !detail.cases.length) {
             caseList.innerHTML = `
                 <div class="text-center py-5">
-                    <i class="fas fa-folder-open fa-2x text-muted opacity-50 mb-2"></i>
-                    <p class="text-muted small">Belum ada kasus pelanggaran</p>
+                    <i class="fas fa-box-open fa-2x text-muted opacity-50 mb-2"></i>
+                    <p class="text-muted small">Belum ada kasus tercatat</p>
                 </div>
             `
+            selectCaseDoc.innerHTML = '<option value="">Belum ada kasus tercatat</option>'
+            selectCaseDoc.disabled = true
         } else {
+            selectCaseDoc.disabled = false
             detail.cases.forEach(c => {
+                selectCaseDoc.innerHTML += `<option value="${c._id}">${c.category_name} (${formatDate(c.date)})</option>`
+                
                 const category = c.category_name || c.custom_category || 'Kategori tidak tersedia'
                 const points = c.points || 0
                 const pointClass = points <= 5 ? 'badge-point-low' : (points <= 15 ? 'badge-point-medium' : 'badge-point-high')
@@ -499,7 +565,7 @@ async function init() {
                                     <i class="fas fa-gavel text-danger"></i>
                                     <strong class="fw-semibold">${escapeHtml(category)}</strong>
                                 </div>
-                                <span class="badge badge-point-high" style="background:linear-gradient(135deg,#fee2e2,#fecaca);color:#991b1b;padding:4px 12px;border-radius:40px;">
+                                <span class="badge ${pointClass}" style="padding:4px 12px;border-radius:40px;">
                                     +${points} poin
                                 </span>
                             </div>
@@ -544,6 +610,89 @@ async function init() {
                     </div>
                 `
             })
+        }
+
+        // DOCUMENTS TIMELINE
+        const documentList = document.getElementById("document-list")
+        documentList.innerHTML = ""
+        if (!detail.documents || !detail.documents.length) {
+            documentList.innerHTML = `
+                <div class="text-center py-5">
+                    <i class="fas fa-folder-open fa-2x text-muted opacity-50 mb-2"></i>
+                    <p class="text-muted small">Belum ada dokumen surat</p>
+                </div>
+            `
+        } else {
+            detail.documents.forEach(d => {
+                documentList.innerHTML += `
+                    <div class="timeline-item-premium">
+                        <div class="timeline-card-premium" style="border-left-color: #3b82f6;">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="fas fa-file-alt text-primary"></i>
+                                    <strong class="fw-semibold">${escapeHtml(d.letter_type || 'Dokumen')}</strong>
+                                </div>
+                                <a href="/documents/download/${d._id}" class="btn btn-sm btn-outline-primary" style="padding: 2px 8px; font-size: 0.7rem;">
+                                    <i class="fas fa-download me-1"></i>Download
+                                </a>
+                            </div>
+                            <small class="text-muted"><i class="far fa-calendar-alt me-1"></i> ${d.created_at ? formatDate(d.created_at) : '-'}</small>
+                        </div>
+                    </div>
+                `
+            })
+        }
+
+        // EMAILS TIMELINE
+        const emailList = document.getElementById("email-list")
+        emailList.innerHTML = ""
+        if (!detail.emails || !detail.emails.length) {
+            emailList.innerHTML = `
+                <div class="text-center py-5">
+                    <i class="fas fa-folder-open fa-2x text-muted opacity-50 mb-2"></i>
+                    <p class="text-muted small">Belum ada notifikasi email</p>
+                </div>
+            `
+        } else {
+            detail.emails.forEach(e => {
+                const statusClass = e.status === "sent" ? "bg-success" : "bg-danger"
+                const statusText = e.status === "sent" ? "Terkirim" : "Gagal"
+                emailList.innerHTML += `
+                    <div class="timeline-item-premium">
+                        <div class="timeline-card-premium" style="border-left-color: #8b5cf6;">
+                            <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="fas fa-envelope text-purple"></i>
+                                    <strong class="fw-semibold">${escapeHtml(e.subject || 'Notifikasi')}</strong>
+                                </div>
+                                <span class="badge ${statusClass} bg-opacity-10 text-${e.status === 'sent' ? 'success' : 'danger'} px-3 py-1 rounded-pill" style="font-size:0.7rem;">
+                                    ${statusText}
+                                </span>
+                            </div>
+                            ${e.recipient ? `<small class="text-muted d-block mb-1"><i class="fas fa-user me-1"></i> Ke: ${escapeHtml(e.recipient)}</small>` : ''}
+                            <small class="text-muted"><i class="far fa-calendar-alt me-1"></i> ${e.date || e.sent_at ? formatDate(e.date || e.sent_at) : '-'}</small>
+                        </div>
+                    </div>
+                `
+            })
+        }
+
+        // Handle URL Hash for Tabs
+        if (window.location.hash) {
+            const hash = window.location.hash;
+            let targetTab = null;
+            if (hash === '#email') targetTab = '#email-tab';
+            else if (hash === '#documents') targetTab = '#documents-tab';
+            else if (hash === '#cases') targetTab = '#cases-tab';
+            else if (hash === '#counseling') targetTab = '#counseling-tab';
+            
+            if (targetTab) {
+                const tabEl = document.querySelector(`a[href="${targetTab}"]`);
+                if (tabEl) {
+                    const tab = new bootstrap.Tab(tabEl);
+                    tab.show();
+                }
+            }
         }
 
         // CHART
@@ -662,6 +811,59 @@ function renderChart(labels, values, events) {
             }
         }
     })
+}
+
+// =====================
+// 🔥 ACTIONS LOGIC
+// =====================
+async function sendEmailNotification() {
+    if(!confirm("Kirim notifikasi email ke orang tua/wali siswa sekarang?")) return;
+    
+    try {
+        const res = await fetch(`/send-email/${studentId}`, {
+            method: "POST"
+        })
+        const data = await res.json()
+        if(res.ok) {
+            alert("Email berhasil dikirim!")
+            location.reload()
+        } else {
+            alert(data.error || "Gagal mengirim email")
+        }
+    } catch (e) {
+        alert("Terjadi kesalahan jaringan")
+    }
+}
+
+async function generateDocument() {
+    const caseId = document.getElementById("select-case-for-doc").value
+    if (!caseId) {
+        alert("Silakan pilih kasus terlebih dahulu")
+        return
+    }
+
+    try {
+        const res = await fetch(`/documents/generate-letter/${caseId}`, {
+            method: "POST"
+        })
+        const data = await res.json()
+        
+        if (res.ok) {
+            alert(data.message || "Surat berhasil dibuat")
+            
+            // Close modal
+            const modalEl = document.getElementById('generateDocModal');
+            const modal = bootstrap.Modal.getInstance(modalEl);
+            if(modal) modal.hide();
+            
+            // Reload page to see the new document
+            location.reload()
+        } else {
+            alert(data.error || data.message || "Gagal membuat surat")
+        }
+    } catch (e) {
+        alert("Terjadi kesalahan jaringan")
+    }
 }
 
 // =====================

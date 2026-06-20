@@ -80,32 +80,47 @@ def get_cases():
     cases = list(db.cases.find())
     result = []
 
-    for c in cases:
-        case_id = c["_id"]
-        student_id = c["student_id"]
+    # =====================
+    # 🔥 PRE-FETCH DATA (FIX N+1)
+    # =====================
+    student_ids = list(set([c["student_id"] for c in cases if "student_id" in c]))
+    students = list(db.students.find({"_id": {"$in": student_ids}}))
+    student_map = {str(s["_id"]): s for s in students}
 
-        c["_id"] = str(case_id)
-        c["student_id"] = str(student_id)
+    case_ids = [c["_id"] for c in cases]
+    counselings = list(db.counselings.find({"case_id": {"$in": case_ids}}).sort("date", -1))
+    latest_counseling_map = {}
+    for c in counselings:
+        cid = str(c["case_id"])
+        if cid not in latest_counseling_map:
+            latest_counseling_map[cid] = c
+
+    category_ids = list(set([c["category_id"] for c in cases if c.get("category_id")]))
+    categories = list(db.case_categories.find({"_id": {"$in": category_ids}}))
+    category_map = {str(c["_id"]): c for c in categories}
+
+    for c in cases:
+        case_id_str = str(c["_id"])
+        student_id_str = str(c["student_id"])
+
+        c["_id"] = case_id_str
+        c["student_id"] = student_id_str
 
         # =====================
         # 🔥 STUDENT
         # =====================
-        student = db.students.find_one({"_id": student_id})
+        student = student_map.get(student_id_str)
         c["student_name"] = student["name"] if student else "Unknown"
 
         # =====================
         # 🔥 STATUS PER CASE
         # =====================
-        counseling = list(
-            db.counselings.find({"case_id": case_id})
-            .sort("date", -1)
-            .limit(1)
-        )
+        last_counseling = latest_counseling_map.get(case_id_str)
 
-        if not counseling:
+        if not last_counseling:
             c["status"] = "open"
         else:
-            last_status = counseling[0]["status"].lower().strip()
+            last_status = last_counseling["status"].lower().strip()
 
             if last_status == "completed":
                 c["status"] = "completed"
@@ -117,12 +132,13 @@ def get_cases():
                 c["status"] = "open"
 
         # =====================
-        # 🔥 CATEGORY NAME (FIX UTAMA)
+        # 🔥 CATEGORY NAME
         # =====================
         category_name = None
 
         if c.get("category_id"):
-            category = db.case_categories.find_one({"_id": c["category_id"]})
+            cat_id_str = str(c["category_id"])
+            category = category_map.get(cat_id_str)
             if category:
                 category_name = category["name"]
 

@@ -1,5 +1,7 @@
 from flask import Blueprint, request, jsonify, render_template
-from app.services.case_service import *
+from app.services.case_service import create_case, get_cases
+from flask_login import current_user
+from app.services.audit_service import log_action
 
 case_bp = Blueprint("case", __name__, url_prefix="/cases")
 
@@ -19,6 +21,12 @@ def page():
 def create():
     data = request.json
     result = create_case(data)
+    if isinstance(result, tuple):
+        return jsonify(result[0]), result[1]
+    
+    if "id" in result:
+        log_action(current_user.id, "create", "case", result["id"], {"student_id": data.get("student_id")})
+        
     return jsonify(result)
 
 

@@ -1,5 +1,7 @@
 from flask import Blueprint, request, jsonify, render_template
-from app.services.counseling_service import *
+from app.services.counseling_service import create_counseling, get_counseling, complete_counseling, cancel_counseling
+from flask_login import current_user
+from app.services.audit_service import log_action
 
 counseling_bp = Blueprint("counseling", __name__, url_prefix="/counseling")
 
@@ -15,13 +17,30 @@ def get_all():
 @counseling_bp.route("/", methods=["POST"])
 def create():
     data = request.json
-    return jsonify(create_counseling(data))
+    result = create_counseling(data)
+    if isinstance(result, tuple):
+        return jsonify(result[0]), result[1]
+    
+    if "id" in result:
+        log_action(current_user.id, "create", "counseling", result["id"], {"student_id": data.get("student_id")})
+        
+    return jsonify(result)
 
 
 @counseling_bp.route("/complete/<id>", methods=["POST"])
 def complete(id):
-    return jsonify(complete_counseling(id))
+    result = complete_counseling(id)
+    if isinstance(result, tuple):
+        return jsonify(result[0]), result[1]
+        
+    log_action(current_user.id, "complete", "counseling", id)
+    return jsonify(result)
 
 @counseling_bp.route("/cancel/<id>", methods=["POST"])
 def cancel(id):
-    return jsonify(cancel_counseling(id))
+    result = cancel_counseling(id)
+    if isinstance(result, tuple):
+        return jsonify(result[0]), result[1]
+        
+    log_action(current_user.id, "cancel", "counseling", id)
+    return jsonify(result)
