@@ -1,6 +1,9 @@
 from app.utils.db import get_db
 from app.services.ml_service import run_clustering
 from app.services.recommendation_service import RecommendationService
+from datetime import datetime
+from dateutil.relativedelta import relativedelta
+import calendar
 
 
 def get_summary():
@@ -20,15 +23,36 @@ def get_summary():
 
 
 def get_dashboard_kpi():
-    s = get_summary()
-    r = s["risk_distribution"]
+    db = get_db()
+    total = db.students.count_documents({})
+    aman = db.students.count_documents({"risk_level": "Aman"})
+    perhatian = db.students.count_documents({"risk_level": "Perhatian"})
+    tinggi = db.students.count_documents({"risk_level": "Risiko Tinggi"})
+
+    # ML Insight counts
+    ml_anomali = db.students.count_documents({"ml_anomaly": True})
+    ml_normal = db.students.count_documents({"ml_anomaly": {"$ne": True}})
+
+    # Konflik = ml_risk berbeda dengan risk_level (dan ml_risk tidak None)
+    pipeline = [
+        {"$match": {"ml_risk": {"$exists": True, "$ne": None}}},
+        {"$project": {"is_konflik": {"$ne": ["$ml_risk", "$risk_level"]}}},
+        {"$match": {"is_konflik": True}},
+        {"$count": "total"}
+    ]
+    konflik_result = list(db.students.aggregate(pipeline))
+    ml_konflik = konflik_result[0]["total"] if konflik_result else 0
 
     return {
-        "total": s["total_students"],
-        "aman": r["Aman"],
-        "perhatian": r["Perhatian"],
-        "tinggi": r["Risiko Tinggi"],
-        "anomaly": s["anomaly_count"]
+        "total": total,
+        "aman": aman,
+        "perhatian": perhatian,
+        "tinggi": tinggi,
+        "ml_normal": ml_normal,
+        "ml_konflik": ml_konflik,
+        "ml_anomali": ml_anomali,
+        # Legacy
+        "anomaly": ml_anomali
     }
 
 
@@ -40,4 +64,77 @@ def run_ml_dashboard():
 def get_full_dashboard():
     return {
         "summary": get_summary()
+    }
+
+def get_dashboard_trend():
+    db = get_db()
+    
+    # Get last 6 months
+    now = datetime.utcnow()
+    labels = []
+    cases_data = []
+    counseling_data = []
+    
+    cases_this_month = 0
+    cases_last_month = 0
+    counseling_this_month = 0
+    counseling_last_month = 0
+
+    for i in range(5, -1, -1):
+        target_month = now - relativedelta(months=i)
+        start_date = datetime(target_month.year, target_month.month, 1)
+        # End date is the first day of next month
+        if target_month.month == 12:
+            end_date = datetime(target_month.year + 1, 1, 1)
+        else:
+            end_date = datetime(target_month.year, target_month.month + 1, 1)
+
+        month_label = calendar.month_abbr[target_month.month] + f" '{str(target_month.year)[2:]}"
+        labels.append(month_label)
+        
+        c_cases = db.cases.count_documents({"date": {"$gte": start_date, "$lt": end_date}})
+        cases_data.append(c_cases)
+        
+        c_counseling = db.counselings.count_documents({"date": {"$gte": start_date, "$lt": end_date}})
+        counseling_data.append(c_counseling)
+        
+        if i == 0:
+            cases_this_month = c_cases
+            counseling_this_month = c_counseling
+        elif i == 1:
+            cases_last_month = c_cases
+            counseling_last_month = c_counseling
+
+    # Calculate percentages
+    def calc_perc(curr, prev):
+        if prev == 0:
+            return 100 if curr > 0 else 0
+        return round(((curr - prev) / prev) * 100)
+
+    cases_perc = calc_perc(cases_this_month, cases_last_month)
+    counseling_perc = calc_perc(counseling_this_month, counseling_last_month)
+
+    # Insight text logic
+    if counseling_this_month > 0 and (counseling_perc > cases_perc or cases_this_month == 0):
+        insight_text = "Penanganan berjalan efektif"
+        insight_type = "positive"
+    elif cases_this_month > 0 and cases_perc > counseling_perc:
+        insight_text = "Jumlah kasus meningkat lebih cepat dibanding tindakan konseling."
+        insight_type = "warning"
+    else:
+        insight_text = "Tren penanganan stabil."
+        insight_type = "neutral"
+
+    return {
+        "labels": labels,
+        "cases": cases_data,
+        "counseling": counseling_data,
+        "summary": {
+            "cases_this_month": cases_this_month,
+            "cases_perc": cases_perc,
+            "counseling_this_month": counseling_this_month,
+            "counseling_perc": counseling_perc,
+            "insight_text": insight_text,
+            "insight_type": insight_type
+        }
     }

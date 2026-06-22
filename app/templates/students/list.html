@@ -208,6 +208,15 @@
         font-size: 0.75rem;
         animation: pulse 1.5s ease-in-out infinite;
     }
+    .badge-kasus-khusus-premium {
+        background: #ECEFF1;
+        color: #455A64;
+        border: 1px solid #CFD8DC;
+        padding: 6px 16px;
+        border-radius: 40px;
+        font-weight: 600;
+        font-size: 0.75rem;
+    }
     
     /* Pulse animation untuk badge risiko tinggi */
     @keyframes pulse {
@@ -778,6 +787,7 @@ function getRiskBadgeClass(risk) {
     if (risk === "Aman") return "badge-aman-premium"
     if (risk === "Perhatian") return "badge-perhatian-premium"
     if (risk === "Risiko Tinggi") return "badge-risiko-premium"
+    if (risk === "Kasus Khusus") return "badge-kasus-khusus-premium"
     return "badge-aman-premium"
 }
 

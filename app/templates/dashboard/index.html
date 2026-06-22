@@ -213,19 +213,37 @@
         color: #991b1b;
     }
 
-    .badge-anomaly {
-        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-        color: #92400e;
+    /* ML Insight badges (sesuai DASHBOARD_FEATURE.md) */
+    .badge-ml-normal {
+        background: #E8F5E9;
+        color: #2E7D32;
     }
-
-    .badge-normal {
-        background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
-        color: #065f46;
+    .badge-ml-konflik {
+        background: #FFF3E0;
+        color: #E65100;
     }
-
-    .badge-ml {
-        background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
-        color: #3730a3;
+    .badge-ml-anomali {
+        background: #F3E5F5;
+        color: #6A1B9A;
+    }
+    /* Kasus Khusus - abu-abu netral */
+    .badge-kasus-khusus {
+        background: #ECEFF1;
+        color: #455A64;
+        border: 1px solid #CFD8DC;
+    }
+    /* Legacy aliases */
+    .badge-anomaly { background: #F3E5F5; color: #6A1B9A; }
+    .badge-normal  { background: #E8F5E9; color: #2E7D32; }
+    .badge-ml      { background: #ECEFF1; color: #455A64; border: 1px solid #CFD8DC; }
+    /* KPI group labels */
+    .kpi-group-label {
+        font-size: 0.65rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: rgba(255,255,255,0.7);
+        margin-bottom: 0.5rem;
     }
 
     /* Icon Circle */
@@ -395,12 +413,15 @@
             </div>
         </div>
 
-        <!-- KPI CARDS PREMIUM -->
-        <div class="row mb-4 g-3" id="kpi-cards">
-            <div class="col-md-3 col-sm-6">
+        <!-- KPI CARDS PREMIUM - Dipisah: Risk Level & ML Insight -->
+        <!-- Row 1: Total Siswa -->
+        <div class="row mb-3 g-3">
+            <div class="col-12">
+                <div class="kpi-group-label"><i class="fas fa-database me-1"></i> Ringkasan</div>
+            </div>
+            <div class="col-md-2 col-sm-6">
                 <div class="kpi-premium">
-                    <div class="kpi-icon-premium"
-                        style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);">
+                    <div class="kpi-icon-premium" style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);">
                         <i class="fas fa-users fa-lg text-primary"></i>
                     </div>
                     <h6 class="text-muted mb-1 small">Total Siswa</h6>
@@ -408,23 +429,55 @@
                     <small class="text-muted">Terdaftar aktif</small>
                 </div>
             </div>
-
-            <div class="col-md-2 col-sm-6">
+            <!-- TREND CHART CONTAINER -->
+            <div class="col-md-10 col-sm-12">
+                <div class="kpi-premium h-100 p-3">
+                    <div class="row h-100">
+                        <div class="col-md-3 d-flex flex-column justify-content-center border-end">
+                            <h6 class="fw-bold text-dark mb-3">Tren Penanganan Siswa</h6>
+                            <div class="mb-3">
+                                <small class="text-muted d-block">Kasus Bulan Ini</small>
+                                <div class="d-flex align-items-center gap-2">
+                                    <h4 class="fw-bold mb-0 text-danger" id="trend-cases-total">-</h4>
+                                    <span class="badge" id="trend-cases-perc" style="font-size: 0.7rem;"></span>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <small class="text-muted d-block">Konseling Bulan Ini</small>
+                                <div class="d-flex align-items-center gap-2">
+                                    <h4 class="fw-bold mb-0 text-success" id="trend-counseling-total">-</h4>
+                                    <span class="badge" id="trend-counseling-perc" style="font-size: 0.7rem;"></span>
+                                </div>
+                            </div>
+                            <div class="mt-auto p-2 rounded" id="trend-insight-box" style="background: #f8fafc; border-left: 3px solid #cbd5e1;">
+                                <small class="fw-bold" id="trend-insight-text">Memuat insight tren...</small>
+                            </div>
+                        </div>
+                        <div class="col-md-9" style="position: relative; min-height: 200px;">
+                            <canvas id="trendChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Row 2: Risk Level Group -->
+        <div class="row mb-3 g-3">
+            <div class="col-12">
+                <div class="kpi-group-label"><i class="fas fa-shield-alt me-1"></i> Risk Level — Tingkat Risiko Siswa</div>
+            </div>
+            <div class="col-md-4 col-sm-6">
                 <div class="kpi-premium">
-                    <div class="kpi-icon-premium"
-                        style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);">
+                    <div class="kpi-icon-premium" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);">
                         <i class="fas fa-shield-alt fa-lg text-success"></i>
                     </div>
                     <h6 class="text-muted mb-1 small">Aman</h6>
                     <h3 id="kpi-aman" class="mb-0 fw-bold fs-1 text-success">-</h3>
-                    <small class="text-muted">Status rendah</small>
+                    <small class="text-muted">Status aman / rendah</small>
                 </div>
             </div>
-
-            <div class="col-md-2 col-sm-6">
+            <div class="col-md-4 col-sm-6">
                 <div class="kpi-premium">
-                    <div class="kpi-icon-premium"
-                        style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);">
+                    <div class="kpi-icon-premium" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);">
                         <i class="fas fa-exclamation-triangle fa-lg text-warning"></i>
                     </div>
                     <h6 class="text-muted mb-1 small">Perhatian</h6>
@@ -432,28 +485,50 @@
                     <small class="text-muted">Perlu monitoring</small>
                 </div>
             </div>
-
-            <div class="col-md-2 col-sm-6">
+            <div class="col-md-4 col-sm-6">
                 <div class="kpi-premium">
-                    <div class="kpi-icon-premium"
-                        style="background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);">
-                        <i class="fas fa-chart-line fa-lg text-danger"></i>
+                    <div class="kpi-icon-premium" style="background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);">
+                        <i class="fas fa-exclamation-circle fa-lg text-danger"></i>
                     </div>
                     <h6 class="text-muted mb-1 small">Risiko Tinggi</h6>
                     <h3 id="kpi-tinggi" class="mb-0 fw-bold fs-1 text-danger">-</h3>
                     <small class="text-muted">Butuh intervensi</small>
                 </div>
             </div>
-
-            <div class="col-md-3 col-sm-6">
+        </div>
+        <!-- Row 3: ML Insight Group -->
+        <div class="row mb-4 g-3">
+            <div class="col-12">
+                <div class="kpi-group-label"><i class="fas fa-robot me-1"></i> ML Insight — Hasil Analisis AI</div>
+            </div>
+            <div class="col-md-4 col-sm-6">
                 <div class="kpi-premium">
-                    <div class="kpi-icon-premium"
-                        style="background: linear-gradient(135deg, #e9d5ff 0%, #d8b4fe 100%);">
-                        <i class="fas fa-robot fa-lg text-purple"></i>
+                    <div class="kpi-icon-premium" style="background: #E8F5E9;">
+                        <i class="fas fa-check-circle fa-lg" style="color: #2E7D32;"></i>
+                    </div>
+                    <h6 class="text-muted mb-1 small">Normal</h6>
+                    <h3 id="kpi-ml-normal" class="mb-0 fw-bold fs-1" style="color: #2E7D32;">-</h3>
+                    <small class="text-muted">Pola perilaku wajar</small>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <div class="kpi-premium">
+                    <div class="kpi-icon-premium" style="background: #FFF3E0;">
+                        <i class="fas fa-exchange-alt fa-lg" style="color: #E65100;"></i>
+                    </div>
+                    <h6 class="text-muted mb-1 small">Konflik</h6>
+                    <h3 id="kpi-ml-konflik" class="mb-0 fw-bold fs-1" style="color: #E65100;">-</h3>
+                    <small class="text-muted">ML ≠ Risk Level</small>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6">
+                <div class="kpi-premium">
+                    <div class="kpi-icon-premium" style="background: #F3E5F5;">
+                        <i class="fas fa-robot fa-lg" style="color: #6A1B9A;"></i>
                     </div>
                     <h6 class="text-muted mb-1 small">Anomali</h6>
-                    <h3 id="kpi-anomaly" class="mb-0 fw-bold fs-1" style="color: #7c3aed;">-</h3>
-                    <small class="text-muted">Deteksi AI anomaly</small>
+                    <h3 id="kpi-ml-anomali" class="mb-0 fw-bold fs-1" style="color: #6A1B9A;">-</h3>
+                    <small class="text-muted">Pola tidak wajar terdeteksi</small>
                 </div>
             </div>
         </div>
@@ -500,10 +575,11 @@
                         </select>
                     </div>
                     <div class="col-md-3">
-                        <select id="anomalyFilter" class="form-select" onchange="applyFilters()">
-                            <option value="">Semua Status ML</option>
-                            <option value="true">Anomali Terdeteksi</option>
-                            <option value="false">Normal</option>
+                        <select id="mlInsightFilter" class="form-select" onchange="applyFilters()">
+                            <option value="">Semua ML Insight</option>
+                            <option value="normal">Normal</option>
+                            <option value="konflik">Konflik</option>
+                            <option value="anomali">Anomali</option>
                         </select>
                     </div>
                     <div class="col-md-3">
@@ -526,7 +602,6 @@
                                 <th class="text-center">Poin</th>
                                 <th class="text-center">Risk Level</th>
                                 <th class="text-center">ML Insight</th>
-                                <th class="text-center">Anomali</th>
                                 <th class="text-center pe-4">Rekomendasi</th>
                             </tr>
                         </thead>
@@ -543,11 +618,12 @@
                 </div>
             </div>
             <!-- PAGINATION CONTAINER -->
-            <div id="dash-pagination-container" class="py-3 d-flex justify-content-center"></div>
-        </div>
+            <div id="dash-pagination-container" class="mt-3 d-flex justify-content-center pb-2"></div>
     </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-    <!-- FLOATING STATS PREMIUM -->
+    <!-- NOTIFICATION SCRIPT -->
     <div class="floating-stats-premium">
         <div class="stat-card-premium" id="last-update">
             <i class="fas fa-clock me-1 text-muted"></i>
@@ -568,6 +644,7 @@
             if (risk === "Aman") return "badge-aman";
             if (risk === "Perhatian") return "badge-perhatian";
             if (risk === "Risiko Tinggi") return "badge-risiko";
+            if (risk === "Kasus Khusus") return "badge-kasus-khusus";
             return "badge-aman";
         }
 
@@ -632,7 +709,9 @@
                 animateKPI('kpi-aman', kpi.aman || 0);
                 animateKPI('kpi-perhatian', kpi.perhatian || 0);
                 animateKPI('kpi-tinggi', kpi.tinggi || 0);
-                animateKPI('kpi-anomaly', kpi.anomaly || 0);
+                animateKPI('kpi-ml-normal', kpi.ml_normal || 0);
+                animateKPI('kpi-ml-konflik', kpi.ml_konflik || 0);
+                animateKPI('kpi-ml-anomali', kpi.ml_anomali || 0);
                 
                 // Fetch Overdue Notifications
                 try {
@@ -694,14 +773,24 @@
                 tbody.innerHTML = '';
                 const searchQuery = document.getElementById("searchInput")?.value.toLowerCase() || "";
                 const riskFilter = document.getElementById("riskFilter")?.value || "";
-                const anomalyFilter = document.getElementById("anomalyFilter")?.value || "";
+                const mlInsightFilter = document.getElementById("mlInsightFilter")?.value || "";
                 const sortFilter = document.getElementById("sortFilter")?.value || "points_desc";
 
                 dashFilteredData = data.filter(s => {
                     const matchSearch = (s.name || '').toLowerCase().includes(searchQuery) || (s.class || '').toLowerCase().includes(searchQuery);
                     const matchRisk = riskFilter ? s.risk_level === riskFilter : true;
-                    const matchAnomaly = anomalyFilter ? (anomalyFilter === 'true' ? s.anomaly === true : s.anomaly === false) : true;
-                    return matchSearch && matchRisk && matchAnomaly;
+
+                    // ML Insight filter: normal / konflik / anomali
+                    let matchML = true;
+                    if (mlInsightFilter === 'anomali') {
+                        matchML = s.anomaly === true;
+                    } else if (mlInsightFilter === 'konflik') {
+                        matchML = (s.ml_risk && s.ml_risk !== s.risk_level);
+                    } else if (mlInsightFilter === 'normal') {
+                        matchML = s.anomaly !== true && (!s.ml_risk || s.ml_risk === s.risk_level);
+                    }
+
+                    return matchSearch && matchRisk && matchML;
                 });
 
                 dashFilteredData.sort((a, b) => {
@@ -712,7 +801,7 @@
                 });
 
                 if (dashFilteredData.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-muted">Tidak ada data siswa yang sesuai filter</td></tr>`;
+                    tbody.innerHTML = `<tr><td colspan="6" class="text-center py-5 text-muted">Tidak ada data siswa yang sesuai filter</td></tr>`;
                     renderDashPagination(0, 1);
                     return;
                 }
@@ -727,15 +816,31 @@
                 paginatedData.forEach((s, index) => {
                     const riskBadgeClass = getRiskBadgeClass(s.risk_level);
                     const riskIcon = getRiskIcon(s.risk_level);
-                    const mlRiskClass = s.ml_risk ? getRiskBadgeClass(s.ml_risk) : 'badge-ml';
-                    const isMismatch = s.ml_risk && s.ml_risk !== s.risk_level;
 
-                    // Highlight row based on risk
+                    // ML Insight logic
+                    const isAnomaly = s.anomaly === true;
+                    const isKonflik = s.ml_risk && s.ml_risk !== s.risk_level;
+                    let mlInsightBadge = '';
+                    if (isAnomaly && isKonflik) {
+                        mlInsightBadge = `
+                            <span class="badge-premium badge-ml-anomali mb-1 d-inline-flex"><i class="fas fa-robot me-1"></i>Anomali</span>
+                            <div><span class="badge-premium badge-ml-konflik"><i class="fas fa-exchange-alt me-1"></i>Konflik</span></div>`;
+                    } else if (isAnomaly) {
+                        mlInsightBadge = `<span class="badge-premium badge-ml-anomali"><i class="fas fa-robot me-1"></i>Anomali</span>`;
+                    } else if (isKonflik) {
+                        mlInsightBadge = `<span class="badge-premium badge-ml-konflik"><i class="fas fa-exchange-alt me-1"></i>Konflik<small class="ms-1 opacity-75">(${s.ml_risk})</small></span>`;
+                    } else {
+                        mlInsightBadge = `<span class="badge-premium badge-ml-normal"><i class="fas fa-check-circle me-1"></i>Normal</span>`;
+                    }
+
+                    // Row highlight
                     let rowStyle = '';
                     if (s.risk_level === 'Risiko Tinggi') {
                         rowStyle = 'background-color: rgba(239, 68, 68, 0.05);';
                     } else if (s.risk_level === 'Perhatian') {
                         rowStyle = 'background-color: rgba(245, 158, 11, 0.05);';
+                    } else if (s.risk_level === 'Kasus Khusus') {
+                        rowStyle = 'background-color: rgba(69, 90, 100, 0.04);';
                     }
 
                     const recList = (s.recommendations || [])
@@ -783,17 +888,10 @@
                     <span class="text-muted small"> poin</span>
                   </td>
                  <td class="text-center" style="${rowStyle}">
-                    <span class="badge-premium ${riskBadgeClass}"><i class="fas ${riskIcon} me-1"></i>${s.risk_level}</span>
+                    <span class="badge-premium ${riskBadgeClass}"><i class="fas ${riskIcon} me-1"></i>${s.risk_level || '-'}</span>
                   </td>
                  <td class="text-center" style="${rowStyle}">
-                    ${s.ml_risk ? `<span class="badge-premium ${mlRiskClass}"><i class="fas fa-microchip me-1"></i>${s.ml_risk}</span>` : '<span class="text-muted">-</span>'}
-                    ${isMismatch ? `<div class="mt-1"><span class="badge-premium" style="background: #fef3c7; color: #92400e;"><i class="fas fa-exclamation-circle me-1"></i>Konflik</span></div>` : ''}
-                  </td>
-                 <td class="text-center" style="${rowStyle}">
-                    ${s.anomaly ?
-                            `<span class="badge-premium badge-anomaly"><i class="fas fa-robot me-1"></i>Anomali</span>` :
-                            `<span class="badge-premium badge-normal"><i class="fas fa-check-circle me-1"></i>Normal</span>`
-                        }
+                    ${mlInsightBadge}
                   </td>
                  <td class="text-center pe-4" style="${rowStyle} border-radius: 0 20px 20px 0;">
                     ${recList ? `<ul class="mb-0 ps-3 text-start" style="list-style: none;">${recList}</ul>` : '<span class="text-muted">-</span>'}
@@ -871,6 +969,7 @@
 
             try {
                 await updateKPIs();
+                await fetchTrendData();
                 await fetchMLData();
                 renderTable();
 
@@ -917,6 +1016,172 @@
             runML(); // Auto-run on load (which includes updateKPIs and renderTable)
             startAutoRefresh();
         });
+
+        // TREND CHART LOGIC
+        let trendChartInstance = null;
+
+        async function fetchTrendData() {
+            try {
+                const res = await fetch("/dashboard/trend");
+                const data = await res.json();
+                renderTrendChart(data);
+                updateTrendUI(data.summary);
+            } catch (err) {
+                console.error("Failed to load trend data", err);
+            }
+        }
+
+        function updateTrendUI(summary) {
+            document.getElementById("trend-cases-total").innerText = summary.cases_this_month;
+            document.getElementById("trend-counseling-total").innerText = summary.counseling_this_month;
+            
+            const casesPercEl = document.getElementById("trend-cases-perc");
+            const counselPercEl = document.getElementById("trend-counseling-perc");
+            
+            // Format percentage with arrow and color
+            if (summary.cases_perc > 0) {
+                casesPercEl.innerHTML = `↑ +${summary.cases_perc}%`;
+                casesPercEl.className = "badge bg-danger bg-opacity-10 text-danger";
+            } else {
+                casesPercEl.innerHTML = `↓ ${summary.cases_perc}%`;
+                casesPercEl.className = "badge bg-success bg-opacity-10 text-success";
+            }
+            
+            if (summary.counseling_perc > 0) {
+                counselPercEl.innerHTML = `↑ +${summary.counseling_perc}%`;
+                counselPercEl.className = "badge bg-success bg-opacity-10 text-success";
+            } else {
+                counselPercEl.innerHTML = `↓ ${summary.counseling_perc}%`;
+                counselPercEl.className = "badge bg-danger bg-opacity-10 text-danger";
+            }
+            
+            const insightBox = document.getElementById("trend-insight-box");
+            const insightText = document.getElementById("trend-insight-text");
+            
+            insightText.innerText = summary.insight_text;
+            
+            if (summary.insight_type === "positive") {
+                insightBox.style.borderLeftColor = "#22C55E";
+                insightBox.style.backgroundColor = "#dcfce7";
+                insightText.className = "fw-bold text-success";
+            } else if (summary.insight_type === "warning") {
+                insightBox.style.borderLeftColor = "#EF4444";
+                insightBox.style.backgroundColor = "#fee2e2";
+                insightText.className = "fw-bold text-danger";
+            } else {
+                insightBox.style.borderLeftColor = "#64748B";
+                insightBox.style.backgroundColor = "#f1f5f9";
+                insightText.className = "fw-bold text-secondary";
+            }
+        }
+
+        function renderTrendChart(data) {
+            const ctx = document.getElementById('trendChart').getContext('2d');
+            
+            if (trendChartInstance) {
+                trendChartInstance.destroy();
+            }
+            
+            trendChartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: data.labels,
+                    datasets: [
+                        {
+                            label: 'Kasus (Pelanggaran)',
+                            data: data.cases,
+                            borderColor: '#EF4444',
+                            backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                            borderWidth: 2,
+                            tension: 0.4,
+                            fill: true,
+                            pointBackgroundColor: '#EF4444',
+                            pointBorderColor: '#fff',
+                            pointBorderWidth: 2,
+                            pointRadius: 4,
+                            pointHoverRadius: 6
+                        },
+                        {
+                            label: 'Tindakan Konseling',
+                            data: data.counseling,
+                            borderColor: '#22C55E',
+                            backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                            borderWidth: 2,
+                            tension: 0.4,
+                            fill: true,
+                            pointBackgroundColor: '#22C55E',
+                            pointBorderColor: '#fff',
+                            pointBorderWidth: 2,
+                            pointRadius: 4,
+                            pointHoverRadius: 6
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            align: 'end',
+                            labels: {
+                                usePointStyle: true,
+                                boxWidth: 8,
+                                font: {
+                                    size: 11,
+                                    family: "'Inter', sans-serif"
+                                }
+                            }
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false,
+                            backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                            titleColor: '#1e293b',
+                            bodyColor: '#334155',
+                            borderColor: '#e2e8f0',
+                            borderWidth: 1,
+                            padding: 10,
+                            bodyFont: {
+                                size: 13
+                            },
+                            callbacks: {
+                                title: function(context) {
+                                    return 'Periode: ' + context[0].label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            grid: {
+                                display: false,
+                                drawBorder: false
+                            },
+                            ticks: {
+                                font: { size: 10 }
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            grid: {
+                                color: '#f1f5f9',
+                                drawBorder: false
+                            },
+                            ticks: {
+                                font: { size: 10 },
+                                precision: 0
+                            }
+                        }
+                    },
+                    interaction: {
+                        mode: 'nearest',
+                        axis: 'x',
+                        intersect: false
+                    }
+                }
+            });
+        }
     </script>
 
     {% endblock %}

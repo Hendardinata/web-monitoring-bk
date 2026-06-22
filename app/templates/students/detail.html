@@ -155,6 +155,41 @@
         font-weight: 700;
         font-size: 0.75rem;
     }
+    .badge-risk-kasus-khusus {
+        background: #ECEFF1;
+        color: #455A64;
+        border: 1px solid #CFD8DC;
+        padding: 8px 20px;
+        border-radius: 40px;
+        font-weight: 700;
+        font-size: 0.75rem;
+    }
+
+    /* Badge ML Insight */
+    .badge-ml-normal {
+        background: #E8F5E9;
+        color: #2E7D32;
+        padding: 8px 20px;
+        border-radius: 40px;
+        font-weight: 700;
+        font-size: 0.75rem;
+    }
+    .badge-ml-konflik {
+        background: #FFF3E0;
+        color: #E65100;
+        padding: 8px 20px;
+        border-radius: 40px;
+        font-weight: 700;
+        font-size: 0.75rem;
+    }
+    .badge-ml-anomali {
+        background: #F3E5F5;
+        color: #6A1B9A;
+        padding: 8px 20px;
+        border-radius: 40px;
+        font-weight: 700;
+        font-size: 0.75rem;
+    }
 
     /* Button Premium */
     .btn-premium-outline {
@@ -299,7 +334,10 @@
             <div class="flex-grow-1">
                 <h2 id="student-name" class="fw-bold mb-2 text-white" style="letter-spacing: -0.02em;">Loading...</h2>
                 <p id="student-info" class="text-white-50 mb-2">Memuat data siswa...</p>
-                <span id="student-risk-badge" class="badge-risk-aman">Aman</span>
+                <div class="d-flex flex-wrap gap-2">
+                    <span id="student-risk-badge" class="badge-risk-aman">Aman</span>
+                    <span id="student-ml-badge" class="badge-ml-normal" style="display: none;">Normal</span>
+                </div>
             </div>
             <div>
                 <a href="/counseling/page?student_id={{ student_id }}" 
@@ -461,6 +499,7 @@ function getRiskClass(risk) {
     if (risk === "Aman") return "badge-risk-aman"
     if (risk === "Perhatian") return "badge-risk-perhatian"
     if (risk === "Risiko Tinggi") return "badge-risk-risiko"
+    if (risk === "Kasus Khusus") return "badge-risk-kasus-khusus"
     return "badge-risk-aman"
 }
 
@@ -468,6 +507,7 @@ function getRiskText(risk) {
     if (risk === "Aman") return "✅ Aman"
     if (risk === "Perhatian") return "⚠️ Perhatian"
     if (risk === "Risiko Tinggi") return "🔴 Risiko Tinggi"
+    if (risk === "Kasus Khusus") return "⚪ Kasus Khusus"
     return risk || "Aman"
 }
 
@@ -527,6 +567,29 @@ async function init() {
         const riskBadge = document.getElementById("student-risk-badge")
         riskBadge.className = getRiskClass(s.risk_level)
         riskBadge.innerText = getRiskText(s.risk_level)
+
+        const mlBadge = document.getElementById("student-ml-badge")
+        if (s.ml_risk || s.anomaly !== undefined) {
+            mlBadge.style.display = 'inline-block'
+            const isAnomaly = s.anomaly === true
+            const isKonflik = s.ml_risk && s.ml_risk !== s.risk_level
+            
+            if (isAnomaly && isKonflik) {
+                mlBadge.className = 'badge-ml-anomali'
+                mlBadge.innerHTML = '🟣 Anomali & Konflik'
+            } else if (isAnomaly) {
+                mlBadge.className = 'badge-ml-anomali'
+                mlBadge.innerHTML = '🟣 Anomali'
+            } else if (isKonflik) {
+                mlBadge.className = 'badge-ml-konflik'
+                mlBadge.innerHTML = '🟠 Konflik'
+            } else {
+                mlBadge.className = 'badge-ml-normal'
+                mlBadge.innerHTML = '🟢 Normal'
+            }
+        } else {
+            mlBadge.style.display = 'none'
+        }
 
         // STATS
         document.getElementById("total-cases").innerText = detail.cases.length
