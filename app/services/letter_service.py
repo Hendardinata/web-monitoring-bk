@@ -1,5 +1,5 @@
 import os
-from datetime import datetime
+from datetime import datetime, timedelta
 from bson import ObjectId
 
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
@@ -58,17 +58,26 @@ def generate_letter(case_id):
         return {"error": "Siswa tidak ditemukan"}, 404
 
     # ======================
-    # 🔥 CEK DUPLIKAT SURAT
+    # 🔥 CEK DUPLIKAT SURAT & ATURAN SATU SURAT AKTIF
     # ======================
-    existing = db.documents.find_one({
+    existing_docs = list(db.documents.find({
         "case_id": case["_id"],
         "title": {"$regex": "Surat"}
-    })
+    }))
 
-    if existing:
-        return {
-            "message": "Surat sudah pernah dibuat untuk case ini"
-        }, 400
+    for doc in existing_docs:
+        # Jika sudah terkonfirmasi atau selesai, blokir
+        if doc.get("status") in ["Terkonfirmasi", "Selesai"]:
+            return {
+                "error": "Surat telah ditindaklanjuti dan tidak dapat digenerate kembali."
+            }, 400
+        
+        # Jika belum (Menunggu/Melewati Deadline), nonaktifkan surat lama
+        if doc.get("is_active", True):
+            db.documents.update_one(
+                {"_id": doc["_id"]},
+                {"$set": {"is_active": False}}
+            )
 
     # ======================
     # 🔥 DATA DASAR
@@ -182,7 +191,7 @@ def generate_letter(case_id):
     doc.build(elements)
 
     # ======================
-    # 🔥 SAVE KE DB
+    # 🔥 SAVE KE DB (DENGAN DEADLINE)
     # ======================
     db.documents.insert_one({
         "title": title,
@@ -191,6 +200,9 @@ def generate_letter(case_id):
         "file_type": "pdf",
         "case_id": case["_id"],
         "student_id": student["_id"],
+        "status": "Menunggu Konfirmasi",
+        "deadline": datetime.utcnow() + timedelta(days=7),
+        "is_active": True,
         "created_at": datetime.utcnow()
     })
 

@@ -314,6 +314,8 @@
         </div>
         <div class="card-body p-4 pt-2">
             <div id="category-list" class="row g-3"></div>
+            <!-- PAGINATION CONTAINER -->
+            <div id="cat-pagination-container" class="mt-4 d-flex justify-content-center"></div>
         </div>
     </div>
 
@@ -384,6 +386,10 @@
 
 <script>
 // ========== ALL ORIGINAL LOGIC PRESERVED & ENHANCED ==========
+let catData = []
+let catPage = 1
+const catItemsPerPage = 9
+
 document.addEventListener("DOMContentLoaded", () => {
     loadCategories()
     loadPending()
@@ -413,55 +419,121 @@ function loadCategories() {
     fetch("/categories/all")
         .then(res => res.json())
         .then(data => {
-            const el = document.getElementById("category-list")
-            el.innerHTML = ""
-
-            if (!data || data.length === 0) {
-                el.innerHTML = `
-                    <div class="col-12">
-                        <div class="empty-premium">
-                            <i class="fas fa-folder-open fa-3x text-muted opacity-25 mb-3"></i>
-                            <h6 class="fw-semibold mb-1">Belum Ada Kategori</h6>
-                            <p class="text-muted small mb-0">Klik "Tambah Kategori" untuk memulai</p>
-                        </div>
-                    </div>
-                `
-                updateStats(0, 0)
-                return
-            }
-
-            updateStats(data.length, 0)
-
-            data.forEach(cat => {
-                el.innerHTML += `
-                    <div class="col-md-6 col-xl-4">
-                        <div class="category-card-premium">
-                            <div class="d-flex justify-content-between align-items-start mb-2">
-                                <div class="d-flex align-items-center gap-2">
-                                    <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); border-radius: 16px; display: flex; align-items: center; justify-content: center;">
-                                        <i class="fas fa-gavel text-white" style="font-size: 1rem;"></i>
-                                    </div>
-                                    <div>
-                                        <h6 class="fw-bold mb-0">${escapeHtml(cat.name)}</h6>
-                                        <span class="badge-premium-point mt-1">
-                                            <i class="fas fa-star-of-life fa-xs"></i> ${cat.points} Poin
-                                        </span>
-                                    </div>
-                                </div>
-                                <span class="badge-premium-active">
-                                    <i class="fas fa-check-circle fa-xs me-1"></i>Aktif
-                                </span>
-                            </div>
-                            <hr class="my-2 opacity-25">
-                            <small class="text-muted d-flex align-items-center gap-1">
-                                <i class="fas fa-database fa-xs"></i> Kategori resmi terdaftar
-                            </small>
-                        </div>
-                    </div>
-                `
-            })
+            catData = data || []
+            catPage = 1
+            renderCategories()
         })
         .catch(err => console.error(err))
+}
+
+function renderCategories() {
+    const el = document.getElementById("category-list")
+    el.innerHTML = ""
+
+    if (!catData || catData.length === 0) {
+        el.innerHTML = `
+            <div class="col-12">
+                <div class="empty-premium">
+                    <i class="fas fa-folder-open fa-3x text-muted opacity-25 mb-3"></i>
+                    <h6 class="fw-semibold mb-1">Belum Ada Kategori</h6>
+                    <p class="text-muted small mb-0">Klik "Tambah Kategori" untuk memulai</p>
+                </div>
+            </div>
+        `
+        updateStats(0, 0)
+        renderCatPagination(0, 1)
+        return
+    }
+
+    updateStats(catData.length, 0)
+
+    const totalPages = Math.ceil(catData.length / catItemsPerPage)
+    if (catPage > totalPages) catPage = totalPages
+    if (catPage < 1) catPage = 1
+
+    const start = (catPage - 1) * catItemsPerPage
+    const paginatedData = catData.slice(start, start + catItemsPerPage)
+
+    paginatedData.forEach(cat => {
+        el.innerHTML += `
+            <div class="col-md-6 col-xl-4">
+                <div class="category-card-premium">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div class="d-flex align-items-center gap-2">
+                            <div style="width: 40px; height: 40px; background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); border-radius: 16px; display: flex; align-items: center; justify-content: center;">
+                                <i class="fas fa-gavel text-white" style="font-size: 1rem;"></i>
+                            </div>
+                            <div>
+                                <h6 class="fw-bold mb-0">${escapeHtml(cat.name)}</h6>
+                                <span class="badge-premium-point mt-1">
+                                    <i class="fas fa-star-of-life fa-xs"></i> ${cat.points} Poin
+                                </span>
+                            </div>
+                        </div>
+                        <span class="badge-premium-active">
+                            <i class="fas fa-check-circle fa-xs me-1"></i>Aktif
+                        </span>
+                    </div>
+                    <hr class="my-2 opacity-25">
+                    <small class="text-muted d-flex align-items-center gap-1">
+                        <i class="fas fa-database fa-xs"></i> Kategori resmi terdaftar
+                    </small>
+                </div>
+            </div>
+        `
+    })
+
+    renderCatPagination(totalPages, catPage)
+}
+
+function renderCatPagination(totalPages, current) {
+    const container = document.getElementById("cat-pagination-container")
+    container.innerHTML = ""
+
+    if (totalPages <= 1) return
+
+    let html = '<ul class="pagination pagination-sm mb-0">'
+
+    html += `
+        <li class="page-item ${current === 1 ? 'disabled' : ''}">
+            <a class="page-link" href="javascript:void(0)" onclick="changeCatPage(${current - 1})">
+                <i class="fas fa-chevron-left"></i>
+            </a>
+        </li>
+    `
+
+    for (let i = 1; i <= totalPages; i++) {
+        if (totalPages > 5 && (i < current - 2 || i > current + 2)) {
+            if (i === 1 || i === totalPages) {
+                // Always show first and last
+            } else if (i === current - 3 || i === current + 3) {
+                html += `<li class="page-item disabled"><span class="page-link">...</span></li>`
+            }
+            if (i !== 1 && i !== totalPages) continue
+        }
+        html += `
+            <li class="page-item ${current === i ? 'active' : ''}">
+                <a class="page-link" href="javascript:void(0)" onclick="changeCatPage(${i})">${i}</a>
+            </li>
+        `
+    }
+
+    html += `
+        <li class="page-item ${current === totalPages ? 'disabled' : ''}">
+            <a class="page-link" href="javascript:void(0)" onclick="changeCatPage(${current + 1})">
+                <i class="fas fa-chevron-right"></i>
+            </a>
+        </li>
+    `
+
+    html += '</ul>'
+    container.innerHTML = html
+}
+
+function changeCatPage(page) {
+    catPage = page
+    renderCategories()
+    window.scrollTo({ top: document.getElementById('category-list').offsetTop - 100, behavior: 'smooth' })
 }
 
 // ======================

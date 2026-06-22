@@ -436,6 +436,8 @@
                     <p class="text-muted small mb-0">Klik "Tambah Kasus" untuk mencatat kasus baru</p>
                 </div>
             </div>
+            <!-- PAGINATION CONTAINER -->
+            <div id="pagination-container" class="mt-4 d-flex justify-content-center"></div>
         </div>
     </div>
 </div>
@@ -493,6 +495,9 @@
 <script>
 // ========== SEMUA FUNGSI ASLI DIJAGA ==========
 let rawData = []
+let filteredData = []
+let currentPage = 1
+const itemsPerPage = 10
 
 function getPointClass(p) {
     if (p <= 5) return "badge-point-low"
@@ -607,26 +612,35 @@ function loadCases() {
         .then(res => res.json())
         .then(data => {
             rawData = data
+            filteredData = data
             updateStats(data)
-            renderCases(data)
+            renderCases()
         })
 }
 
 // =====================
-// 🔥 RENDER PREMIUM
+// 🔥 RENDER PREMIUM & PAGINATION
 // =====================
-function renderCases(data) {
+function renderCases() {
     const el = document.getElementById("case-list")
     el.innerHTML = ""
     
-    if (!data || data.length === 0) {
+    if (!filteredData || filteredData.length === 0) {
         document.getElementById("empty-state").classList.remove("d-none")
+        renderPagination(0, 1)
         return
     }
     
     document.getElementById("empty-state").classList.add("d-none")
     
-    data.forEach(c => {
+    const totalPages = Math.ceil(filteredData.length / itemsPerPage)
+    if (currentPage > totalPages) currentPage = totalPages
+    if (currentPage < 1) currentPage = 1
+    
+    const start = (currentPage - 1) * itemsPerPage
+    const paginatedData = filteredData.slice(start, start + itemsPerPage)
+    
+    paginatedData.forEach(c => {
         const statusClass = getStatusClass(c.status)
         const statusText = getStatusText(c.status)
         const pointClass = getPointClass(c.points)
@@ -636,19 +650,23 @@ function renderCases(data) {
             <div class="timeline-item-premium">
                 <div class="timeline-card-premium">
                     <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-start gap-2">
-                        <div class="flex-grow-1">
-                            <div class="d-flex align-items-center gap-2 mb-2 flex-wrap">
-                                <div class="d-flex align-items-center gap-2">
-                                    <i class="fas fa-user-graduate text-danger" style="font-size: 0.9rem;"></i>
-                                    <strong class="fw-bold">${escapeHtml(c.student_name || 'Siswa')}</strong>
-                                </div>
-                                <span class="badge ${statusClass}">${statusText}</span>
+                        <div>
+                            <div class="d-flex align-items-center gap-2 mb-1">
+                                <i class="fas fa-user-graduate text-danger" style="font-size: 0.9rem;"></i>
+                                <strong class="fw-bold">${escapeHtml(c.student_name || 'Siswa')}</strong>
                             </div>
-                            <div class="mb-2">
-                                <span class="badge ${pointClass}"><i class="fas fa-chart-line me-1"></i> ±${c.points} Poin</span>
-                                <span class="badge bg-light text-dark ms-2"><i class="fas fa-tag me-1"></i> ${escapeHtml(categoryName)}</span>
+                            <div class="mb-2 text-muted small">
+                                <span class="badge bg-light text-dark" style="padding: 4px 10px; border-radius: 20px;">
+                                    <i class="fas fa-tag me-1 text-primary"></i> ${escapeHtml(categoryName)}
+                                </span>
                             </div>
-                            ${c.description ? `<p class="text-muted small mb-2 mt-2"><i class="fas fa-align-left me-1"></i> ${escapeHtml(c.description)}</p>` : ''}
+                            ${c.description ? `<p class="text-muted small mb-2"><i class="fas fa-align-left me-1"></i> ${escapeHtml(c.description)}</p>` : ''}
+                        </div>
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <span class="badge ${pointClass}" style="padding: 5px 14px; border-radius: 40px; font-weight: 700; font-size: 0.7rem; display: inline-flex; align-items: center; gap: 5px;">
+                                <i class="fas fa-chart-line"></i> +${c.points} Poin
+                            </span>
+                            <span class="${statusClass}">${statusText}</span>
                         </div>
                     </div>
                     <div class="mt-3 d-flex gap-2">
@@ -663,6 +681,63 @@ function renderCases(data) {
             </div>
         `
     })
+    
+    renderPagination(totalPages, currentPage)
+}
+
+function renderPagination(totalPages, current) {
+    const container = document.getElementById("pagination-container")
+    container.innerHTML = ""
+    
+    if (totalPages <= 1) return
+    
+    let html = '<ul class="pagination pagination-sm mb-0">'
+    
+    // Prev
+    html += `
+        <li class="page-item ${current === 1 ? 'disabled' : ''}">
+            <a class="page-link" href="javascript:void(0)" onclick="changePage(${current - 1})">
+                <i class="fas fa-chevron-left"></i>
+            </a>
+        </li>
+    `
+    
+    // Pages
+    for (let i = 1; i <= totalPages; i++) {
+        // Show max 5 page numbers
+        if (totalPages > 5 && (i < current - 2 || i > current + 2)) {
+            if (i === 1 || i === totalPages) {
+                // Always show first and last
+            } else if (i === current - 3 || i === current + 3) {
+                html += `<li class="page-item disabled"><span class="page-link">...</span></li>`
+            }
+            if (i !== 1 && i !== totalPages) continue
+        }
+        
+        html += `
+            <li class="page-item ${current === i ? 'active' : ''}">
+                <a class="page-link" href="javascript:void(0)" onclick="changePage(${i})">${i}</a>
+            </li>
+        `
+    }
+    
+    // Next
+    html += `
+        <li class="page-item ${current === totalPages ? 'disabled' : ''}">
+            <a class="page-link" href="javascript:void(0)" onclick="changePage(${current + 1})">
+                <i class="fas fa-chevron-right"></i>
+            </a>
+        </li>
+    `
+    
+    html += '</ul>'
+    container.innerHTML = html
+}
+
+function changePage(page) {
+    currentPage = page
+    renderCases()
+    window.scrollTo({ top: document.getElementById('case-list').offsetTop - 100, behavior: 'smooth' })
 }
 
 // =====================
@@ -675,12 +750,14 @@ function filterData() {
     const keyword = document.getElementById("search").value.toLowerCase().trim()
     const status = document.getElementById("filter-status").value.toLowerCase().trim()
     
-    const filtered = rawData.filter(c => {
+    filteredData = rawData.filter(c => {
         const name = (c.student_name || "").toLowerCase()
         const caseStatus = (c.status || "").toLowerCase()
         return name.includes(keyword) && (!status || caseStatus === status)
     })
-    renderCases(filtered)
+    
+    currentPage = 1
+    renderCases()
 }
 
 // =====================

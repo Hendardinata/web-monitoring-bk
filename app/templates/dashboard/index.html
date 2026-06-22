@@ -368,9 +368,12 @@
     }
 </style>
 
-<div class="container-fluid py-4 px-3 px-lg-5">
+<div class="container-fluid py-4" style="max-width: 1400px; position: relative; z-index: 10;">
 
-    <!-- HEADER PREMIUM -->
+    <!-- OVERDUE NOTIFICATIONS CONTAINER -->
+    <div id="overdue-notifications" class="mb-4"></div>
+
+    <!-- Header Section -->
     <div class="header-premium mb-5 fade-in-up">
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center">
             <div class="text-white mb-3 mb-md-0">
@@ -539,6 +542,8 @@
                     </table>
                 </div>
             </div>
+            <!-- PAGINATION CONTAINER -->
+            <div id="dash-pagination-container" class="py-3 d-flex justify-content-center"></div>
         </div>
     </div>
 
@@ -555,6 +560,9 @@
 
         // ========== OTHER FUNCTIONS ==========
         let currentData = [];
+        let dashFilteredData = [];
+        let dashPage = 1;
+        const dashItemsPerPage = 10;
 
         function getRiskBadgeClass(risk) {
             if (risk === "Aman") return "badge-aman";
@@ -625,6 +633,32 @@
                 animateKPI('kpi-perhatian', kpi.perhatian || 0);
                 animateKPI('kpi-tinggi', kpi.tinggi || 0);
                 animateKPI('kpi-anomaly', kpi.anomaly || 0);
+                
+                // Fetch Overdue Notifications
+                try {
+                    const resOverdue = await fetch("/documents/overdue");
+                    const overdueData = await resOverdue.json();
+                    const overdueContainer = document.getElementById("overdue-notifications");
+                    
+                    if (overdueData && overdueData.length > 0) {
+                        let html = '';
+                        overdueData.forEach(d => {
+                            html += `
+                                <div class="alert alert-danger d-flex align-items-center shadow-sm mb-2" role="alert" style="border-radius: 12px; border: none; border-left: 4px solid #ef4444;">
+                                    <i class="fas fa-exclamation-triangle fa-lg me-3"></i>
+                                    <div>
+                                        <strong>Keterlambatan Konfirmasi!</strong> Surat peringatan untuk siswa <strong>${escapeHtml(d.student_name)}</strong> dengan ID Kasus <a href="/students/detail/${d.student_id}#documents" class="alert-link text-danger text-decoration-underline">${d.case_id.substring(d.case_id.length - 6)}</a> telah melewati batas waktu konfirmasi. Mohon lakukan tindak lanjut.
+                                    </div>
+                                </div>
+                            `;
+                        });
+                        overdueContainer.innerHTML = html;
+                    } else {
+                        overdueContainer.innerHTML = '';
+                    }
+                } catch(e) {
+                    console.error("Gagal memuat notifikasi keterlambatan", e);
+                }
             } catch (err) {
                 console.error('KPI update error:', err);
             }
@@ -654,6 +688,7 @@
                 const data = currentData;
                 if (!data || data.length === 0) {
                     tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-muted">Tidak ada data siswa</td></tr>`;
+                    renderDashPagination(0, 1);
                     return;
                 }
                 tbody.innerHTML = '';
@@ -662,26 +697,34 @@
                 const anomalyFilter = document.getElementById("anomalyFilter")?.value || "";
                 const sortFilter = document.getElementById("sortFilter")?.value || "points_desc";
 
-                let filteredData = data.filter(s => {
+                dashFilteredData = data.filter(s => {
                     const matchSearch = (s.name || '').toLowerCase().includes(searchQuery) || (s.class || '').toLowerCase().includes(searchQuery);
                     const matchRisk = riskFilter ? s.risk_level === riskFilter : true;
                     const matchAnomaly = anomalyFilter ? (anomalyFilter === 'true' ? s.anomaly === true : s.anomaly === false) : true;
                     return matchSearch && matchRisk && matchAnomaly;
                 });
 
-                filteredData.sort((a, b) => {
+                dashFilteredData.sort((a, b) => {
                     if (sortFilter === 'points_desc') return (b.points || 0) - (a.points || 0);
                     if (sortFilter === 'points_asc') return (a.points || 0) - (b.points || 0);
                     if (sortFilter === 'name_asc') return (a.name || '').localeCompare(b.name || '');
                     return 0;
                 });
 
-                if (filteredData.length === 0) {
+                if (dashFilteredData.length === 0) {
                     tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-muted">Tidak ada data siswa yang sesuai filter</td></tr>`;
+                    renderDashPagination(0, 1);
                     return;
                 }
 
-                filteredData.forEach((s, index) => {
+                // Pagination slice
+                const totalPages = Math.ceil(dashFilteredData.length / dashItemsPerPage);
+                if (dashPage > totalPages) dashPage = totalPages;
+                if (dashPage < 1) dashPage = 1;
+                const start = (dashPage - 1) * dashItemsPerPage;
+                const paginatedData = dashFilteredData.slice(start, start + dashItemsPerPage);
+
+                paginatedData.forEach((s, index) => {
                     const riskBadgeClass = getRiskBadgeClass(s.risk_level);
                     const riskIcon = getRiskIcon(s.risk_level);
                     const mlRiskClass = s.ml_risk ? getRiskBadgeClass(s.ml_risk) : 'badge-ml';
@@ -763,10 +806,62 @@
                         row.style.transform = 'translateY(0)';
                     }, index * 50);
                 });
+
+                renderDashPagination(totalPages, dashPage);
             } catch (err) {
                 console.error('Render table error:', err);
                 tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-danger">Gagal merender data</td></tr>`;
             }
+        }
+
+        function renderDashPagination(totalPages, current) {
+            const container = document.getElementById("dash-pagination-container");
+            container.innerHTML = "";
+
+            if (totalPages <= 1) return;
+
+            let html = '<ul class="pagination pagination-sm mb-0">';
+
+            html += `
+                <li class="page-item ${current === 1 ? 'disabled' : ''}">
+                    <a class="page-link" href="javascript:void(0)" onclick="changeDashPage(${current - 1})">
+                        <i class="fas fa-chevron-left"></i>
+                    </a>
+                </li>
+            `;
+
+            for (let i = 1; i <= totalPages; i++) {
+                if (totalPages > 5 && (i < current - 2 || i > current + 2)) {
+                    if (i === 1 || i === totalPages) {
+                        // Always show first and last
+                    } else if (i === current - 3 || i === current + 3) {
+                        html += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
+                    }
+                    if (i !== 1 && i !== totalPages) continue;
+                }
+                html += `
+                    <li class="page-item ${current === i ? 'active' : ''}">
+                        <a class="page-link" href="javascript:void(0)" onclick="changeDashPage(${i})">${i}</a>
+                    </li>
+                `;
+            }
+
+            html += `
+                <li class="page-item ${current === totalPages ? 'disabled' : ''}">
+                    <a class="page-link" href="javascript:void(0)" onclick="changeDashPage(${current + 1})">
+                        <i class="fas fa-chevron-right"></i>
+                    </a>
+                </li>
+            `;
+
+            html += '</ul>';
+            container.innerHTML = html;
+        }
+
+        function changeDashPage(page) {
+            dashPage = page;
+            renderTable();
+            window.scrollTo({ top: document.getElementById('ml-table-body').closest('table').offsetTop - 150, behavior: 'smooth' });
         }
 
         async function runML() {
@@ -805,6 +900,7 @@
         function applyFilters() {
             clearTimeout(filterTimeout);
             filterTimeout = setTimeout(() => {
+                dashPage = 1;
                 renderTable();
             }, 300);
         }

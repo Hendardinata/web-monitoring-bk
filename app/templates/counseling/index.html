@@ -415,6 +415,8 @@
                     <p class="text-muted small mb-0">Klik "Tambah Konseling" untuk memulai sesi baru</p>
                 </div>
             </div>
+            <!-- PAGINATION CONTAINER -->
+            <div id="pagination-container" class="mt-4 d-flex justify-content-center"></div>
         </div>
     </div>
 </div>
@@ -485,6 +487,9 @@
 <script>
 // ========== SEMUA FUNGSI ASLI DIJAGA ==========
 let rawData = []
+let filteredData = []
+let currentPage = 1
+const itemsPerPage = 10
 let currentMaxPoint = 0
 
 const urlParams = new URLSearchParams(window.location.search)
@@ -535,27 +540,36 @@ function loadData() {
         .then(res => res.json())
         .then(data => {
             rawData = data
+            filteredData = data
             updateStats(data)
-            renderData(data)
+            renderData()
         })
 }
 
 // =====================
-// 🔥 RENDER PREMIUM
+// 🔥 RENDER PREMIUM & PAGINATION
 // =====================
-function renderData(data) {
+function renderData() {
     const el = document.getElementById("counseling-list")
     el.innerHTML = ""
     
-    if (!data || data.length === 0) {
+    if (!filteredData || filteredData.length === 0) {
         document.getElementById("empty-state").classList.remove("d-none")
+        renderPagination(0, 1)
         return
     }
     
     document.getElementById("empty-state").classList.add("d-none")
     const today = new Date().toISOString().slice(0,10)
     
-    data.forEach(c => {
+    const totalPages = Math.ceil(filteredData.length / itemsPerPage)
+    if (currentPage > totalPages) currentPage = totalPages
+    if (currentPage < 1) currentPage = 1
+    
+    const start = (currentPage - 1) * itemsPerPage
+    const paginatedData = filteredData.slice(start, start + itemsPerPage)
+    
+    paginatedData.forEach(c => {
         // Auto cancel if deadline passed
         if (c.status === "ongoing" && c.deadline && c.deadline.slice(0,10) < today) {
             cancel(c._id, true)
@@ -604,6 +618,59 @@ function renderData(data) {
             </div>
         `
     })
+    
+    renderPagination(totalPages, currentPage)
+}
+
+function renderPagination(totalPages, current) {
+    const container = document.getElementById("pagination-container")
+    container.innerHTML = ""
+    
+    if (totalPages <= 1) return
+    
+    let html = '<ul class="pagination pagination-sm mb-0">'
+    
+    html += `
+        <li class="page-item ${current === 1 ? 'disabled' : ''}">
+            <a class="page-link" href="javascript:void(0)" onclick="changePage(${current - 1})">
+                <i class="fas fa-chevron-left"></i>
+            </a>
+        </li>
+    `
+    
+    for (let i = 1; i <= totalPages; i++) {
+        if (totalPages > 5 && (i < current - 2 || i > current + 2)) {
+            if (i === 1 || i === totalPages) {
+                // Always show first and last
+            } else if (i === current - 3 || i === current + 3) {
+                html += `<li class="page-item disabled"><span class="page-link">...</span></li>`
+            }
+            if (i !== 1 && i !== totalPages) continue
+        }
+        
+        html += `
+            <li class="page-item ${current === i ? 'active' : ''}">
+                <a class="page-link" href="javascript:void(0)" onclick="changePage(${i})">${i}</a>
+            </li>
+        `
+    }
+    
+    html += `
+        <li class="page-item ${current === totalPages ? 'disabled' : ''}">
+            <a class="page-link" href="javascript:void(0)" onclick="changePage(${current + 1})">
+                <i class="fas fa-chevron-right"></i>
+            </a>
+        </li>
+    `
+    
+    html += '</ul>'
+    container.innerHTML = html
+}
+
+function changePage(page) {
+    currentPage = page
+    renderData()
+    window.scrollTo({ top: document.getElementById('counseling-list').offsetTop - 100, behavior: 'smooth' })
 }
 
 function escapeHtml(str) {
@@ -625,12 +692,13 @@ document.getElementById("filter-status").addEventListener("change", filterData)
 function filterData() {
     const studentId = document.getElementById("filter-student").value
     const status = document.getElementById("filter-status").value
-    const filtered = rawData.filter(c => {
+    filteredData = rawData.filter(c => {
         const matchStudent = studentId ? c.student_id === studentId : true
         const matchStatus = status ? c.status === status : true
         return matchStudent && matchStatus
     })
-    renderData(filtered)
+    currentPage = 1
+    renderData()
 }
 
 // =====================

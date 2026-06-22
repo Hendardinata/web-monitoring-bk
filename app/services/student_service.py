@@ -185,6 +185,7 @@ def get_student_detail(student_id):
     # 🔥 DOCUMENTS (FIX HYBRID)
     # =====================
     documents = list(db.documents.find({
+        "is_active": {"$ne": False},
         "$or": [
             {"student_id": obj_id},
             {"student_id": student_id}
@@ -202,6 +203,11 @@ def get_student_detail(student_id):
             d["uploaded_by"] = str(d["uploaded_by"])
         if d.get("created_at"):
             d["created_at"] = d["created_at"].isoformat()
+        if d.get("deadline"):
+            d["deadline"] = d["deadline"].isoformat()
+        if d.get("confirmed_at"):
+            d["confirmed_at"] = d["confirmed_at"].isoformat()
+        d["status"] = d.get("status", "Menunggu Konfirmasi")
 
     # =====================
     # 🔥 EMAIL LOGS (FIX HYBRID)

@@ -1,5 +1,11 @@
 from flask import Blueprint, request, send_file, render_template, jsonify
-from app.services.document_service import save_document, get_documents
+from app.services.document_service import (
+    save_document, 
+    get_documents, 
+    delete_document,
+    confirm_document,
+    get_overdue_documents
+)
 from app.services.letter_service import generate_letter
 from bson import ObjectId
 from app.utils.db import get_db
@@ -170,4 +176,19 @@ def generate_letter_route(case_id):
     if isinstance(result, tuple):
         return jsonify(result[0]), result[1]
 
+    return jsonify(result)
+
+# ======================
+# 🔥 DEADLINE & KONFIRMASI
+# ======================
+@document_bp.route("/documents/confirm/<doc_id>", methods=["POST"])
+def confirm_document_route(doc_id):
+    result = confirm_document(doc_id)
+    if "error" in result:
+        return jsonify(result), 400
+    return jsonify(result)
+
+@document_bp.route("/documents/overdue", methods=["GET"])
+def get_overdue_route():
+    result = get_overdue_documents()
     return jsonify(result)

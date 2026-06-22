@@ -74,12 +74,96 @@ def save_document(file, title, user_id=None, case_id=None, counseling_id=None):
 
 
 # ======================
+# 🔥 DEADLINE & STATUS CHECKER
+# ======================
+def check_deadlines():
+    db = get_db()
+    now = datetime.utcnow()
+    
+    # Update dokumen yang melewati deadline
+    db.documents.update_many(
+        {
+            "status": "Menunggu Konfirmasi",
+            "deadline": {"$lt": now}
+        },
+        {
+            "$set": {"status": "Melewati Deadline"}
+        }
+    )
+
+# ======================
+# 🔥 CONFIRM DOCUMENT
+# ======================
+def confirm_document(doc_id):
+    db = get_db()
+    
+    try:
+        doc = db.documents.find_one({"_id": ObjectId(doc_id)})
+    except Exception:
+        return {"error": "ID tidak valid"}, 400
+        
+    if not doc:
+        return {"error": "Dokumen tidak ditemukan"}, 404
+        
+    if doc.get("status") in ["Terkonfirmasi", "Selesai"]:
+        return {"error": "Dokumen sudah terkonfirmasi"}, 400
+        
+    db.documents.update_one(
+        {"_id": ObjectId(doc_id)},
+        {"$set": {
+            "status": "Terkonfirmasi",
+            "confirmed_at": datetime.utcnow()
+        }}
+    )
+    
+    return {"message": "Kehadiran orang tua berhasil dikonfirmasi"}
+
+
+# ======================
+# 🔥 GET OVERDUE DOCUMENTS
+# ======================
+def get_overdue_documents():
+    db = get_db()
+    check_deadlines()
+    
+    data = list(db.documents.aggregate([
+        {"$match": {"status": "Melewati Deadline", "is_active": True}},
+        {
+            "$lookup": {
+                "from": "students",
+                "localField": "student_id",
+                "foreignField": "_id",
+                "as": "student"
+            }
+        },
+        {"$unwind": {"path": "$student", "preserveNullAndEmptyArrays": True}},
+        {"$sort": {"deadline": 1}}
+    ]))
+    
+    result = []
+    for d in data:
+        student_name = d.get("student", {}).get("name", "Siswa Tidak Diketahui")
+        case_id = str(d.get("case_id", ""))
+        
+        result.append({
+            "id": str(d["_id"]),
+            "student_name": student_name,
+            "student_id": str(d.get("student_id", "")),
+            "case_id": case_id,
+            "deadline": d["deadline"].isoformat() if d.get("deadline") else None,
+            "title": d.get("title", "Surat Peringatan")
+        })
+        
+    return result
+
+# ======================
 # 🔥 GET ALL DOCUMENTS
 # ======================
 def get_documents():
+    check_deadlines()
     db = get_db()
 
-    data = list(db.documents.find().sort("created_at", -1))
+    data = list(db.documents.find({"is_active": {"$ne": False}}).sort("created_at", -1))
 
     return _serialize(data)
 
@@ -88,10 +172,12 @@ def get_documents():
 # 🔥 GET BY CASE
 # ======================
 def get_documents_by_case(case_id):
+    check_deadlines()
     db = get_db()
 
     data = list(db.documents.find({
-        "case_id": to_object_id(case_id)
+        "case_id": to_object_id(case_id),
+        "is_active": {"$ne": False}
     }).sort("created_at", -1))
 
     return _serialize(data)
@@ -101,10 +187,12 @@ def get_documents_by_case(case_id):
 # 🔥 GET BY COUNSELING
 # ======================
 def get_documents_by_counseling(counseling_id):
+    check_deadlines()
     db = get_db()
 
     data = list(db.documents.find({
-        "counseling_id": to_object_id(counseling_id)
+        "counseling_id": to_object_id(counseling_id),
+        "is_active": {"$ne": False}
     }).sort("created_at", -1))
 
     return _serialize(data)
@@ -157,6 +245,8 @@ def _serialize(data):
         # 🔥 fallback safety
         item["title"] = item.get("title", "-")
         item["file_type"] = item.get("file_type", "-")
+        item["status"] = item.get("status", "Selesai")
+        item["is_active"] = item.get("is_active", True)
 
         result.append(item)
 

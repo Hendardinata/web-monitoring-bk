@@ -532,6 +532,8 @@
                     </div>
                 </div>
             </div>
+            <!-- PAGINATION CONTAINER -->
+            <div id="stu-pagination-container" class="mt-3 d-flex justify-content-center pb-2"></div>
         </div>
     </div>
 </div>
@@ -768,6 +770,9 @@ function checkAndNotifyRisks(students) {
 
 // ========== SEMUA FUNGSI ASLI DIJAGA ==========
 let allStudents = []
+let filteredStudents = []
+let stuPage = 1
+const stuItemsPerPage = 10
 
 function getRiskBadgeClass(risk) {
     if (risk === "Aman") return "badge-aman-premium"
@@ -786,21 +791,35 @@ function updateStats(data) {
 }
 
 function renderTable(data) {
+    filteredStudents = data
+    stuPage = stuPage  // keep current page unless reset externally
+    _renderTablePage()
+}
+
+function _renderTablePage() {
     const emptyEl = document.getElementById("empty-state")
     const tableEl = document.getElementById("student-table")
     emptyEl.classList.add("d-none")
     tableEl.innerHTML = ""
 
-    updateStats(data)
-    checkAndNotifyRisks(data)
+    updateStats(filteredStudents)
+    checkAndNotifyRisks(filteredStudents)
 
-    if (!data || data.length === 0) {
+    if (!filteredStudents || filteredStudents.length === 0) {
         emptyEl.classList.remove("d-none")
+        renderStuPagination(0, 1)
         return
     }
 
+    const totalPages = Math.ceil(filteredStudents.length / stuItemsPerPage)
+    if (stuPage > totalPages) stuPage = totalPages
+    if (stuPage < 1) stuPage = 1
+
+    const start = (stuPage - 1) * stuItemsPerPage
+    const paginatedData = filteredStudents.slice(start, start + stuItemsPerPage)
+
     let html = ""
-    data.forEach(s => {
+    paginatedData.forEach(s => {
         const riskLabel = s.risk_level || "Aman"
         const riskClass = getRiskBadgeClass(riskLabel)
         const emailButtonHtml = s.email_notification_ready 
@@ -849,6 +868,58 @@ function renderTable(data) {
         `
     })
     tableEl.innerHTML = html
+
+    renderStuPagination(totalPages, stuPage)
+}
+
+function renderStuPagination(totalPages, current) {
+    const container = document.getElementById("stu-pagination-container")
+    container.innerHTML = ""
+
+    if (totalPages <= 1) return
+
+    let html = '<ul class="pagination pagination-sm mb-0">'
+
+    html += `
+        <li class="page-item ${current === 1 ? 'disabled' : ''}">
+            <a class="page-link" href="javascript:void(0)" onclick="changeStuPage(${current - 1})">
+                <i class="fas fa-chevron-left"></i>
+            </a>
+        </li>
+    `
+
+    for (let i = 1; i <= totalPages; i++) {
+        if (totalPages > 5 && (i < current - 2 || i > current + 2)) {
+            if (i === 1 || i === totalPages) {
+                // Always show first and last
+            } else if (i === current - 3 || i === current + 3) {
+                html += `<li class="page-item disabled"><span class="page-link">...</span></li>`
+            }
+            if (i !== 1 && i !== totalPages) continue
+        }
+        html += `
+            <li class="page-item ${current === i ? 'active' : ''}">
+                <a class="page-link" href="javascript:void(0)" onclick="changeStuPage(${i})">${i}</a>
+            </li>
+        `
+    }
+
+    html += `
+        <li class="page-item ${current === totalPages ? 'disabled' : ''}">
+            <a class="page-link" href="javascript:void(0)" onclick="changeStuPage(${current + 1})">
+                <i class="fas fa-chevron-right"></i>
+            </a>
+        </li>
+    `
+
+    html += '</ul>'
+    container.innerHTML = html
+}
+
+function changeStuPage(page) {
+    stuPage = page
+    _renderTablePage()
+    window.scrollTo({ top: document.getElementById('student-table').offsetTop - 150, behavior: 'smooth' })
 }
 
 function escapeHtml(str) {
@@ -869,6 +940,7 @@ function loadStudents() {
         .then(res => res.json())
         .then(data => {
             allStudents = data
+            stuPage = 1
             renderTable(data)
         })
         .catch(err => console.error(err))
@@ -883,6 +955,7 @@ document.getElementById("search-input").addEventListener("keyup", function() {
         s.name.toLowerCase().includes(keyword) ||
         (s.nis && s.nis.toLowerCase().includes(keyword))
     )
+    stuPage = 1
     renderTable(filtered)
 })
 

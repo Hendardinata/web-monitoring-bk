@@ -550,9 +550,18 @@ async function init() {
             selectCaseDoc.innerHTML = '<option value="">Belum ada kasus tercatat</option>'
             selectCaseDoc.disabled = true
         } else {
+            // Filter kasus yang sudah terkonfirmasi
+            const confirmedCaseIds = detail.documents
+                .filter(d => ['Terkonfirmasi', 'Selesai'].includes(d.status) && d.is_active !== false)
+                .map(d => d.case_id);
+
             selectCaseDoc.disabled = false
             detail.cases.forEach(c => {
-                selectCaseDoc.innerHTML += `<option value="${c._id}">${c.category_name} (${formatDate(c.date)})</option>`
+                if (confirmedCaseIds.includes(c._id)) {
+                    selectCaseDoc.innerHTML += `<option value="${c._id}" disabled>${c.category_name} (${formatDate(c.date)}) - Sudah Terkonfirmasi</option>`
+                } else {
+                    selectCaseDoc.innerHTML += `<option value="${c._id}">${c.category_name} (${formatDate(c.date)})</option>`
+                }
                 
                 const category = c.category_name || c.custom_category || 'Kategori tidak tersedia'
                 const points = c.points || 0
@@ -589,8 +598,11 @@ async function init() {
             `
         } else {
             detail.counseling.forEach(c => {
-                const statusClass = c.status === "completed" ? "badge-status-completed" : (c.status === "ongoing" ? "badge-status-ongoing" : "badge-status-canceled")
-                const statusText = c.status === "completed" ? "Selesai" : (c.status === "ongoing" ? "Ongoing" : "Dibatalkan")
+                const points = c.points || 0
+                
+                // Color point badge using the same classes as cases
+                const pointClass = Math.abs(points) <= 5 ? 'badge-point-low' : (Math.abs(points) <= 15 ? 'badge-point-medium' : 'badge-point-high')
+                
                 counselingList.innerHTML += `
                     <div class="timeline-item-premium">
                         <div class="timeline-card-premium timeline-card-counseling">
@@ -599,9 +611,7 @@ async function init() {
                                     <i class="fas fa-hand-holding-heart text-success"></i>
                                     <strong class="fw-semibold">Sesi Konseling</strong>
                                 </div>
-                                <span class="badge ${statusClass === 'badge-status-completed' ? 'bg-success' : (statusClass === 'badge-status-ongoing' ? 'bg-warning' : 'bg-danger')} bg-opacity-10 text-${statusClass === 'badge-status-completed' ? 'success' : (statusClass === 'badge-status-ongoing' ? 'warning' : 'danger')} px-3 py-1 rounded-pill" style="font-size:0.7rem;">
-                                    ${statusText}
-                                </span>
+                                ${points !== 0 ? `<span class="badge ${pointClass}" style="padding:4px 12px;border-radius:40px;">-${Math.abs(points)} poin</span>` : ''}
                             </div>
                             ${c.notes ? `<p class="text-muted small mb-2">📝 ${escapeHtml(c.notes.substring(0, 100))}${c.notes.length > 100 ? '...' : ''}</p>` : ''}
                             ${c.follow_up ? `<small class="text-muted d-block mb-2"><i class="fas fa-clipboard-list me-1"></i> Tindak Lanjut: ${escapeHtml(c.follow_up.substring(0, 80))}${c.follow_up.length > 80 ? '...' : ''}</small>` : ''}
@@ -624,19 +634,39 @@ async function init() {
             `
         } else {
             detail.documents.forEach(d => {
+                const isConfirmed = d.status === "Terkonfirmasi" || d.status === "Selesai"
+                const isOverdue = d.status === "Melewati Deadline"
+                
+                let badgeClass = "bg-primary text-white"
+                if (isConfirmed) badgeClass = "bg-success text-white"
+                if (isOverdue) badgeClass = "bg-danger text-white"
+                
                 documentList.innerHTML += `
                     <div class="timeline-item-premium">
-                        <div class="timeline-card-premium" style="border-left-color: #3b82f6;">
+                        <div class="timeline-card-premium" style="border-left-color: ${isConfirmed ? '#10b981' : (isOverdue ? '#ef4444' : '#3b82f6')};">
                             <div class="d-flex justify-content-between align-items-start flex-wrap gap-2 mb-2">
                                 <div class="d-flex align-items-center gap-2">
-                                    <i class="fas fa-file-alt text-primary"></i>
-                                    <strong class="fw-semibold">${escapeHtml(d.letter_type || 'Dokumen')}</strong>
+                                    <i class="fas fa-file-alt ${isConfirmed ? 'text-success' : (isOverdue ? 'text-danger' : 'text-primary')}"></i>
+                                    <strong class="fw-semibold">${escapeHtml(d.title || d.letter_type || 'Dokumen')}</strong>
                                 </div>
-                                <a href="/documents/download/${d._id}" class="btn btn-sm btn-outline-primary" style="padding: 2px 8px; font-size: 0.7rem;">
-                                    <i class="fas fa-download me-1"></i>Download
-                                </a>
+                                <div class="d-flex gap-2">
+                                    ${(!isConfirmed && d.title && d.title.includes('Surat')) ? `
+                                        <button onclick="confirmDocument('${d._id}')" class="btn btn-sm btn-outline-success" style="padding: 2px 8px; font-size: 0.7rem;">
+                                            <i class="fas fa-check me-1"></i>Konfirmasi
+                                        </button>
+                                    ` : ''}
+                                    <a href="/documents/download/${d._id}" class="btn btn-sm btn-outline-primary" style="padding: 2px 8px; font-size: 0.7rem;">
+                                        <i class="fas fa-download me-1"></i>Download
+                                    </a>
+                                </div>
                             </div>
-                            <small class="text-muted"><i class="far fa-calendar-alt me-1"></i> ${d.created_at ? formatDate(d.created_at) : '-'}</small>
+                            <div class="mb-2">
+                                <span class="badge ${badgeClass} rounded-pill" style="font-size: 0.7rem;">${d.status}</span>
+                                ${d.is_active === false ? '<span class="badge bg-secondary rounded-pill ms-1" style="font-size: 0.7rem;">Nonaktif</span>' : ''}
+                            </div>
+                            <small class="text-muted d-block mb-1"><i class="far fa-calendar-alt me-1"></i> Dibuat: ${d.created_at ? formatDate(d.created_at) : '-'}</small>
+                            ${(!isConfirmed && d.deadline) ? `<small class="${isOverdue ? 'text-danger fw-bold' : 'text-warning'} d-block"><i class="fas fa-clock me-1"></i> Deadline: ${formatDate(d.deadline)}</small>` : ''}
+                            ${(isConfirmed && d.confirmed_at) ? `<small class="text-success d-block"><i class="fas fa-check-double me-1"></i> Dikonfirmasi: ${formatDate(d.confirmed_at)}</small>` : ''}
                         </div>
                     </div>
                 `
@@ -860,6 +890,26 @@ async function generateDocument() {
             location.reload()
         } else {
             alert(data.error || data.message || "Gagal membuat surat")
+        }
+    } catch (e) {
+        alert("Terjadi kesalahan jaringan")
+    }
+}
+
+async function confirmDocument(docId) {
+    if(!confirm("Apakah Anda yakin orang tua/wali sudah hadir dan menindaklanjuti surat ini?")) return;
+    
+    try {
+        const res = await fetch(`/documents/confirm/${docId}`, {
+            method: "POST"
+        })
+        const data = await res.json()
+        
+        if (res.ok) {
+            alert(data.message || "Dokumen berhasil dikonfirmasi")
+            location.reload()
+        } else {
+            alert(data.error || "Gagal mengonfirmasi dokumen")
         }
     } catch (e) {
         alert("Terjadi kesalahan jaringan")

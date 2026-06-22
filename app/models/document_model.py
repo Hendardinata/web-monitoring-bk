@@ -13,5 +13,11 @@ def document_schema(data):
         "case_id": data.get("case_id"),
         "counseling_id": data.get("counseling_id"),
         
+        # 🔥 FITUR DEADLINE & KONFIRMASI
+        "status": data.get("status", "Menunggu Konfirmasi"),
+        "deadline": data.get("deadline"),
+        "confirmed_at": data.get("confirmed_at"),
+        "is_active": data.get("is_active", True),
+        
         "created_at": datetime.utcnow()
     }
