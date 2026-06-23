@@ -1,7 +1,7 @@
 from flask import Blueprint, jsonify
 from app.services.ml_service import run_clustering
 from app.utils.auth import admin_required
-from flask_login import current_user
+from flask_login import login_required, current_user
 from app.services.audit_service import log_action
 
 ml_bp = Blueprint("ml", __name__, url_prefix="/ml")
@@ -11,6 +11,7 @@ ml_bp = Blueprint("ml", __name__, url_prefix="/ml")
 # RUN FULL ML PIPELINE
 # =========================
 @ml_bp.route("/run")
+@login_required
 @admin_required
 def run_ml():
     result = run_clustering()

@@ -2,7 +2,7 @@ from flask import Blueprint, request, jsonify, render_template
 from app.services.category_service import *
 from app.utils.db import get_db
 from app.utils.auth import admin_required
-from flask_login import current_user
+from flask_login import login_required, current_user
 from app.services.audit_service import log_action
 
 category_bp = Blueprint("category", __name__, url_prefix="/categories")
@@ -12,6 +12,7 @@ category_bp = Blueprint("category", __name__, url_prefix="/categories")
 # 🔥 PAGE
 # ======================
 @category_bp.route("/page")
+@login_required
 def page():
     return render_template("category/index.html")
 
@@ -20,6 +21,7 @@ def page():
 # 🔥 GET ALL CATEGORY (RESMI)
 # ======================
 @category_bp.route("/all", methods=["GET"])
+@login_required
 def get_all():
     db = get_db()
 
@@ -35,6 +37,7 @@ def get_all():
 # 🔥 GET PENDING
 # ======================
 @category_bp.route("/pending", methods=["GET"])
+@login_required
 def pending():
     return jsonify(get_pending_categories())
 
@@ -43,6 +46,7 @@ def pending():
 # 🔥 ADD CATEGORY (MASUK PENDING)
 # ======================
 @category_bp.route("/add", methods=["POST"])
+@login_required
 def add():
     data = request.json
     name = data.get("name")
@@ -63,6 +67,7 @@ def add():
 # 🔥 APPROVE
 # ======================
 @category_bp.route("/approve/<id>", methods=["POST"])
+@login_required
 @admin_required
 def approve(id):
     res = approve_category(id)
@@ -74,6 +79,7 @@ def approve(id):
 # 🔥 REJECT
 # ======================
 @category_bp.route("/reject/<id>", methods=["POST"])
+@login_required
 @admin_required
 def reject(id):
     res = reject_category(id)

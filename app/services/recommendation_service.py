@@ -31,19 +31,24 @@ class RecommendationService:
                 "ml_risk": ml_risk,
                 "anomaly": s.get("anomaly", False),
 
+                # ✅ ML INSIGHT & EXPLAINABILITY (NEW)
+                "ml_insight": s.get("ml_insight", ""),
+                "explanation": s.get("explanation", []),
+
                 "recommendations": self.map_action(
                     combined_risk,
                     s.get("anomaly", False),
-                    s["student_id"]
+                    s["student_id"],
+                    s.get("ml_insight", "")
                 )
             })
 
         return result
 
-    def map_action(self, level, anomaly, student_id):
+    def map_action(self, level, anomaly, student_id, ml_insight=""):
         raw_actions = []
 
-        if level == "Kasus Khusus":
+        if level == "Kasus Khusus" or ml_insight == "Kasus Khusus":
             raw_actions += [
                 "penanganan_khusus_segera",
                 "konseling_intensif",

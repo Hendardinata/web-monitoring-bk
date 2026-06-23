@@ -1,4 +1,5 @@
 from flask import Blueprint, request, send_file, render_template, jsonify
+from flask_login import login_required
 from app.services.document_service import (
     save_document, 
     get_documents, 
@@ -18,6 +19,7 @@ document_bp = Blueprint("document", __name__)
 # PAGE
 # ======================
 @document_bp.route("/documents/page")
+@login_required
 def page():
     return render_template("documents/index.html")
 
@@ -26,6 +28,7 @@ def page():
 # UPLOAD
 # ======================
 @document_bp.route("/documents/upload", methods=["POST"])
+@login_required
 def upload_document():
     file = request.files.get("file")
     title = request.form.get("title")
@@ -66,6 +69,7 @@ def upload_document():
 # DELETE
 # ======================
 @document_bp.route("/documents/delete/<doc_id>", methods=["DELETE"])
+@login_required
 def delete_document_route(doc_id):
     db = get_db()
 
@@ -91,6 +95,7 @@ def delete_document_route(doc_id):
 # GET ALL
 # ======================
 @document_bp.route("/documents", methods=["GET"])
+@login_required
 def list_documents():
     return jsonify(get_documents())
 
@@ -99,6 +104,7 @@ def list_documents():
 # GET BY CASE
 # ======================
 @document_bp.route("/documents/case/<case_id>", methods=["GET"])
+@login_required
 def get_by_case(case_id):
     from app.services.document_service import _serialize
     db = get_db()
@@ -117,6 +123,7 @@ def get_by_case(case_id):
 # GET BY COUNSELING
 # ======================
 @document_bp.route("/documents/counseling/<cid>", methods=["GET"])
+@login_required
 def get_by_counseling(cid):
     from app.services.document_service import _serialize
     db = get_db()
@@ -135,6 +142,7 @@ def get_by_counseling(cid):
 # DOWNLOAD / PREVIEW
 # ======================
 @document_bp.route("/documents/download/<doc_id>", methods=["GET"])
+@login_required
 def download_document(doc_id):
     db = get_db()
 
@@ -169,6 +177,7 @@ def download_document(doc_id):
 # 🔥 GENERATE LETTER
 # ======================
 @document_bp.route("/documents/generate-letter/<case_id>", methods=["POST"])
+@login_required
 def generate_letter_route(case_id):
     result = generate_letter(case_id)
 
@@ -182,6 +191,7 @@ def generate_letter_route(case_id):
 # 🔥 DEADLINE & KONFIRMASI
 # ======================
 @document_bp.route("/documents/confirm/<doc_id>", methods=["POST"])
+@login_required
 def confirm_document_route(doc_id):
     result = confirm_document(doc_id)
     if "error" in result:
@@ -189,6 +199,7 @@ def confirm_document_route(doc_id):
     return jsonify(result)
 
 @document_bp.route("/documents/overdue", methods=["GET"])
+@login_required
 def get_overdue_route():
     result = get_overdue_documents()
     return jsonify(result)
