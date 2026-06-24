@@ -447,6 +447,77 @@
             font-size: 0.65rem;
         }
     }
+
+    /* Search Box Premium */
+    .search-box-premium {
+        position: relative;
+        width: 350px;
+        height: 52px;
+    }
+    .search-box-premium input {
+        width: 100%;
+        height: 100%;
+        border-radius: 16px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        background: #ffffff;
+        padding: 0 40px; 
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+        transition: var(--transition-smooth);
+        font-size: 0.9rem;
+    }
+    .search-box-premium input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+        outline: none;
+    }
+    .search-box-premium .search-icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94a3b8;
+    }
+    .search-box-premium .clear-btn {
+        position: absolute;
+        right: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        background: none;
+        border: none;
+        color: #94a3b8;
+        cursor: pointer;
+        display: none;
+        padding: 0;
+        font-size: 1.1rem;
+    }
+    .search-box-premium .clear-btn:hover {
+        color: var(--danger);
+    }
+    
+    /* Filter Select Premium */
+    .filter-select-premium {
+        height: 52px;
+        border-radius: 16px;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        background: #ffffff;
+        padding: 0 16px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
+        transition: var(--transition-smooth);
+        font-size: 0.85rem;
+        font-weight: 500;
+        color: #475569;
+        cursor: pointer;
+        appearance: none;
+        background-image: url("data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2394a3b8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        padding-right: 32px;
+    }
+    .filter-select-premium:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
+        outline: none;
+    }
 </style>
 
 <div class="container-fluid py-4 px-3 px-lg-5">
@@ -494,8 +565,9 @@
 
     <!-- MAIN CARD - Daftar Siswa -->
     <div class="card-premium fade-in-up" style="animation-delay: 0.1s;">
-        <div class="px-4 pt-4 pb-2">
-            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-center gap-3">
+        <div class="px-4 pt-4 pb-3">
+            <!-- Row 1: Title & Search -->
+            <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3 mb-4">
                 <div class="d-flex align-items-center gap-2">
                     <div class="icon-circle">
                         <i class="fas fa-users text-primary" style="font-size: 1.3rem;"></i>
@@ -505,18 +577,54 @@
                         <p class="text-muted small mb-0">Kelola data siswa dan pantau tingkat risiko</p>
                     </div>
                 </div>
-                <div style="min-width: 280px;">
-                    <div class="input-group">
-                        <span class="input-group-text bg-white border-end-0 rounded-pill pe-1" style="border-radius: 48px 0 0 48px;">
-                            <i class="fas fa-search text-muted"></i>
-                        </span>
-                        <input type="text" id="search-input" class="form-control search-premium border-start-0 ps-2" placeholder="Cari nama atau NIS ...">
-                    </div>
+                <div class="search-box-premium" style="width: 100%; max-width: 380px;">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="search-input" placeholder="Cari nama siswa atau NIS...">
+                    <button id="search-clear" class="clear-btn"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+
+            <!-- Row 2: Filters & Sort (Grouped in a subtle box) -->
+            <div class="d-flex flex-column flex-xl-row justify-content-between align-items-xl-center gap-3 p-3 rounded-4" style="background: rgba(241, 245, 249, 0.6); border: 1px solid rgba(226, 232, 240, 0.8);">
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                    <span class="text-muted small fw-semibold me-2"><i class="fas fa-filter me-1"></i> Filter:</span>
+                    
+                    <select id="filter-class" class="filter-select-premium" style="height: 44px; min-width: 150px;">
+                        <option value="all">Semua Kelas</option>
+                    </select>
+                    
+                    <select id="filter-risk" class="filter-select-premium" style="height: 44px; min-width: 160px;">
+                        <option value="all">Semua Status</option>
+                        <option value="Aman">Aman</option>
+                        <option value="Perhatian">Perhatian</option>
+                        <option value="Risiko Tinggi">Risiko Tinggi</option>
+                        <option value="Kasus Khusus">Kasus Khusus</option>
+                    </select>
+                    
+                    <select id="filter-points" class="filter-select-premium" style="height: 44px; min-width: 140px;">
+                        <option value="all">Semua Poin</option>
+                        <option value="0-20">0-20</option>
+                        <option value="21-50">21-50</option>
+                        <option value="51-100">51-100</option>
+                        <option value=">100">&gt;100</option>
+                    </select>
+                </div>
+                
+                <div class="d-flex align-items-center gap-2 mt-2 mt-xl-0">
+                    <span class="text-muted small fw-semibold me-1"><i class="fas fa-sort-amount-down me-1"></i> Urutkan:</span>
+                    <select id="sort-select" class="filter-select-premium" style="height: 44px; border-radius: 12px; min-width: 220px;">
+                        <option value="name_asc">Nama A-Z</option>
+                        <option value="name_desc">Nama Z-A</option>
+                        <option value="points_desc">Poin Tertinggi</option>
+                        <option value="points_asc">Poin Terendah</option>
+                        <option value="risk_desc">Risiko Tertinggi</option>
+                        <option value="newest">Terbaru Ditambahkan</option>
+                    </select>
                 </div>
             </div>
         </div>
 
-        <div class="card-body px-0 pt-3 pb-4">
+        <div class="card-body px-0 pt-0 pb-4">
             <div class="table-responsive px-3">
                 <table class="table-premium">
                     <thead>
@@ -951,22 +1059,128 @@ function loadStudents() {
         .then(data => {
             allStudents = data
             stuPage = 1
+            populateClassFilter(data)
             renderTable(data)
         })
         .catch(err => console.error(err))
 }
 
+function populateClassFilter(data) {
+    const classFilter = document.getElementById("filter-class")
+    // Simpan pilihan yang sedang aktif (jika ada)
+    const currentValue = classFilter.value;
+    
+    classFilter.innerHTML = '<option value="all">Semua Kelas</option>'
+    
+    // Ekstrak data kelas yang unik
+    const uniqueClasses = [...new Set(data.map(s => s.class).filter(c => c && c.trim() !== ''))]
+    uniqueClasses.sort((a, b) => a.localeCompare(b, undefined, {numeric: true, sensitivity: 'base'}))
+    
+    uniqueClasses.forEach(c => {
+        const opt = document.createElement("option")
+        opt.value = c
+        opt.textContent = c
+        classFilter.appendChild(opt)
+    })
+    
+    // Kembalikan ke pilihan sebelumnya jika masih ada di list
+    if (currentValue !== "all" && uniqueClasses.includes(currentValue)) {
+        classFilter.value = currentValue;
+    }
+}
+
 loadStudents()
 
-// SEARCH
-document.getElementById("search-input").addEventListener("keyup", function() {
-    const keyword = this.value.toLowerCase()
-    const filtered = allStudents.filter(s => 
-        s.name.toLowerCase().includes(keyword) ||
-        (s.nis && s.nis.toLowerCase().includes(keyword))
-    )
+// ======================
+// FILTERING & SORTING LOGIC
+// ======================
+const searchInput = document.getElementById("search-input")
+const searchClear = document.getElementById("search-clear")
+const filterClass = document.getElementById("filter-class")
+const filterRisk = document.getElementById("filter-risk")
+const filterPoints = document.getElementById("filter-points")
+const sortSelect = document.getElementById("sort-select")
+
+function applyFiltersAndSort() {
+    let result = [...allStudents]
+    
+    // 1. Search
+    const keyword = searchInput.value.toLowerCase()
+    if (keyword) {
+        result = result.filter(s => 
+            s.name.toLowerCase().includes(keyword) ||
+            (s.nis && s.nis.toLowerCase().includes(keyword))
+        )
+    }
+    
+    // Toggle Clear Button
+    searchClear.style.display = keyword ? "block" : "none"
+    
+    // 2. Filter Kelas
+    const cls = filterClass.value
+    if (cls !== "all") {
+        result = result.filter(s => s.class === cls)
+    }
+    
+    // 3. Filter Status Risiko
+    const risk = filterRisk.value
+    if (risk !== "all") {
+        result = result.filter(s => {
+            const currentRisk = s.ml_insight === "Kasus Khusus" ? "Kasus Khusus" : (s.risk_level || "Aman");
+            return currentRisk === risk;
+        })
+    }
+    
+    // 4. Filter Poin
+    const pts = filterPoints.value
+    if (pts !== "all") {
+        result = result.filter(s => {
+            const p = s.total_points || s.points || 0;
+            if (pts === "0-20") return p >= 0 && p <= 20;
+            if (pts === "21-50") return p >= 21 && p <= 50;
+            if (pts === "51-100") return p >= 51 && p <= 100;
+            if (pts === ">100") return p > 100;
+            return true;
+        })
+    }
+    
+    // 5. Sort
+    const sortVal = sortSelect.value
+    result.sort((a, b) => {
+        if (sortVal === "name_asc") {
+            return (a.name || "").localeCompare(b.name || "")
+        } else if (sortVal === "name_desc") {
+            return (b.name || "").localeCompare(a.name || "")
+        } else if (sortVal === "points_desc") {
+            return (b.total_points || b.points || 0) - (a.total_points || a.points || 0)
+        } else if (sortVal === "points_asc") {
+            return (a.total_points || a.points || 0) - (b.total_points || b.points || 0)
+        } else if (sortVal === "risk_desc") {
+            const levels = {"Aman": 0, "Perhatian": 1, "Risiko Tinggi": 2, "Kasus Khusus": 3};
+            const riskA = levels[a.ml_insight === "Kasus Khusus" ? "Kasus Khusus" : (a.risk_level || "Aman")] || 0;
+            const riskB = levels[b.ml_insight === "Kasus Khusus" ? "Kasus Khusus" : (b.risk_level || "Aman")] || 0;
+            return riskB - riskA;
+        } else if (sortVal === "newest") {
+            return allStudents.indexOf(b) - allStudents.indexOf(a)
+        }
+        return 0;
+    })
+
     stuPage = 1
-    renderTable(filtered)
+    renderTable(result)
+}
+
+// Event Listeners
+searchInput.addEventListener("keyup", applyFiltersAndSort)
+filterClass.addEventListener("change", applyFiltersAndSort)
+filterRisk.addEventListener("change", applyFiltersAndSort)
+filterPoints.addEventListener("change", applyFiltersAndSort)
+sortSelect.addEventListener("change", applyFiltersAndSort)
+
+searchClear.addEventListener("click", () => {
+    searchInput.value = ""
+    applyFiltersAndSort()
+    searchInput.focus()
 })
 
 // ======================

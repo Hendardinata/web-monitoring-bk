@@ -1,7 +1,3 @@
-Berikut prompt yang lebih detail agar AI fokus memperbaiki **UI List Student** menjadi lebih modern, informatif, dan nyaman digunakan, tanpa mengubah backend maupun fungsi yang sudah ada.
-
----
-
 # Prompt
 
 > **Perbaiki UI halaman "Daftar Siswa" agar lebih modern, clean, dan lebih informatif. Fokus hanya pada UI/UX tanpa mengubah backend, endpoint, maupun fungsi yang sudah ada.**
