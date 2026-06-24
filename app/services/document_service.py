@@ -251,3 +251,73 @@ def _serialize(data):
         result.append(item)
 
     return result
+
+# ======================
+# 🔥 GET MANAGEMENT DATA (NEW PAGE)
+# ======================
+def get_management_data():
+    db = get_db()
+    check_deadlines()
+    
+    # 1. Get all cases
+    cases = list(db.cases.find())
+    
+    # 2. Get students map
+    student_ids = list(set([c["student_id"] for c in cases if "student_id" in c]))
+    students = list(db.students.find({"_id": {"$in": student_ids}}))
+    student_map = {str(s["_id"]): s for s in students}
+    
+    # 3. Get category map
+    category_ids = list(set([c["category_id"] for c in cases if c.get("category_id")]))
+    categories = list(db.case_categories.find({"_id": {"$in": category_ids}}))
+    category_map = {str(c["_id"]): c for c in categories}
+    
+    # 4. Get active documents map
+    docs = list(db.documents.find({"is_active": True}))
+    doc_map = {str(d.get("case_id")): d for d in docs if d.get("case_id")}
+    
+    result = []
+    for c in cases:
+        case_id_str = str(c["_id"])
+        student_id_str = str(c["student_id"])
+        student = student_map.get(student_id_str)
+        
+        # Category Name
+        category_name = None
+        if c.get("category_id"):
+            cat = category_map.get(str(c["category_id"]))
+            if cat:
+                category_name = cat["name"]
+        if not category_name:
+            category_name = c.get("custom_category", "Tidak diketahui")
+            
+        doc = doc_map.get(case_id_str)
+        
+        if doc:
+            status = doc.get("status", "Selesai")
+            doc_id = str(doc["_id"])
+            title = doc.get("title", "-")
+            created_at = doc.get("created_at")
+            deadline = doc.get("deadline")
+        else:
+            status = "Belum Dibuat"
+            doc_id = None
+            title = "-"
+            created_at = c.get("date")
+            deadline = None
+            
+        result.append({
+            "case_id": case_id_str,
+            "student_name": student["name"] if student else "Unknown",
+            "student_id": student_id_str,
+            "category_name": category_name,
+            "document_id": doc_id,
+            "title": title,
+            "status": status,
+            "created_at": created_at.isoformat() if created_at else None,
+            "deadline": deadline.isoformat() if deadline else None
+        })
+        
+    # Sort by created_at desc (newest first)
+    result.sort(key=lambda x: x["created_at"] or "", reverse=True)
+    return result

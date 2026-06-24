@@ -65,6 +65,7 @@ def generate_letter(case_id):
         "title": {"$regex": "Surat"}
     }))
 
+    is_reprint = False
     for doc in existing_docs:
         # Jika sudah terkonfirmasi atau selesai, blokir
         if doc.get("status") in ["Terkonfirmasi", "Selesai"]:
@@ -78,6 +79,7 @@ def generate_letter(case_id):
                 {"_id": doc["_id"]},
                 {"$set": {"is_active": False}}
             )
+            is_reprint = True
 
     # ======================
     # 🔥 DATA DASAR
@@ -108,10 +110,10 @@ def generate_letter(case_id):
     # ======================
     # 🔥 TEMPLATE DINAMIS
     # ======================
-    if risk == "Aman":
-        title = "Surat Pembinaan"
+    if total_points <= 10:
+        base_title = "Surat Pembinaan"
         content = f"""
-        Siswa atas nama {student_name} masih berada dalam kategori AMAN.<br/>
+        Siswa atas nama {student_name} masih berada dalam kategori pembinaan awal.<br/>
         Pelanggaran: {category_name}.<br/><br/>
 
         Deskripsi: {description}<br/><br/>
@@ -119,10 +121,10 @@ def generate_letter(case_id):
         Diharapkan siswa dapat memperbaiki sikap dan tidak mengulangi pelanggaran.
         """
 
-    elif risk == "Perhatian":
-        title = "Surat Peringatan"
+    elif total_points <= 20:
+        base_title = "Surat Peringatan SP1"
         content = f"""
-        Siswa atas nama {student_name} telah memasuki kategori PERHATIAN.<br/>
+        Siswa atas nama {student_name} telah memasuki kategori peringatan.<br/>
         Pelanggaran: {category_name}.<br/><br/>
 
         Deskripsi: {description}<br/><br/>
@@ -130,10 +132,21 @@ def generate_letter(case_id):
         Diharapkan siswa meningkatkan kedisiplinan dan tidak mengulangi kesalahan.
         """
 
-    elif risk == "Risiko Tinggi":
-        title = "Surat Pemanggilan Orang Tua"
+    elif total_points <= 30:
+        base_title = "Surat Peringatan SP2"
         content = f"""
-        Siswa atas nama {student_name} telah memasuki kategori RISIKO TINGGI.<br/>
+        Siswa atas nama {student_name} telah memasuki kategori peringatan lanjut.<br/>
+        Pelanggaran: {category_name}.<br/><br/>
+
+        Deskripsi: {description}<br/><br/>
+
+        Diharapkan siswa segera memperbaiki sikap agar tidak mendapatkan sanksi yang lebih berat.
+        """
+
+    else:
+        base_title = "Surat Peringatan SP3 / Panggilan Orang Tua"
+        content = f"""
+        Siswa atas nama {student_name} telah memasuki kategori kritis.<br/>
         Pelanggaran: {category_name}.<br/><br/>
 
         Deskripsi: {description}<br/><br/>
@@ -142,16 +155,7 @@ def generate_letter(case_id):
         guna membahas pembinaan lebih lanjut.
         """
 
-    else:
-        title = "Surat Khusus BK"
-        content = f"""
-        Siswa atas nama {student_name} berada dalam kategori KASUS KHUSUS.<br/>
-        Pelanggaran: {category_name}.<br/><br/>
-
-        Deskripsi: {description}<br/><br/>
-
-        Diperlukan penanganan intensif bersama pihak sekolah dan orang tua.
-        """
+    title = f"{base_title} (Cetak Ulang)" if is_reprint else base_title
 
     # ======================
     # 🔥 GENERATE PDF

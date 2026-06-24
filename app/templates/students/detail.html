@@ -321,6 +321,61 @@
     .fade-in-up-delay-1 { animation: fadeInUp 0.5s ease-out 0.1s both; }
     .fade-in-up-delay-2 { animation: fadeInUp 0.5s ease-out 0.2s both; }
     .fade-in-up-delay-3 { animation: fadeInUp 0.5s ease-out 0.3s both; }
+
+    /* Custom Document List Item */
+    .doc-list-item {
+        border: 1px solid #e2e8f0;
+        border-radius: 12px;
+        margin-bottom: 8px;
+        transition: var(--transition-smooth);
+        cursor: pointer;
+    }
+    .doc-list-item:hover {
+        border-color: var(--primary-light);
+        background-color: #f8fafc;
+    }
+    .doc-list-item.selected {
+        border-color: var(--primary);
+        background-color: #eff6ff;
+        box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+    }
+    
+    /* Search Box Input for Doc */
+    .search-box-premium {
+        position: relative;
+    }
+    .search-box-premium input {
+        width: 100%;
+        height: 48px;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        background: #ffffff;
+        padding: 0 16px 0 40px;
+        transition: var(--transition-smooth);
+        font-size: 0.9rem;
+    }
+    .search-box-premium input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        outline: none;
+    }
+    .search-box-premium .search-icon {
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #94a3b8;
+    }
+
+    /* Badges Additions */
+    .badge-status-gray { background: #f1f5f9; color: #475569; }
+    .badge-status-blue { background: #eff6ff; color: #1d4ed8; }
+    .badge-status-red { background: #fef2f2; color: #b91c1c; }
+    .badge-status-green { background: #f0fdf4; color: #15803d; }
+    
+    .badge-point-low { background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%); color: #065f46; }
+    .badge-point-medium { background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%); color: #92400e; }
+    .badge-point-high { background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%); color: #991b1b; }
 </style>
 
 <div class="container-fluid py-4 px-3 px-lg-5">
@@ -439,7 +494,7 @@
                 <div class="tab-pane fade" id="documents-tab">
                     <div class="d-flex justify-content-between align-items-center mb-4">
                         <h6 class="fw-bold mb-0 text-primary"><i class="fas fa-file-signature me-2"></i>Riwayat Dokumen & Surat</h6>
-                        <button class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm" data-bs-toggle="modal" data-bs-target="#generateDocModal">
+                        <button class="btn btn-primary btn-sm rounded-pill px-3 shadow-sm" onclick="openGenerateModal()">
                             <i class="fas fa-plus me-1"></i> Buat Surat
                         </button>
                     </div>
@@ -462,25 +517,40 @@
 
 <!-- Modal Generate Document -->
 <div class="modal fade" id="generateDocModal" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
         <div class="modal-content border-0 shadow-lg" style="border-radius: 16px;">
             <div class="modal-header border-0 pb-0">
                 <h5 class="modal-title fw-bold"><i class="fas fa-file-signature text-primary me-2"></i>Buat Surat Panggilan / Peringatan</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
             </div>
             <div class="modal-body pt-4">
-                <p class="text-muted small mb-3">Pilih kasus pelanggaran yang akan dijadikan dasar pembuatan surat. Sistem akan secara otomatis menentukan jenis surat berdasarkan tingkat risiko (Surat Peringatan, Surat Panggilan Orang Tua, dsb).</p>
+                <!-- Summary Stats -->
+                <div class="row g-2 mb-4" id="doc-summary-stats">
+                    <!-- Dynamic content -->
+                </div>
+
+                <!-- Rekomendasi Prioritas -->
+                <div id="doc-recommendation-cards" class="mb-4">
+                    <!-- Dynamic content -->
+                </div>
+
                 <div class="mb-3">
                     <label class="form-label fw-semibold">Pilih Kasus Pelanggaran</label>
-                    <select id="select-case-for-doc" class="form-select bg-light">
-                        <option value="">Pilih kasus...</option>
-                    </select>
+                    <div class="search-box-premium mb-3" style="width: 100%;">
+                        <i class="fas fa-search search-icon"></i>
+                        <input type="text" id="doc-search-input" placeholder="Cari nama pelanggaran, tanggal, atau ID kasus...">
+                    </div>
+                    
+                    <div id="doc-case-list" class="list-group" style="max-height: 350px; overflow-y: auto;">
+                        <!-- Dynamic list -->
+                    </div>
+                    <input type="hidden" id="select-case-for-doc">
                 </div>
             </div>
             <div class="modal-footer border-0 pt-0">
                 <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
-                <button type="button" class="btn btn-primary rounded-pill px-4 shadow-sm" onclick="generateDocument()">
-                    <i class="fas fa-magic me-2"></i>Generate Surat
+                <button type="button" class="btn btn-primary rounded-pill px-4 shadow-sm" id="btn-generate-doc" onclick="generateDocument()">
+                    <i class="fas fa-magic me-2"></i><span id="btn-generate-text">Generate Surat</span>
                 </button>
             </div>
         </div>
@@ -549,6 +619,8 @@ function formatDate(dateStr) {
 // =====================
 // 🔥 INIT LOAD
 // =====================
+window._studentDetail = null;
+
 async function init() {
     try {
         const [detail, trendData] = await Promise.all([
@@ -556,6 +628,7 @@ async function init() {
             fetch(`/points/trend/${studentId}`).then(r => r.json())
         ])
 
+        window._studentDetail = detail;
         const s = detail.student
 
         // STUDENT INFO
@@ -610,21 +683,8 @@ async function init() {
                     <p class="text-muted small">Belum ada kasus tercatat</p>
                 </div>
             `
-            selectCaseDoc.innerHTML = '<option value="">Belum ada kasus tercatat</option>'
-            selectCaseDoc.disabled = true
         } else {
-            // Filter kasus yang sudah terkonfirmasi
-            const confirmedCaseIds = detail.documents
-                .filter(d => ['Terkonfirmasi', 'Selesai'].includes(d.status) && d.is_active !== false)
-                .map(d => d.case_id);
-
-            selectCaseDoc.disabled = false
             detail.cases.forEach(c => {
-                if (confirmedCaseIds.includes(c._id)) {
-                    selectCaseDoc.innerHTML += `<option value="${c._id}" disabled>${c.category_name} (${formatDate(c.date)}) - Sudah Terkonfirmasi</option>`
-                } else {
-                    selectCaseDoc.innerHTML += `<option value="${c._id}">${c.category_name} (${formatDate(c.date)})</option>`
-                }
                 
                 const category = c.category_name || c.custom_category || 'Kategori tidak tersedia'
                 const points = c.points || 0
@@ -985,31 +1045,239 @@ async function confirmDocument(docId) {
 init()
 </script>
 
-<style>
-    /* Additional inline styles for badges */
-    .badge-status-completed {
-        background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
-        color: #065f46;
-    }
-    .badge-status-ongoing {
-        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-        color: #92400e;
-    }
-    .badge-status-canceled {
-        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
-        color: #991b1b;
-    }
-    .badge-point-low {
-        background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
-        color: #065f46;
-    }
-    .badge-point-medium {
-        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
-        color: #92400e;
-    }
-    .badge-point-high {
-        background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
-        color: #991b1b;
-    }
 </style>
+
+<script>
+// =====================
+// 🔥 SMART GENERATE DOC
+// =====================
+let enrichedCases = []
+
+function openGenerateModal() {
+    if (!window._studentDetail || !window._studentDetail.cases) return;
+    
+    const now = new Date();
+    enrichedCases = window._studentDetail.cases.map(c => {
+        // Temukan dokumen terbaru untuk kasus ini
+        const docs = window._studentDetail.documents.filter(d => d.case_id === c._id);
+        docs.sort((a, b) => new Date(b.created_at || 0) - new Date(a.created_at || 0));
+        const latestDoc = docs.length > 0 ? docs[0] : null;
+
+        let letterStatus = "Belum Ada Surat";
+        let letterBadge = "badge-status-gray";
+        let canGenerate = true;
+        let isReprint = false;
+
+        if (latestDoc) {
+            if (latestDoc.status === "Terkonfirmasi" || latestDoc.status === "Selesai") {
+                letterStatus = "Selesai ✓";
+                letterBadge = "badge-status-green";
+                canGenerate = false;
+            } else if (latestDoc.status === "Menunggu Konfirmasi") {
+                const deadlineDate = latestDoc.deadline ? new Date(latestDoc.deadline) : null;
+                if (deadlineDate && now > deadlineDate) {
+                    letterStatus = "Deadline terlewati";
+                    letterBadge = "badge-status-red";
+                    isReprint = true; 
+                } else {
+                    letterStatus = "Menunggu konfirmasi";
+                    letterBadge = "badge-status-blue";
+                }
+            } else if (latestDoc.status === "Melewati Deadline") {
+                letterStatus = "Deadline terlewati";
+                letterBadge = "badge-status-red";
+                isReprint = true;
+            }
+        }
+        
+        const riskClass = getRiskClass(c.risk_level || "Aman");
+        const riskText = getRiskText(c.risk_level || "Aman");
+        
+        // Perhitungan prioritas
+        let priority = 0;
+        if (letterStatus === "Deadline terlewati") priority += 1000;
+        if (letterStatus === "Belum Ada Surat") priority += 500;
+        if (c.risk_level === "Kasus Khusus") priority += 400;
+        else if (c.risk_level === "Risiko Tinggi") priority += 300;
+        else if (c.risk_level === "Perhatian") priority += 200;
+        priority += (c.points || 0);
+
+        return {
+            ...c,
+            letterStatus, letterBadge, canGenerate, isReprint, priority, riskClass, riskText, latestDoc
+        }
+    });
+
+    // Sort prioritas lalu tanggal terbaru
+    enrichedCases.sort((a, b) => {
+        if (b.priority !== a.priority) return b.priority - a.priority;
+        return new Date(b.date || 0) - new Date(a.date || 0);
+    });
+
+    // Reset UI state
+    document.getElementById("doc-search-input").value = "";
+    document.getElementById("select-case-for-doc").value = "";
+    const btn = document.getElementById("btn-generate-doc");
+    const textSpan = document.getElementById("btn-generate-text");
+    btn.disabled = true;
+    btn.classList.replace("btn-primary", "btn-secondary");
+    textSpan.innerHTML = "Pilih Kasus Pelanggaran";
+
+    renderGenerateModalUI();
+    
+    // Tampilkan Modal
+    const modalEl = document.getElementById('generateDocModal');
+    const modal = new bootstrap.Modal(modalEl);
+    modal.show();
+}
+
+function renderGenerateModalUI(searchKeyword = "") {
+    // 1. Stats Summary
+    const stats = { gray: 0, blue: 0, red: 0, green: 0 };
+    enrichedCases.forEach(c => {
+        if (c.letterBadge === 'badge-status-gray') stats.gray++;
+        else if (c.letterBadge === 'badge-status-blue') stats.blue++;
+        else if (c.letterBadge === 'badge-status-red') stats.red++;
+        else if (c.letterBadge === 'badge-status-green') stats.green++;
+    });
+
+    document.getElementById("doc-summary-stats").innerHTML = `
+        <div class="col-6 col-md-3">
+            <div class="p-2 rounded text-center badge-status-gray" style="border: 1px solid #cbd5e1;">
+                <div class="fw-bold fs-5">${stats.gray}</div>
+                <div style="font-size: 0.65rem;" class="fw-semibold text-uppercase">Belum Dibuat</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="p-2 rounded text-center badge-status-blue" style="border: 1px solid #bfdbfe;">
+                <div class="fw-bold fs-5">${stats.blue}</div>
+                <div style="font-size: 0.65rem;" class="fw-semibold text-uppercase">Menunggu</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="p-2 rounded text-center badge-status-red" style="border: 1px solid #fecaca;">
+                <div class="fw-bold fs-5">${stats.red}</div>
+                <div style="font-size: 0.65rem;" class="fw-semibold text-uppercase">Deadline Terlewati</div>
+            </div>
+        </div>
+        <div class="col-6 col-md-3">
+            <div class="p-2 rounded text-center badge-status-green" style="border: 1px solid #bbf7d0;">
+                <div class="fw-bold fs-5">${stats.green}</div>
+                <div style="font-size: 0.65rem;" class="fw-semibold text-uppercase">Selesai</div>
+            </div>
+        </div>
+    `;
+
+    // 2. Rekomendasi Prioritas (Max 2 cases)
+    const recommendations = enrichedCases.filter(c => c.canGenerate).slice(0, 2);
+    let recHtml = "";
+    if (recommendations.length > 0 && searchKeyword === "") {
+        recHtml = `<h6 class="fw-bold mb-3">Prioritas Surat</h6>`;
+        recommendations.forEach((r, idx) => {
+            const isRed = idx === 0 && r.priority >= 300;
+            const cardClass = isRed ? "border-danger bg-danger bg-opacity-10" : "border-warning bg-warning bg-opacity-10";
+            const icon = isRed ? "🔴 Direkomendasikan" : "🟠 Prioritas Sedang";
+            
+            // Generate button mapping
+            const studentPoints = window._studentDetail.student.total_points || 0;
+            let spText = "Generate Surat Pembinaan";
+            if (studentPoints > 30) spText = "Generate SP3";
+            else if (studentPoints > 20) spText = "Generate SP2";
+            else if (studentPoints > 10) spText = "Generate SP1";
+
+            recHtml += `
+            <div class="card mb-2 ${cardClass}" style="border-radius: 12px; border-width: 2px;">
+                <div class="card-body p-3 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                    <div>
+                        <div class="fw-bold mb-1">${icon}</div>
+                        <div class="fw-semibold text-dark">${escapeHtml(r.category_name || r.custom_category)}</div>
+                        <ul class="mb-0 text-muted small ps-3">
+                            <li>+${r.points || 0} poin</li>
+                            <li>${r.riskText}</li>
+                            <li>${r.letterStatus}</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <button class="btn btn-sm ${isRed ? 'btn-danger' : 'btn-warning'} fw-bold" onclick="selectAndGenerate('${r._id}')">
+                            <i class="fas fa-bolt me-1"></i>${spText}
+                        </button>
+                    </div>
+                </div>
+            </div>
+            `;
+        });
+    }
+    document.getElementById("doc-recommendation-cards").innerHTML = recHtml;
+
+    // 3. Searchable List
+    const kw = searchKeyword.toLowerCase();
+    const filteredList = enrichedCases.filter(c => {
+        const name = (c.category_name || c.custom_category || "").toLowerCase();
+        const date = formatDate(c.date).toLowerCase();
+        const cid = (c._id || "").toLowerCase();
+        return name.includes(kw) || date.includes(kw) || cid.includes(kw);
+    });
+
+    let listHtml = "";
+    if (filteredList.length === 0) {
+        listHtml = `<div class="text-center p-3 text-muted">Tidak ada kasus yang sesuai pencarian.</div>`;
+    } else {
+        filteredList.forEach(c => {
+            const riskCircle = c.risk_level === 'Risiko Tinggi' ? '🔴' : (c.risk_level === 'Perhatian' ? '🟠' : (c.risk_level === 'Kasus Khusus' ? '⚪' : '🟢'));
+            const selectedVal = document.getElementById("select-case-for-doc").value;
+            const isSelected = selectedVal === c._id ? "selected" : "";
+            
+            listHtml += `
+            <div class="list-group-item list-group-item-action doc-list-item p-3 ${isSelected}" onclick="selectCaseForDoc('${c._id}')">
+                <div class="d-flex justify-content-between align-items-start mb-2">
+                    <div class="fw-bold">${riskCircle} ${escapeHtml(c.category_name || c.custom_category)} <span class="badge bg-light text-dark ms-1">+${c.points || 0} poin</span></div>
+                    <div class="text-muted small">${formatDate(c.date)}</div>
+                </div>
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="badge ${c.riskClass}" style="font-size: 0.65rem;">${c.riskText}</span>
+                    <span class="badge ${c.letterBadge}" style="font-size: 0.65rem;">${c.letterStatus}</span>
+                </div>
+                ${c.isReprint ? `
+                    <div class="mt-2 p-2 bg-white rounded small border border-danger border-opacity-25 text-danger">
+                        <i class="fas fa-exclamation-triangle me-1"></i> Surat sebelumnya telah melewati batas konfirmasi. Belum ada konfirmasi kedatangan orang tua.
+                    </div>
+                ` : ''}
+                <div class="text-muted mt-2" style="font-size: 0.6rem;">ID: ${c._id}</div>
+            </div>
+            `;
+        });
+    }
+    document.getElementById("doc-case-list").innerHTML = listHtml;
+}
+
+function selectCaseForDoc(id) {
+    document.getElementById("select-case-for-doc").value = id;
+    renderGenerateModalUI(document.getElementById("doc-search-input").value);
+    
+    const btn = document.getElementById("btn-generate-doc");
+    const textSpan = document.getElementById("btn-generate-text");
+    const selectedCase = enrichedCases.find(c => c._id === id);
+    
+    if (selectedCase) {
+        if (!selectedCase.canGenerate) {
+            btn.disabled = true;
+            btn.classList.replace("btn-primary", "btn-secondary");
+            textSpan.innerHTML = "✓ Surat sudah ditindaklanjuti (Disabled)";
+        } else {
+            btn.disabled = false;
+            btn.classList.replace("btn-secondary", "btn-primary");
+            textSpan.innerHTML = selectedCase.isReprint ? "Cetak Ulang Surat" : "Generate Surat";
+        }
+    }
+}
+
+function selectAndGenerate(id) {
+    selectCaseForDoc(id);
+    generateDocument();
+}
+
+document.getElementById("doc-search-input")?.addEventListener("keyup", (e) => {
+    renderGenerateModalUI(e.target.value);
+});
+</script>
 {% endblock %}

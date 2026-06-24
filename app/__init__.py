@@ -58,6 +58,31 @@ def create_app():
     from flask import request
     from flask_login import current_user
 
+    @app.context_processor
+    def inject_letter_alerts():
+        try:
+            if not current_user.is_authenticated:
+                return dict(letter_alert_count=0)
+                
+            from app.utils.db import get_db
+            from datetime import datetime
+            from app.services.document_service import check_deadlines
+            
+            # Update overdue statuses if needed
+            check_deadlines()
+            
+            db = get_db()
+            count = db.documents.count_documents({
+                "is_active": True,
+                "$or": [
+                    {"status": "Menunggu Konfirmasi"},
+                    {"status": "Melewati Deadline"}
+                ]
+            })
+            return dict(letter_alert_count=count)
+        except:
+            return dict(letter_alert_count=0)
+
     @app.before_request
     def check_valid_login():
         if request.endpoint and request.endpoint.startswith('static'):

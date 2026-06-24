@@ -81,13 +81,29 @@
 
       <hr class="horizontal dark mt-0">
 
+      <!-- MANAJEMEN SURAT -->
+      <li class="nav-item">
+        <a class="nav-link {% if request.endpoint == 'document.management_page' %}active bg-gradient-info text-white{% endif %}" 
+          href="{{ url_for('document.management_page') }}">
+          
+          <div class="icon icon-sm me-2 d-flex align-items-center justify-content-center">
+            <i class="fas fa-envelope-open-text {% if request.endpoint == 'document.management_page' %}text-white{% else %}text-dark{% endif %}"></i>
+          </div>
+
+          <span class="nav-link-text">Manajemen Surat</span>
+          {% if letter_alert_count and letter_alert_count > 0 %}
+          <span class="badge bg-danger ms-auto rounded-pill">{{ letter_alert_count }}</span>
+          {% endif %}
+        </a>
+      </li>
+
       <!-- DOCUMENTATION -->
       <li class="nav-item">
-        <a class="nav-link {% if request.endpoint.startswith('document') %}active bg-gradient-info text-white{% endif %}" 
+        <a class="nav-link {% if request.endpoint == 'document.page' %}active bg-gradient-info text-white{% endif %}" 
           href="{{ url_for('document.page') }}">
           
           <div class="icon icon-sm me-2 d-flex align-items-center justify-content-center">
-            <i class="fas fa-folder-open {% if request.endpoint.startswith('document') %}text-white{% else %}text-dark{% endif %}"></i>
+            <i class="fas fa-folder-open {% if request.endpoint == 'document.page' %}text-white{% else %}text-dark{% endif %}"></i>
           </div>
 
           <span>Documentation</span>

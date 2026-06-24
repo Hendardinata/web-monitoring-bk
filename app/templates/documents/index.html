@@ -434,6 +434,9 @@
                         <p class="text-muted small mb-0">Upload dokumen pertama Anda dengan mengisi form di atas</p>
                     </div>
                 </div>
+                
+                <!-- PAGINATION CONTROLS -->
+                <div id="paginationControls" class="d-flex justify-content-center mt-4"></div>
             </div>
         </div>
     </div>
@@ -442,6 +445,8 @@
 <script>
 // ========== SEMUA FUNGSI ASLI DIJAGA ==========
 let allDocs = []
+let currentPage = 1
+const itemsPerPage = 10
 
 function formatDate(dateStr) {
     if (!dateStr) return "-"
@@ -483,11 +488,19 @@ function renderDocs(data) {
 
     if (!data || data.length === 0) {
         empty.classList.remove("d-none")
+        document.getElementById("paginationControls").innerHTML = ""
         return
     }
 
+    const totalPages = Math.ceil(data.length / itemsPerPage)
+    if (currentPage > totalPages) currentPage = totalPages || 1
+
+    const startIndex = (currentPage - 1) * itemsPerPage
+    const endIndex = startIndex + itemsPerPage
+    const paginatedData = data.slice(startIndex, endIndex)
+
     let html = ""
-    data.forEach(d => {
+    paginatedData.forEach(d => {
         const categoryClass = getCategoryBadgeClass(d.category)
         const categoryIcon = getCategoryIcon(d.category)
         const fileType = (d.file_type || "file").toUpperCase()
@@ -543,6 +556,67 @@ function renderDocs(data) {
         `
     })
     table.innerHTML = html
+    renderPagination(totalPages)
+}
+
+function renderPagination(totalPages) {
+    const paginationContainer = document.getElementById("paginationControls")
+    if (totalPages <= 1) {
+        paginationContainer.innerHTML = ""
+        return
+    }
+
+    let html = '<ul class="pagination pagination-primary m-0">'
+
+    // Prev Button
+    html += `
+        <li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
+            <a class="page-link" href="javascript:void(0)" onclick="goToPage(${currentPage - 1})" aria-label="Previous">
+                <i class="fas fa-angle-left"></i>
+            </a>
+        </li>
+    `
+
+    // Page Numbers
+    for (let i = 1; i <= totalPages; i++) {
+        if (totalPages > 5 && (i < currentPage - 2 || i > currentPage + 2)) {
+            if (i === 1 || i === totalPages) {
+                // Always show first and last
+            } else if (i === currentPage - 3 || i === currentPage + 3) {
+                html += `<li class="page-item disabled"><span class="page-link">...</span></li>`
+            }
+            if (i !== 1 && i !== totalPages) continue
+        }
+        
+        html += `
+            <li class="page-item ${currentPage === i ? 'active' : ''}">
+                <a class="page-link" href="javascript:void(0)" onclick="goToPage(${i})">${i}</a>
+            </li>
+        `
+    }
+
+    // Next Button
+    html += `
+        <li class="page-item ${currentPage === totalPages ? 'disabled' : ''}">
+            <a class="page-link" href="javascript:void(0)" onclick="goToPage(${currentPage + 1})" aria-label="Next">
+                <i class="fas fa-angle-right"></i>
+            </a>
+        </li>
+    `
+
+    html += '</ul>'
+    paginationContainer.innerHTML = html
+}
+
+function goToPage(page) {
+    currentPage = page
+    
+    // Check if there is active search filter
+    const val = document.getElementById("search-input").value.toLowerCase().trim()
+    const filtered = val ? allDocs.filter(d => (d.title || "").toLowerCase().includes(val)) : allDocs
+    
+    renderDocs(filtered)
+    window.scrollTo({ top: document.getElementById('doc-table').offsetTop - 100, behavior: 'smooth' })
 }
 
 function escapeHtml(str) {
@@ -589,6 +663,7 @@ function deleteDoc(id) {
 // SEARCH
 // ======================
 document.getElementById("search-input").addEventListener("keyup", function() {
+    currentPage = 1 // Reset to page 1 on search
     const val = this.value.toLowerCase().trim()
     const filtered = allDocs.filter(d => (d.title || "").toLowerCase().includes(val))
     renderDocs(filtered)

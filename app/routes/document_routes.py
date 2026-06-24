@@ -25,6 +25,21 @@ def page():
 
 
 # ======================
+# MANAGEMENT PAGE
+# ======================
+@document_bp.route("/documents/management")
+@login_required
+def management_page():
+    return render_template("documents/management.html")
+
+@document_bp.route("/documents/management-data", methods=["GET"])
+@login_required
+def get_management_data_route():
+    from app.services.document_service import get_management_data
+    return jsonify(get_management_data())
+
+
+# ======================
 # UPLOAD
 # ======================
 @document_bp.route("/documents/upload", methods=["POST"])
