@@ -281,9 +281,11 @@
                     </div>
                 </div>
             </div>
+            {% if current_user.role != 'kepala_sekolah' %}
             <button class="btn-premium-primary" data-bs-toggle="modal" data-bs-target="#modalAddCategory">
                 <i class="fas fa-plus-circle me-2"></i>Tambah Kategori
             </button>
+            {% endif %}
         </div>
         <div class="row mt-4 g-3">
             <div class="col-auto">
@@ -579,12 +581,14 @@ function loadPending() {
                                 </div>
                             </div>
                             <div class="d-flex gap-2 ms-lg-auto">
+                                ${window.USER_ROLE !== 'kepala_sekolah' ? `
                                 <button class="btn-approve" onclick="approveCategory('${item._id}')">
                                     <i class="fas fa-check-circle me-1"></i> Approve
                                 </button>
                                 <button class="btn-reject" onclick="rejectCategory('${item._id}')">
                                     <i class="fas fa-times-circle me-1"></i> Reject
                                 </button>
+                                ` : '<span class="text-muted small"><i class="fas fa-lock me-1"></i>Hanya Admin/Guru BK</span>'}
                             </div>
                         </div>
                     </div>

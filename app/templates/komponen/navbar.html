@@ -7,13 +7,21 @@
           </ol>
         </nav>
         <div class="collapse navbar-collapse mt-sm-0 mt-2 me-md-0 me-sm-4" id="navbar">
-          <div class="ms-md-auto pe-md-3 d-flex align-items-center">
-            <div class="text-white fw-bold text-sm d-flex align-items-center">
+          <div class="ms-md-auto pe-md-3 d-flex align-items-center gap-3">
+            <div class="text-white position-relative cursor-pointer" onclick="window.location.href='/notifications/page'">
+                <i class="fas fa-bell fa-lg"></i>
+                {% if unread_notif_count and unread_notif_count > 0 %}
+                <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-white" style="font-size: 0.6rem; padding: 0.25rem 0.4rem;">
+                    {{ unread_notif_count }}
+                </span>
+                {% endif %}
+            </div>
+            <div class="text-white fw-bold text-sm d-flex align-items-center ps-3 border-start border-white-50">
               <i class="fas fa-user-circle me-2"></i>
-              {% if session.get('username') %}
-                Selamat datang, {{ session['username'] }}!
+              {% if current_user.is_authenticated %}
+                {{ current_user.username }} ({{ current_user.role }})
               {% else %}
-                Selamat datang di Sistem E-Jadwal
+                Selamat datang
               {% endif %}
             </div>
           </div>

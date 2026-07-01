@@ -40,6 +40,7 @@
 
       <hr class="horizontal dark mt-0">
 
+      {% if current_user.role in ['admin'] %}
       <!-- CATEGORY -->
       <li class="nav-item">
         <a class="nav-link {% if request.endpoint == 'category.page' %}active bg-gradient-info text-white{% endif %}" 
@@ -52,6 +53,7 @@
           <span class="nav-link-text ms-1">Kategori</span>
         </a>
       </li>
+      {% endif %}
 
       <!-- COUNSELING -->
       <li class="nav-item">
@@ -109,6 +111,21 @@
           <span>Documentation</span>
         </a>
       </li>
+      
+      {% if current_user.role in ['admin', 'kepala_sekolah'] %}
+      <hr class="horizontal dark mt-0">
+      
+      <!-- AUDIT LOG -->
+      <li class="nav-item">
+        <a class="nav-link {% if request.endpoint == 'audit.page' %}active bg-gradient-info text-white{% endif %}" 
+          href="{{ url_for('audit.page') }}">
+          <div class="icon icon-sm me-2 d-flex align-items-center justify-content-center">
+            <i class="fas fa-history {% if request.endpoint == 'audit.page' %}text-white{% else %}text-dark{% endif %}"></i>
+          </div>
+          <span>Audit Log</span>
+        </a>
+      </li>
+      {% endif %}
 
       <hr class="horizontal dark mt-0">
 

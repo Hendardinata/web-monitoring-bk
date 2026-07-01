@@ -22,10 +22,14 @@ def create_student(data):
     }, 201
 
 
-def get_all_students():
+def get_all_students(user=None):
     db = get_db()
 
-    students = list(db.students.find())
+    query = {}
+    if user and user.role == "guru_bk" and hasattr(user, "assignments") and user.assignments:
+        query["class"] = {"$in": user.assignments}
+
+    students = list(db.students.find(query))
 
     for s in students:
         s["_id"] = str(s["_id"])

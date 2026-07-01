@@ -1,5 +1,6 @@
 from flask import Blueprint, request, send_file, render_template, jsonify
 from flask_login import login_required
+from app.utils.auth import guru_bk_or_admin_required
 from app.services.document_service import (
     save_document, 
     get_documents, 
@@ -44,6 +45,7 @@ def get_management_data_route():
 # ======================
 @document_bp.route("/documents/upload", methods=["POST"])
 @login_required
+@guru_bk_or_admin_required
 def upload_document():
     file = request.files.get("file")
     title = request.form.get("title")
@@ -85,6 +87,7 @@ def upload_document():
 # ======================
 @document_bp.route("/documents/delete/<doc_id>", methods=["DELETE"])
 @login_required
+@guru_bk_or_admin_required
 def delete_document_route(doc_id):
     db = get_db()
 
@@ -193,6 +196,7 @@ def download_document(doc_id):
 # ======================
 @document_bp.route("/documents/generate-letter/<case_id>", methods=["POST"])
 @login_required
+@guru_bk_or_admin_required
 def generate_letter_route(case_id):
     result = generate_letter(case_id)
 
@@ -207,6 +211,7 @@ def generate_letter_route(case_id):
 # ======================
 @document_bp.route("/documents/confirm/<doc_id>", methods=["POST"])
 @login_required
+@guru_bk_or_admin_required
 def confirm_document_route(doc_id):
     result = confirm_document(doc_id)
     if "error" in result:

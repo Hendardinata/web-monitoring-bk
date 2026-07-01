@@ -1,9 +1,52 @@
 from app.utils.db import get_db
 from app.services.ml_service import run_clustering
 from app.services.recommendation_service import RecommendationService
-from datetime import datetime
+from datetime import datetime, timedelta
 from dateutil.relativedelta import relativedelta
 import calendar
+
+def get_today_stats(user):
+    db = get_db()
+    today = datetime.utcnow().replace(hour=0, minute=0, second=0, microsecond=0)
+    tomorrow = today + timedelta(days=1)
+    
+    # Base filter for Guru BK
+    student_query = {}
+    if user.role == "guru_bk" and hasattr(user, "assignments") and user.assignments:
+        student_query["class"] = {"$in": user.assignments}
+        
+    students = list(db.students.find(student_query, {"_id": 1}))
+    student_ids = [s["_id"] for s in students]
+    
+    case_query = {"date": {"$gte": today, "$lt": tomorrow}}
+    counseling_query = {"date": {"$gte": today, "$lt": tomorrow}}
+    
+    if user.role == "guru_bk":
+        case_query["student_id"] = {"$in": student_ids}
+        counseling_query["student_id"] = {"$in": student_ids}
+
+    new_cases = db.cases.count_documents(case_query)
+    new_counseling = db.counselings.count_documents(counseling_query)
+    
+    # Letters (Documents)
+    doc_query = {"created_at": {"$gte": today, "$lt": tomorrow}}
+    deadline_query = {"status": "Menunggu Konfirmasi"} # Or specific deadline check for today
+    
+    if user.role == "guru_bk":
+        all_cases = list(db.cases.find({"student_id": {"$in": student_ids}}, {"_id": 1}))
+        case_ids = [c["_id"] for c in all_cases]
+        doc_query["case_id"] = {"$in": case_ids}
+        deadline_query["case_id"] = {"$in": case_ids}
+        
+    new_letters = db.documents.count_documents(doc_query)
+    deadlines = db.documents.count_documents(deadline_query)
+    
+    return {
+        "new_cases": new_cases,
+        "new_counseling": new_counseling,
+        "new_letters": new_letters,
+        "deadlines": deadlines
+    }
 
 
 def get_summary():

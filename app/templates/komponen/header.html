@@ -17,3 +17,7 @@
 
 <link rel="stylesheet" href="{{ url_for('static', filename='design/aside.css') }}">
 <link rel="stylesheet" href="{{ url_for('static', filename='design/premium.css') }}">
+
+<script>
+    window.USER_ROLE = "{{ current_user.role if current_user.is_authenticated else '' }}";
+</script>

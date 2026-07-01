@@ -184,12 +184,18 @@ def auto_cancel_expired():
 # ======================
 # GET
 # ======================
-def get_counseling():
+def get_counseling(user=None):
     db = get_db()
 
     auto_cancel_expired()
 
-    data = list(db.counselings.find())
+    query = {}
+    if user and user.role == "guru_bk" and hasattr(user, "assignments") and user.assignments:
+        students = list(db.students.find({"class": {"$in": user.assignments}}, {"_id": 1}))
+        student_ids = [s["_id"] for s in students]
+        query["student_id"] = {"$in": student_ids}
+
+    data = list(db.counselings.find(query))
 
     # =====================
     # 🔥 PRE-FETCH DATA (FIX N+1)

@@ -348,25 +348,19 @@
 
     <!-- KPI CARDS -->
     <div class="row g-3 mb-4">
-        <div class="col-md-3">
-            <div class="kpi-card kpi-gray">
-                <div class="kpi-value" id="kpi-belum">0</div>
-                <div class="kpi-label">BELUM DIBUAT</div>
-            </div>
-        </div>
-        <div class="col-md-3">
+        <div class="col-md-4">
             <div class="kpi-card kpi-blue">
                 <div class="kpi-value" id="kpi-menunggu">0</div>
                 <div class="kpi-label">MENUNGGU</div>
             </div>
         </div>
-        <div class="col-md-3">
+        <div class="col-md-4">
             <div class="kpi-card kpi-red">
                 <div class="kpi-value" id="kpi-deadline">0</div>
                 <div class="kpi-label">DEADLINE TERLEWATI</div>
             </div>
         </div>
-        <div class="col-md-3">
+        <div class="col-md-4">
             <div class="kpi-card kpi-green">
                 <div class="kpi-value" id="kpi-selesai">0</div>
                 <div class="kpi-label">SELESAI</div>
@@ -389,7 +383,6 @@
             <div class="col-lg-3 col-md-6">
                 <select class="form-select filter-select w-100" id="filterStatus">
                     <option value="Semua Status">Semua Status</option>
-                    <option value="Belum Dibuat">Belum Dibuat</option>
                     <option value="Menunggu Konfirmasi">Menunggu Konfirmasi</option>
                     <option value="Melewati Deadline">Deadline Terlewati</option>
                     <option value="Selesai">Selesai</option>
@@ -461,7 +454,7 @@
         fetch("/documents/management-data")
             .then(res => res.json())
             .then(data => {
-                lettersData = data;
+                lettersData = data.filter(d => d.status !== "Belum Dibuat");
                 updateKPIs();
                 renderLetters();
             })
@@ -472,16 +465,14 @@
     }
 
     function updateKPIs() {
-        let belum = 0, menunggu = 0, deadline = 0, selesai = 0;
+        let menunggu = 0, deadline = 0, selesai = 0;
 
         lettersData.forEach(d => {
-            if (d.status === "Belum Dibuat") belum++;
-            else if (d.status === "Menunggu Konfirmasi") menunggu++;
+            if (d.status === "Menunggu Konfirmasi") menunggu++;
             else if (d.status === "Melewati Deadline") deadline++;
             else if (d.status === "Selesai" || d.status === "Terkonfirmasi") selesai++;
         });
 
-        document.getElementById("kpi-belum").innerText = belum;
         document.getElementById("kpi-menunggu").innerText = menunggu;
         document.getElementById("kpi-deadline").innerText = deadline;
         document.getElementById("kpi-selesai").innerText = selesai;
@@ -551,18 +542,26 @@
                     </a>
                 `;
 
-                    if (d.status === "Menunggu Konfirmasi") {
-                        actionsHtml += `
-                        <button onclick="confirmLetter('${d.document_id}')" class="btn-konfirmasi ms-2">
-                            <i class="fas fa-check-circle me-1"></i> Konfirmasi
-                        </button>
-                    `;
-                    } else if (d.status === "Melewati Deadline") {
-                        actionsHtml += `
-                        <button onclick="generateNewLetter('${d.case_id}')" class="btn-cetak ms-2">
-                            <i class="fas fa-sync-alt me-1"></i> Cetak Ulang
-                        </button>
-                    `;
+                    if (window.USER_ROLE !== 'kepala_sekolah') {
+                        if (d.status === "Menunggu Konfirmasi") {
+                            actionsHtml += `
+                            <button onclick="confirmLetter('${d.document_id}')" class="btn-konfirmasi ms-2">
+                                <i class="fas fa-check-circle me-1"></i> Konfirmasi
+                            </button>
+                        `;
+                        } else if (d.status === "Melewati Deadline") {
+                            actionsHtml += `
+                            <button onclick="generateNewLetter('${d.case_id}')" class="btn-cetak ms-2">
+                                <i class="fas fa-sync-alt me-1"></i> Cetak Ulang
+                            </button>
+                        `;
+                        } else if (d.status === "Selesai" || d.status === "Terkonfirmasi") {
+                            actionsHtml += `
+                            <button class="btn btn-sm btn-outline-success ms-2 mb-0" disabled style="border-radius:40px; padding: 0.5rem 1rem;">
+                                ✓ Terkonfirmasi
+                            </button>
+                        `;
+                        }
                     } else if (d.status === "Selesai" || d.status === "Terkonfirmasi") {
                         actionsHtml += `
                         <button class="btn btn-sm btn-outline-success ms-2 mb-0" disabled style="border-radius:40px; padding: 0.5rem 1rem;">
@@ -572,11 +571,13 @@
                     }
                 } else {
                     // Belum Dibuat
-                    actionsHtml += `
-                    <button onclick="generateNewLetter('${d.case_id}')" class="btn-konfirmasi">
-                        <i class="fas fa-plus me-1"></i> Buat Surat
-                    </button>
-                `;
+                    if (window.USER_ROLE !== 'kepala_sekolah') {
+                        actionsHtml += `
+                        <button onclick="generateNewLetter('${d.case_id}')" class="btn-konfirmasi">
+                            <i class="fas fa-plus me-1"></i> Buat Surat
+                        </button>
+                    `;
+                    }
                 }
 
                 const titleDisplay = d.status === "Belum Dibuat" ? "Draft Surat" : escapeHtml(d.title);

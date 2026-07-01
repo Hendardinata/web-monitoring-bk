@@ -1,7 +1,7 @@
 from flask import Blueprint, request, jsonify, render_template
 from app.services.category_service import *
 from app.utils.db import get_db
-from app.utils.auth import admin_required
+from app.utils.auth import admin_required, guru_bk_or_admin_required
 from flask_login import login_required, current_user
 from app.services.audit_service import log_action
 
@@ -47,6 +47,7 @@ def pending():
 # ======================
 @category_bp.route("/add", methods=["POST"])
 @login_required
+@guru_bk_or_admin_required
 def add():
     data = request.json
     name = data.get("name")

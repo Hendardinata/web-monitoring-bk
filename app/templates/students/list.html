@@ -540,9 +540,11 @@
                     </div>
                 </div>
             </div>
+            {% if current_user.role != 'kepala_sekolah' %}
             <button class="btn-premium-primary" data-bs-toggle="modal" data-bs-target="#modalAddStudent">
                 <i class="fas fa-plus-circle me-2"></i>Tambah Siswa
             </button>
+            {% endif %}
         </div>
         <div class="row mt-4 g-3">
             <div class="col-auto">
@@ -944,6 +946,18 @@ function _renderTablePage() {
             ? `<button class="btn-action-premium btn-email-premium" onclick="sendEmail('${s._id}')"><i class="fas fa-envelope"></i> Email</button>` 
             : ""
 
+        let actionButtonsHtml = "";
+        if (window.USER_ROLE !== 'kepala_sekolah') {
+            actionButtonsHtml = `
+                <button class="btn-action-premium btn-edit-premium" onclick="openEditModal('${s._id}')">
+                    <i class="fas fa-edit"></i> Edit
+                </button>
+                <button class="btn-action-premium btn-delete-premium" onclick="deleteStudent('${s._id}', '${escapeHtml(s.name).replace(/'/g, "\\'")}')">
+                    <i class="fas fa-trash"></i> Hapus
+                </button>
+            `;
+        }
+
         html += `
             <tr>
                 <td class="ps-4" style="border-radius: 24px 0 0 24px;">
@@ -974,12 +988,7 @@ function _renderTablePage() {
                 </td>
                 <td class="text-center pe-4">
                     <div class="d-flex flex-wrap gap-2 justify-content-center">
-                        <button class="btn-action-premium btn-edit-premium" onclick="openEditModal('${s._id}')">
-                            <i class="fas fa-edit"></i> Edit
-                        </button>
-                        <button class="btn-action-premium btn-delete-premium" onclick="deleteStudent('${s._id}', '${escapeHtml(s.name).replace(/'/g, "\\'")}')">
-                            <i class="fas fa-trash"></i> Hapus
-                        </button>
+                        ${actionButtonsHtml}
                     </div>
                 </td>
             </tr>

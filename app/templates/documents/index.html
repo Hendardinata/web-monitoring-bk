@@ -355,6 +355,7 @@
         </div>
     </div>
 
+    {% if current_user.role != 'kepala_sekolah' %}
     <!-- UPLOAD SECTION PREMIUM -->
     <div class="card-premium mb-5 fade-in-up" style="animation-delay: 0.1s;">
         <div class="px-4 pt-4 pb-2">
@@ -397,6 +398,7 @@
             </form>
         </div>
     </div>
+    {% endif %}
 
     <!-- DOCUMENT LIST PREMIUM -->
     <div class="card-premium fade-in-up" style="animation-delay: 0.15s;">
@@ -545,11 +547,11 @@ function renderDocs(data) {
                            title="Download Dokumen">
                             <i class="fas fa-download"></i>
                         </a>
-                        <button onclick="deleteDoc('${d._id}')" 
+                        ${window.USER_ROLE !== 'kepala_sekolah' ? `<button onclick="deleteDoc('${d._id}')" 
                                 class="btn-outline-delete"
                                 title="Hapus Dokumen">
                             <i class="fas fa-trash"></i>
-                        </button>
+                        </button>` : ''}
                     </div>
                 </td>
             </tr>

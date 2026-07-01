@@ -420,6 +420,51 @@
             </div>
         </div>
 
+        <!-- TODAY STATS -->
+        {% if today_stats %}
+        <div class="row mb-4 g-3">
+            <div class="col-12">
+                <div class="kpi-group-label"><i class="fas fa-calendar-day me-1"></i> Aktivitas Hari Ini</div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="kpi-premium">
+                    <div class="kpi-icon-premium" style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);">
+                        <i class="fas fa-folder-open fa-lg text-primary"></i>
+                    </div>
+                    <h6 class="text-muted mb-1 small">Kasus Baru</h6>
+                    <h3 class="mb-0 fw-bold fs-2">{{ today_stats.new_cases }}</h3>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="kpi-premium">
+                    <div class="kpi-icon-premium" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);">
+                        <i class="fas fa-comments fa-lg text-success"></i>
+                    </div>
+                    <h6 class="text-muted mb-1 small">Konseling</h6>
+                    <h3 class="mb-0 fw-bold fs-2 text-success">{{ today_stats.new_counseling }}</h3>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="kpi-premium">
+                    <div class="kpi-icon-premium" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);">
+                        <i class="fas fa-envelope fa-lg text-warning"></i>
+                    </div>
+                    <h6 class="text-muted mb-1 small">Surat Terbit</h6>
+                    <h3 class="mb-0 fw-bold fs-2 text-warning">{{ today_stats.new_letters }}</h3>
+                </div>
+            </div>
+            <div class="col-md-3 col-sm-6">
+                <div class="kpi-premium">
+                    <div class="kpi-icon-premium" style="background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);">
+                        <i class="fas fa-clock fa-lg text-danger"></i>
+                    </div>
+                    <h6 class="text-muted mb-1 small">Deadline</h6>
+                    <h3 class="mb-0 fw-bold fs-2 text-danger">{{ today_stats.deadlines }}</h3>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+
         <!-- KPI CARDS PREMIUM - Dipisah: Risk Level & ML Insight -->
         <!-- Row 1: Total Siswa -->
         <div class="row mb-3 g-3">

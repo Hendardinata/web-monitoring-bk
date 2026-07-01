@@ -1,0 +1,83 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container-fluid py-4 fade-in-up">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-0 text-gray-800"><i class="fas fa-history text-primary me-2"></i>Audit Log</h3>
+            <p class="text-muted small">Riwayat aktivitas pengguna dalam sistem.</p>
+        </div>
+    </div>
+
+    <div class="card shadow-sm border-0 rounded-4">
+        <div class="card-body p-4">
+            <div class="table-responsive">
+                <table class="table table-hover align-middle">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Waktu</th>
+                            <th>Pengguna</th>
+                            <th>Role</th>
+                            <th>Aksi</th>
+                            <th>Target</th>
+                            <th>Detail</th>
+                        </tr>
+                    </thead>
+                    <tbody id="audit-table-body">
+                        <tr>
+                            <td colspan="6" class="text-center py-4 text-muted">Memuat data log...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    try {
+        const res = await fetch("/audit/");
+        if(!res.ok) throw new Error("Gagal memuat audit log");
+        const data = await res.json();
+        
+        const tbody = document.getElementById("audit-table-body");
+        if(data.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6" class="text-center py-4 text-muted">Belum ada riwayat aktivitas.</td></tr>`;
+            return;
+        }
+
+        let html = "";
+        data.forEach(log => {
+            const time = new Date(log.timestamp).toLocaleString("id-ID", {dateStyle: "medium", timeStyle: "short"});
+            
+            let actionColor = "secondary";
+            if (log.action === "create") actionColor = "success";
+            if (log.action === "update") actionColor = "warning";
+            if (log.action === "delete") actionColor = "danger";
+            if (log.action === "complete") actionColor = "primary";
+            
+            let detailsHtml = "-";
+            if (log.details && Object.keys(log.details).length > 0) {
+                detailsHtml = `<pre class="mb-0 small" style="background:#f8f9fa; padding:5px; border-radius:5px;">${JSON.stringify(log.details, null, 2)}</pre>`;
+            }
+
+            html += `
+                <tr>
+                    <td><small class="text-muted">${time}</small></td>
+                    <td class="fw-bold">${log.username || 'System'}</td>
+                    <td><span class="badge bg-secondary">${log.role || 'system'}</span></td>
+                    <td><span class="badge bg-${actionColor}">${log.action}</span></td>
+                    <td>${log.target_type} ${log.target_id ? `(${log.target_id.substring(log.target_id.length - 6)})` : ''}</td>
+                    <td>${detailsHtml}</td>
+                </tr>
+            `;
+        });
+        tbody.innerHTML = html;
+    } catch(e) {
+        console.error(e);
+        document.getElementById("audit-table-body").innerHTML = `<tr><td colspan="6" class="text-center py-4 text-danger">Terjadi kesalahan saat memuat log.</td></tr>`;
+    }
+});
+</script>
+{% endblock %}

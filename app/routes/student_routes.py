@@ -1,6 +1,6 @@
 from flask import Blueprint, request, jsonify, render_template
 from app.services.student_service import create_student, get_all_students, get_student_by_id, delete_student, update_student, get_student_detail
-from app.utils.auth import admin_required
+from app.utils.auth import admin_required, role_required, guru_bk_or_admin_required
 from flask_login import login_required, current_user
 from app.services.audit_service import log_action
 
@@ -8,6 +8,7 @@ student_bp = Blueprint("student", __name__, url_prefix="/students")
 
 @student_bp.route("/", methods=["POST"])
 @login_required
+@guru_bk_or_admin_required
 def create():
     data = request.json
     result, status = create_student(data)
@@ -24,7 +25,7 @@ def create_page():
 @student_bp.route("/", methods=["GET"])
 @login_required
 def get_all():
-    return jsonify(get_all_students())
+    return jsonify(get_all_students(current_user))
 
 
 @student_bp.route("/<id>", methods=["GET"])
@@ -48,6 +49,7 @@ def delete(id):
 
 @student_bp.route("/<id>", methods=["PUT"])
 @login_required
+@guru_bk_or_admin_required
 def update(id):
     data = request.json
     result, status = update_student(id, data)

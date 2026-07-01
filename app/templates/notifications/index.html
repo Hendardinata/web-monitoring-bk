@@ -1,0 +1,83 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container-fluid py-4 fade-in-up">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h3 class="fw-bold mb-0 text-gray-800"><i class="fas fa-bell text-warning me-2"></i>Notifikasi</h3>
+            <p class="text-muted small">Pusat informasi terbaru untuk Anda.</p>
+        </div>
+        <div>
+            <button class="btn btn-sm btn-outline-primary" onclick="markAllRead()">Tandai Semua Dibaca</button>
+        </div>
+    </div>
+
+    <div class="row" id="notifications-container">
+        <!-- Notifs rendered here -->
+    </div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", loadNotifs);
+
+async function loadNotifs() {
+    try {
+        const res = await fetch("/notifications/");
+        if (!res.ok) throw new Error("Gagal memuat notifikasi");
+        const data = await res.json();
+        
+        const container = document.getElementById("notifications-container");
+        if(data.length === 0) {
+            container.innerHTML = `<div class="col-12"><div class="alert alert-light text-center">Belum ada notifikasi.</div></div>`;
+            return;
+        }
+
+        let html = "";
+        data.forEach(n => {
+            const time = new Date(n.timestamp).toLocaleString("id-ID", {dateStyle: "medium", timeStyle: "short"});
+            const bg = n.is_read ? 'bg-white' : 'bg-light border-start border-4 border-primary';
+            const iconColor = n.type === 'danger' ? 'text-danger' : 
+                              (n.type === 'warning' ? 'text-warning' : 
+                              (n.type === 'success' ? 'text-success' : 'text-primary'));
+            
+            html += `
+                <div class="col-12 mb-3">
+                    <div class="card shadow-sm border-0 ${bg}">
+                        <div class="card-body d-flex justify-content-between align-items-center">
+                            <div class="d-flex align-items-center gap-3">
+                                <i class="fas fa-info-circle fa-2x ${iconColor}"></i>
+                                <div>
+                                    <h6 class="mb-1 fw-bold">${n.title}</h6>
+                                    <p class="mb-0 text-muted small">${n.message}</p>
+                                    <small class="text-xs text-secondary">${time}</small>
+                                </div>
+                            </div>
+                            <div>
+                                ${!n.is_read ? `<button class="btn btn-sm btn-link text-primary" onclick="markRead('${n._id}')">Tandai Dibaca</button>` : ''}
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+        container.innerHTML = html;
+    } catch(e) {
+        console.error(e);
+    }
+}
+
+async function markRead(id) {
+    try {
+        await fetch(`/notifications/read/${id}`, { method: 'POST' });
+        loadNotifs();
+    } catch(e) { console.error(e); }
+}
+
+async function markAllRead() {
+    try {
+        await fetch(`/notifications/read-all`, { method: 'POST' });
+        loadNotifs();
+    } catch(e) { console.error(e); }
+}
+</script>
+{% endblock %}

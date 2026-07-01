@@ -55,14 +55,20 @@ def create_app():
     from app.routes.ml_routes import ml_bp
     app.register_blueprint(ml_bp)
     
+    from app.routes.audit_routes import audit_bp
+    app.register_blueprint(audit_bp)
+    
+    from app.routes.notification_routes import notification_bp
+    app.register_blueprint(notification_bp)
+    
     from flask import request
     from flask_login import current_user
 
     @app.context_processor
-    def inject_letter_alerts():
+    def inject_global_data():
         try:
             if not current_user.is_authenticated:
-                return dict(letter_alert_count=0)
+                return dict(letter_alert_count=0, unread_notif_count=0)
                 
             from app.utils.db import get_db
             from datetime import datetime
@@ -79,9 +85,19 @@ def create_app():
                     {"status": "Melewati Deadline"}
                 ]
             })
-            return dict(letter_alert_count=count)
+            
+            # Get unread notifications for the user
+            notif_count = db.notifications.count_documents({
+                "is_read": False,
+                "$or": [
+                    {"user_id": current_user.id},
+                    {"user_id": None}
+                ]
+            })
+            
+            return dict(letter_alert_count=count, unread_notif_count=notif_count)
         except:
-            return dict(letter_alert_count=0)
+            return dict(letter_alert_count=0, unread_notif_count=0)
 
     @app.before_request
     def check_valid_login():
