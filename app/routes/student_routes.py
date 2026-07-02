@@ -18,18 +18,21 @@ def create():
 
 @student_bp.route("/create-page")
 @login_required
+@permission_required('students')
 def create_page():
     return render_template("students/create.html")
 
 
 @student_bp.route("/", methods=["GET"])
 @login_required
+@permission_required('students')
 def get_all():
     return jsonify(get_all_students(current_user))
 
 
 @student_bp.route("/<id>", methods=["GET"])
 @login_required
+@permission_required('students')
 def get_one(id):
     student = get_student_by_id(id)
 
@@ -59,6 +62,7 @@ def update(id):
 
 @student_bp.route("/list")
 @login_required
+@permission_required('students')
 def list_page():
     from app.utils.db import get_db
     db = get_db()
@@ -67,11 +71,13 @@ def list_page():
 
 @student_bp.route("/detail/<id>")
 @login_required
+@permission_required('students')
 def detail_page(id):
     return render_template("students/detail.html", student_id=id)
 
 @student_bp.route("/detail-data/<id>")
 @login_required
+@permission_required('students')
 def detail_data(id):
     data = get_student_detail(id)
     return jsonify(data)

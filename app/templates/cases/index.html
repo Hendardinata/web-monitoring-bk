@@ -1,9 +1,9 @@
 {% extends "layout.html" %}
 
 {% block content %}
-<!-- PREMIUM DESIGN - Manajemen Kasus (Selaras dengan Category, Student & Counseling) -->
+<!-- PREMIUM DESIGN - Manajemen Kasus (Selaras dengan Halaman Lain) -->
 <style>
-    /* Premium Color System - SAMA DENGAN HALAMAN LAIN */
+    /* Premium Color System */
     :root {
         --primary: #4f46e5;
         --primary-dark: #4338ca;
@@ -33,7 +33,7 @@
         background: var(--glass-white);
         backdrop-filter: blur(0px);
         border-radius: 32px;
-        border: 1px solid rgba(255,255,255,0.5);
+        border: 1px solid rgba(255, 255, 255, 0.5);
         box-shadow: var(--card-shadow);
         transition: var(--transition-smooth);
         overflow: hidden;
@@ -59,7 +59,7 @@
         right: -10%;
         width: 300px;
         height: 300px;
-        background: rgba(255,255,255,0.1);
+        background: rgba(255, 255, 255, 0.1);
         border-radius: 50%;
         pointer-events: none;
     }
@@ -71,34 +71,14 @@
         left: -5%;
         width: 200px;
         height: 200px;
-        background: rgba(255,255,255,0.08);
+        background: rgba(255, 255, 255, 0.08);
         border-radius: 50%;
         pointer-events: none;
     }
 
-    /* Button Primary Premium */
-    .btn-premium-primary {
-        background: white;
-        color: #4f46e5;
-        border: none;
-        border-radius: 60px;
-        padding: 0.75rem 1.8rem;
-        font-weight: 700;
-        font-size: 0.9rem;
-        transition: var(--transition-smooth);
-        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
-    }
-
-    .btn-premium-primary:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
-        background: white;
-        color: #4338ca;
-    }
-
     /* Stats Badge */
     .stats-badge {
-        background: rgba(255,255,255,0.2);
+        background: rgba(255, 255, 255, 0.2);
         backdrop-filter: blur(10px);
         border-radius: 40px;
         padding: 0.3rem 1rem;
@@ -111,11 +91,32 @@
     .icon-circle {
         width: 48px;
         height: 48px;
-        background: linear-gradient(135deg, rgba(79,70,229,0.1) 0%, rgba(124,58,237,0.1) 100%);
+        background: linear-gradient(135deg, rgba(79, 70, 229, 0.1) 0%, rgba(124, 58, 237, 0.1) 100%);
         border-radius: 24px;
         display: flex;
         align-items: center;
         justify-content: center;
+    }
+
+    /* Button Premium */
+    .btn-premium-primary {
+        background: white;
+        color: #4f46e5;
+        border: none;
+        border-radius: 60px;
+        padding: 0.75rem 1.8rem;
+        font-weight: 700;
+        font-size: 0.9rem;
+        transition: var(--transition-smooth);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+    }
+
+    .btn-premium-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        background: white;
+        color: #4338ca;
     }
 
     /* Filter Section */
@@ -126,7 +127,8 @@
         border: 1px solid #e2e8f0;
     }
 
-    .select-premium, .input-search-premium {
+    .select-premium,
+    .input-search-premium {
         border-radius: 16px;
         border: 1px solid #e2e8f0;
         padding: 0.6rem 1rem;
@@ -134,9 +136,11 @@
         transition: var(--transition-smooth);
         background: white;
     }
-    .select-premium:focus, .input-search-premium:focus {
+
+    .select-premium:focus,
+    .input-search-premium:focus {
         border-color: #4f46e5;
-        box-shadow: 0 0 0 3px rgba(79,70,229,0.1);
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
         outline: none;
     }
 
@@ -159,7 +163,7 @@
 
     .timeline-item-premium {
         position: relative;
-        margin-bottom: 24px;
+        margin-bottom: 20px;
     }
 
     .timeline-item-premium::before {
@@ -172,7 +176,7 @@
         border-radius: 50%;
         background: var(--gradient-danger);
         border: 2px solid white;
-        box-shadow: 0 2px 6px rgba(239,68,68,0.3);
+        box-shadow: 0 2px 6px rgba(239, 68, 68, 0.3);
         z-index: 2;
     }
 
@@ -206,7 +210,7 @@
     .timeline-card-premium:hover {
         transform: translateX(6px);
         border-color: #fee2e2;
-        box-shadow: 0 12px 24px -12px rgba(239,68,68,0.15);
+        box-shadow: 0 12px 24px -12px rgba(239, 68, 68, 0.15);
     }
 
     /* Badge Status Premium */
@@ -218,6 +222,7 @@
         font-weight: 600;
         font-size: 0.7rem;
     }
+
     .badge-status-ongoing {
         background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
         color: #92400e;
@@ -226,6 +231,7 @@
         font-weight: 600;
         font-size: 0.7rem;
     }
+
     .badge-status-completed {
         background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
         color: #065f46;
@@ -236,28 +242,31 @@
     }
 
     /* Badge Point */
-    .badge-point-small {
-        background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
-        color: #1e293b;
+    .badge-point-low {
+        background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+        color: #065f46;
         padding: 5px 14px;
         border-radius: 40px;
         font-weight: 700;
         font-size: 0.7rem;
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
     }
-    .badge-point-low {
-        background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
-        color: #065f46;
-    }
+
     .badge-point-medium {
         background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
         color: #92400e;
+        padding: 5px 14px;
+        border-radius: 40px;
+        font-weight: 700;
+        font-size: 0.7rem;
     }
+
     .badge-point-high {
         background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
         color: #991b1b;
+        padding: 5px 14px;
+        border-radius: 40px;
+        font-weight: 700;
+        font-size: 0.7rem;
     }
 
     /* Button Actions */
@@ -270,13 +279,16 @@
         font-weight: 600;
         transition: var(--transition-smooth);
         color: #1e293b;
+        cursor: pointer;
     }
+
     .btn-outline-letter:hover {
         background: #f8fafc;
         border-color: #4f46e5;
         transform: scale(0.96);
         color: #4f46e5;
     }
+
     .btn-outline-doc {
         border: 1px solid #e2e8f0;
         background: white;
@@ -286,7 +298,9 @@
         font-weight: 600;
         transition: var(--transition-smooth);
         color: #1e293b;
+        cursor: pointer;
     }
+
     .btn-outline-doc:hover {
         background: #f8fafc;
         border-color: #3b82f6;
@@ -298,10 +312,11 @@
     .modal-premium .modal-content {
         border-radius: 40px;
         border: none;
-        box-shadow: 0 40px 60px -20px rgba(0,0,0,0.3);
+        box-shadow: 0 40px 60px -20px rgba(0, 0, 0, 0.3);
     }
 
-    .input-premium, .select-premium-modal {
+    .input-premium,
+    .select-premium-modal {
         border-radius: 20px;
         border: 2px solid #e2e8f0;
         padding: 0.8rem 1rem;
@@ -309,11 +324,14 @@
         font-size: 0.9rem;
         width: 100%;
     }
-    .input-premium:focus, .select-premium-modal:focus {
+
+    .input-premium:focus,
+    .select-premium-modal:focus {
         border-color: #4f46e5;
-        box-shadow: 0 0 0 4px rgba(79,70,229,0.1);
+        box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
         outline: none;
     }
+
     textarea.input-premium {
         resize: vertical;
         min-height: 80px;
@@ -327,12 +345,41 @@
         text-align: center;
     }
 
+    /* Pagination Premium */
+    .pagination-premium .page-item .page-link {
+        border: none;
+        border-radius: 40px;
+        padding: 0.4rem 0.8rem;
+        font-weight: 600;
+        font-size: 0.8rem;
+        color: #64748b;
+        background: transparent;
+        transition: var(--transition-smooth);
+    }
+
+    .pagination-premium .page-item .page-link:hover {
+        background: #eef2ff;
+        color: #4f46e5;
+    }
+
+    .pagination-premium .page-item.active .page-link {
+        background: var(--gradient-primary);
+        color: white;
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    .pagination-premium .page-item.disabled .page-link {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+
     /* Animations */
     @keyframes fadeInUp {
         from {
             opacity: 0;
             transform: translateY(20px);
         }
+
         to {
             opacity: 1;
             transform: translateY(0);
@@ -402,8 +449,10 @@
                 </div>
                 <div class="flex-grow-1 d-flex flex-column flex-sm-row gap-3">
                     <div class="position-relative flex-grow-1">
-                        <i class="fas fa-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted" style="font-size: 0.8rem;"></i>
-                        <input type="text" id="search" class="form-control input-search-premium ps-5" placeholder="Cari nama siswa...">
+                        <i class="fas fa-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"
+                            style="font-size: 0.8rem;"></i>
+                        <input type="text" id="search" class="form-control input-search-premium ps-5"
+                            placeholder="Cari nama siswa...">
                     </div>
                     <select id="filter-status" class="form-control select-premium">
                         <option value="">Semua Status</option>
@@ -460,27 +509,35 @@
             <div class="modal-body px-4 pb-3">
                 <div class="row g-3">
                     <div class="col-12">
-                        <label class="form-label fw-semibold small text-secondary">Pilih Siswa <span class="text-danger">*</span></label>
-                        <select id="student_id" class="form-control select-premium-modal"></select>
+                        <label class="form-label fw-semibold small text-secondary">Pilih Siswa <span
+                                class="text-danger">*</span></label>
+                        <select id="student_id" class="form-control select-premium-modal">
+                            <option value="">-- Pilih Siswa --</option>
+                        </select>
                     </div>
                     <div class="col-12">
-                        <label class="form-label fw-semibold small text-secondary">Kategori Pelanggaran <span class="text-danger">*</span></label>
+                        <label class="form-label fw-semibold small text-secondary">Kategori Pelanggaran <span
+                                class="text-danger">*</span></label>
                         <select id="category_select" class="form-control select-premium-modal">
                             <option value="">-- Pilih Kategori --</option>
                         </select>
                     </div>
                     <div class="col-12 d-none" id="custom-category-box">
                         <label class="form-label fw-semibold small text-secondary">Kategori Baru</label>
-                        <input type="text" id="category_name" class="form-control input-premium" placeholder="Contoh: Bolos / Merokok / Berkelahi">
+                        <input type="text" id="category_name" class="form-control input-premium"
+                            placeholder="Contoh: Bolos / Merokok / Berkelahi">
                     </div>
                     <div class="col-12">
                         <label class="form-label fw-semibold small text-secondary">Deskripsi Kasus</label>
-                        <textarea id="description" class="form-control input-premium" rows="2" placeholder="Jelaskan kronologi dan detail kasus..."></textarea>
+                        <textarea id="description" class="form-control input-premium" rows="2"
+                            placeholder="Jelaskan kronologi dan detail kasus..."></textarea>
                     </div>
                     <div class="col-12">
                         <label class="form-label fw-semibold small text-secondary">Poin Pelanggaran</label>
-                        <input type="number" id="points" class="form-control input-premium" placeholder="Poin akan otomatis terisi">
-                        <small class="text-muted text-small">* Poin akan otomatis mengikuti kategori yang dipilih</small>
+                        <input type="number" id="points" class="form-control input-premium"
+                            placeholder="Poin akan otomatis terisi">
+                        <small class="text-muted text-small">* Poin akan otomatis mengikuti kategori yang
+                            dipilih</small>
                     </div>
                 </div>
             </div>
@@ -494,188 +551,191 @@
     </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
-// ========== SEMUA FUNGSI ASLI DIJAGA ==========
-let rawData = []
-let filteredData = []
-let currentPage = 1
-const itemsPerPage = 10
+    // ========== SEMUA FUNGSI ASLI DIJAGA ==========
+    let rawData = []
+    let filteredData = []
+    let currentPage = 1
+    const itemsPerPage = 10
 
-function getPointClass(p) {
-    if (p <= 5) return "badge-point-low"
-    if (p <= 15) return "badge-point-medium"
-    return "badge-point-high"
-}
+    function getPointClass(p) {
+        if (p <= 5) return "badge-point-low"
+        if (p <= 15) return "badge-point-medium"
+        return "badge-point-high"
+    }
 
-function getStatusClass(s) {
-    if (s === "open") return "badge-status-open"
-    if (s === "ongoing") return "badge-status-ongoing"
-    if (s === "completed") return "badge-status-completed"
-    return "badge-status-open"
-}
+    function getStatusClass(s) {
+        if (s === "open") return "badge-status-open"
+        if (s === "ongoing") return "badge-status-ongoing"
+        if (s === "completed") return "badge-status-completed"
+        return "badge-status-open"
+    }
 
-function getStatusText(s) {
-    if (s === "open") return "Open"
-    if (s === "ongoing") return "Ongoing"
-    if (s === "completed") return "Selesai"
-    return s
-}
+    function getStatusText(s) {
+        if (s === "open") return "Open"
+        if (s === "ongoing") return "Ongoing"
+        if (s === "completed") return "Selesai"
+        return s
+    }
 
-function updateStats(data) {
-    const totalSpan = document.getElementById("stat-total")
-    const openSpan = document.getElementById("stat-open")
-    const ongoingSpan = document.getElementById("stat-ongoing")
-    const completedSpan = document.getElementById("stat-completed")
-    
-    if (totalSpan) totalSpan.innerText = data.length
-    if (openSpan) openSpan.innerText = data.filter(c => c.status === "open").length
-    if (ongoingSpan) ongoingSpan.innerText = data.filter(c => c.status === "ongoing").length
-    if (completedSpan) completedSpan.innerText = data.filter(c => c.status === "completed").length
-}
+    function updateStats(data) {
+        const totalSpan = document.getElementById("stat-total")
+        const openSpan = document.getElementById("stat-open")
+        const ongoingSpan = document.getElementById("stat-ongoing")
+        const completedSpan = document.getElementById("stat-completed")
 
-function escapeHtml(str) {
-    if (!str) return ''
-    return str.replace(/[&<>]/g, function(m) {
-        if (m === '&') return '&amp;';
-        if (m === '<') return '&lt;';
-        if (m === '>') return '&gt;';
-        return m;
-    })
-}
+        if (totalSpan) totalSpan.innerText = data.length
+        if (openSpan) openSpan.innerText = data.filter(c => c.status === "open").length
+        if (ongoingSpan) ongoingSpan.innerText = data.filter(c => c.status === "ongoing").length
+        if (completedSpan) completedSpan.innerText = data.filter(c => c.status === "completed").length
+    }
 
-// =====================
-// 🔥 LOAD STUDENTS
-// =====================
-function loadStudents() {
-    fetch("/students/")
-        .then(res => res.json())
-        .then(data => {
-            const select = document.getElementById("student_id")
-            select.innerHTML = '<option value="">-- Pilih Siswa --</option>'
-            data.forEach(s => {
-                select.innerHTML += `<option value="${s._id}">${escapeHtml(s.name)} (${s.class || '-'})</option>`
-            })
+    function escapeHtml(str) {
+        if (!str) return ''
+        return str.replace(/[&<>]/g, function (m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
         })
-}
+    }
 
-// =====================
-// 🔥 LOAD CATEGORY
-// =====================
-function loadCategories() {
-    fetch("/categories/all")
-        .then(res => res.json())
-        .then(data => {
-            const select = document.getElementById("category_select")
-            select.innerHTML = `
+    // =====================
+    // 🔥 LOAD STUDENTS
+    // =====================
+    function loadStudents() {
+        fetch("/students/")
+            .then(res => res.json())
+            .then(data => {
+                const select = document.getElementById("student_id")
+                select.innerHTML = '<option value="">-- Pilih Siswa --</option>'
+                data.forEach(s => {
+                    select.innerHTML += `<option value="${s._id}">${escapeHtml(s.name)} (${s.class || '-'})</option>`
+                })
+            })
+    }
+
+    // =====================
+    // 🔥 LOAD CATEGORY
+    // =====================
+    function loadCategories() {
+        fetch("/categories/all")
+            .then(res => res.json())
+            .then(data => {
+                const select = document.getElementById("category_select")
+                select.innerHTML = `
                 <option value="">-- Pilih Kategori --</option>
                 <option value="custom" style="background:#fef3c7; font-weight:600;">+ Tambah Kategori Baru</option>
             `
-            data.forEach(c => {
-                select.innerHTML += `<option value="${c.name}" data-points="${c.points}">${escapeHtml(c.name)} (${c.points} poin)</option>`
+                data.forEach(c => {
+                    select.innerHTML += `<option value="${c.name}" data-points="${c.points}">${escapeHtml(c.name)} (${c.points} poin)</option>`
+                })
             })
-        })
-}
+    }
 
-// =====================
-// 🔥 HANDLE CATEGORY CHANGE
-// =====================
-document.addEventListener("change", function(e) {
-    if (e.target.id === "category_select") {
-        const selected = e.target.value
-        const selectedOption = e.target.options[e.target.selectedIndex]
-        const pointInput = document.getElementById("points")
-        const customBox = document.getElementById("custom-category-box")
-        
-        if (selected === "custom") {
-            customBox.classList.remove("d-none")
-            pointInput.value = ""
-            pointInput.readOnly = false
-            pointInput.placeholder = "Masukkan poin untuk kategori baru"
-        } else if (selected && selected !== "") {
-            customBox.classList.add("d-none")
-            const points = parseInt(selectedOption.getAttribute("data-points")) || 0
-            pointInput.value = points
-            pointInput.readOnly = true
-            pointInput.placeholder = `Poin: ${points}`
-        } else {
-            customBox.classList.add("d-none")
-            pointInput.value = ""
-            pointInput.readOnly = false
-            pointInput.placeholder = "Pilih kategori terlebih dahulu"
+    // =====================
+    // 🔥 HANDLE CATEGORY CHANGE
+    // =====================
+    document.addEventListener("change", function (e) {
+        if (e.target.id === "category_select") {
+            const selected = e.target.value
+            const selectedOption = e.target.options[e.target.selectedIndex]
+            const pointInput = document.getElementById("points")
+            const customBox = document.getElementById("custom-category-box")
+
+            if (selected === "custom") {
+                customBox.classList.remove("d-none")
+                pointInput.value = ""
+                pointInput.readOnly = false
+                pointInput.placeholder = "Masukkan poin untuk kategori baru"
+            } else if (selected && selected !== "") {
+                customBox.classList.add("d-none")
+                const points = parseInt(selectedOption.getAttribute("data-points")) || 0
+                pointInput.value = points
+                pointInput.readOnly = true
+                pointInput.placeholder = `Poin: ${points}`
+            } else {
+                customBox.classList.add("d-none")
+                pointInput.value = ""
+                pointInput.readOnly = false
+                pointInput.placeholder = "Pilih kategori terlebih dahulu"
+            }
         }
-    }
-})
+    })
 
-// =====================
-// 🔥 LOAD CASES
-// =====================
-function loadCases() {
-    fetch("/cases/")
-        .then(res => res.json())
-        .then(data => {
-            rawData = data
-            filteredData = data
-            updateStats(data)
-            renderCases()
-        })
-}
-
-// =====================
-// 🔥 RENDER PREMIUM & PAGINATION
-// =====================
-function renderCases() {
-    const el = document.getElementById("case-list")
-    el.innerHTML = ""
-    
-    if (!filteredData || filteredData.length === 0) {
-        document.getElementById("empty-state").classList.remove("d-none")
-        renderPagination(0, 1)
-        return
+    // =====================
+    // 🔥 LOAD CASES
+    // =====================
+    function loadCases() {
+        fetch("/cases/")
+            .then(res => res.json())
+            .then(data => {
+                rawData = data
+                filteredData = data
+                updateStats(data)
+                renderCases()
+            })
     }
-    
-    document.getElementById("empty-state").classList.add("d-none")
-    
-    const totalPages = Math.ceil(filteredData.length / itemsPerPage)
-    if (currentPage > totalPages) currentPage = totalPages
-    if (currentPage < 1) currentPage = 1
-    
-    const start = (currentPage - 1) * itemsPerPage
-    const paginatedData = filteredData.slice(start, start + itemsPerPage)
-    
-    paginatedData.forEach(c => {
-        const statusClass = getStatusClass(c.status)
-        const statusText = getStatusText(c.status)
-        const pointClass = getPointClass(c.points)
-        const categoryName = c.category_name || c.custom_category || 'Kategori tidak tersedia'
-        
-        el.innerHTML += `
+
+    // =====================
+    // 🔥 RENDER PREMIUM & PAGINATION
+    // =====================
+    function renderCases() {
+        const el = document.getElementById("case-list")
+        el.innerHTML = ""
+
+        if (!filteredData || filteredData.length === 0) {
+            document.getElementById("empty-state").classList.remove("d-none")
+            renderPagination(0, 1)
+            return
+        }
+
+        document.getElementById("empty-state").classList.add("d-none")
+
+        const totalPages = Math.ceil(filteredData.length / itemsPerPage)
+        if (currentPage > totalPages) currentPage = totalPages
+        if (currentPage < 1) currentPage = 1
+
+        const start = (currentPage - 1) * itemsPerPage
+        const paginatedData = filteredData.slice(start, start + itemsPerPage)
+
+        paginatedData.forEach(c => {
+            const statusClass = getStatusClass(c.status)
+            const statusText = getStatusText(c.status)
+            const pointClass = getPointClass(c.points)
+            const categoryName = c.category_name || c.custom_category || 'Kategori tidak tersedia'
+
+            el.innerHTML += `
             <div class="timeline-item-premium">
                 <div class="timeline-card-premium">
                     <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-start gap-2">
-                        <div>
-                            <div class="d-flex align-items-center gap-2 mb-1">
-                                <i class="fas fa-user-graduate text-danger" style="font-size: 0.9rem;"></i>
-                                <strong class="fw-bold">${escapeHtml(c.student_name || 'Siswa')}</strong>
+                        <div class="flex-grow-1">
+                            <div class="d-flex align-items-center gap-2 mb-1 flex-wrap">
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="fas fa-user-graduate text-danger" style="font-size: 0.9rem;"></i>
+                                    <strong class="fw-bold">${escapeHtml(c.student_name || 'Siswa')}</strong>
+                                </div>
+                                <span class="${statusClass}">${statusText}</span>
                             </div>
-                            <div class="mb-2 text-muted small">
-                                <span class="badge bg-light text-dark" style="padding: 4px 10px; border-radius: 20px;">
-                                    <i class="fas fa-tag me-1 text-primary"></i> ${escapeHtml(categoryName)}
+                            <div class="mb-2">
+                                <span class="badge ${pointClass}" style="padding: 4px 12px; border-radius: 40px; font-weight: 700; font-size: 0.7rem; display: inline-flex; align-items: center; gap: 5px;">
+                                    <i class="fas fa-chart-line"></i> +${c.points} Poin
+                                </span>
+                                <span class="badge bg-light text-dark ms-2" style="padding: 4px 12px; border-radius: 40px; font-weight: 600; font-size: 0.65rem;">
+                                    <i class="fas fa-tag me-1 text-muted"></i> ${escapeHtml(categoryName)}
                                 </span>
                             </div>
                             ${c.description ? `<p class="text-muted small mb-2"><i class="fas fa-align-left me-1"></i> ${escapeHtml(c.description)}</p>` : ''}
-                        </div>
-                        <div class="d-flex flex-wrap align-items-center gap-2">
-                            <span class="badge ${pointClass}" style="padding: 5px 14px; border-radius: 40px; font-weight: 700; font-size: 0.7rem; display: inline-flex; align-items: center; gap: 5px;">
-                                <i class="fas fa-chart-line"></i> +${c.points} Poin
-                            </span>
-                            <span class="${statusClass}">${statusText}</span>
+                            ${c.created_at ? `<small class="text-muted"><i class="far fa-calendar-alt me-1"></i> ${new Date(c.created_at).toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</small>` : ''}
                         </div>
                     </div>
-                    <div class="mt-3 d-flex gap-2">
-                        ${window.USER_ROLE !== 'kepala_sekolah' ? `
+                    <div class="mt-3 d-flex flex-wrap gap-2">
+                        {% if current_user.role != 'kepala_sekolah' %}
                         <button class="btn-outline-letter" onclick="generateLetter('${c._id}')">
                             <i class="fas fa-file-alt me-1"></i> Surat Panggilan
-                        </button>` : ''}
+                        </button>
+                        {% endif %}
                         <button class="btn-outline-doc" onclick="viewDocuments('${c._id}')">
                             <i class="fas fa-folder-open me-1"></i> Dokumen
                         </button>
@@ -683,175 +743,199 @@ function renderCases() {
                 </div>
             </div>
         `
-    })
-    
-    renderPagination(totalPages, currentPage)
-}
+        })
 
-function renderPagination(totalPages, current) {
-    const container = document.getElementById("pagination-container")
-    container.innerHTML = ""
-    
-    if (totalPages <= 1) return
-    
-    let html = '<ul class="pagination pagination-sm mb-0">'
-    
-    // Prev
-    html += `
+        renderPagination(totalPages, currentPage)
+    }
+
+    function renderPagination(totalPages, current) {
+        const container = document.getElementById("pagination-container")
+        container.innerHTML = ""
+
+        if (totalPages <= 1) return
+
+        let html = '<ul class="pagination pagination-premium mb-0">'
+
+        // Prev
+        html += `
         <li class="page-item ${current === 1 ? 'disabled' : ''}">
             <a class="page-link" href="javascript:void(0)" onclick="changePage(${current - 1})">
                 <i class="fas fa-chevron-left"></i>
             </a>
         </li>
     `
-    
-    // Pages
-    for (let i = 1; i <= totalPages; i++) {
-        // Show max 5 page numbers
-        if (totalPages > 5 && (i < current - 2 || i > current + 2)) {
-            if (i === 1 || i === totalPages) {
-                // Always show first and last
-            } else if (i === current - 3 || i === current + 3) {
+
+        // Pages - show max 5
+        let startPage = Math.max(1, current - 2)
+        let endPage = Math.min(totalPages, current + 2)
+
+        if (startPage > 1) {
+            html += `<li class="page-item"><a class="page-link" href="javascript:void(0)" onclick="changePage(1)">1</a></li>`
+            if (startPage > 2) {
                 html += `<li class="page-item disabled"><span class="page-link">...</span></li>`
             }
-            if (i !== 1 && i !== totalPages) continue
         }
-        
-        html += `
+
+        for (let i = startPage; i <= endPage; i++) {
+            html += `
             <li class="page-item ${current === i ? 'active' : ''}">
                 <a class="page-link" href="javascript:void(0)" onclick="changePage(${i})">${i}</a>
             </li>
         `
-    }
-    
-    // Next
-    html += `
+        }
+
+        if (endPage < totalPages) {
+            if (endPage < totalPages - 1) {
+                html += `<li class="page-item disabled"><span class="page-link">...</span></li>`
+            }
+            html += `<li class="page-item"><a class="page-link" href="javascript:void(0)" onclick="changePage(${totalPages})">${totalPages}</a></li>`
+        }
+
+        // Next
+        html += `
         <li class="page-item ${current === totalPages ? 'disabled' : ''}">
             <a class="page-link" href="javascript:void(0)" onclick="changePage(${current + 1})">
                 <i class="fas fa-chevron-right"></i>
             </a>
         </li>
     `
-    
-    html += '</ul>'
-    container.innerHTML = html
-}
 
-function changePage(page) {
-    currentPage = page
-    renderCases()
-    window.scrollTo({ top: document.getElementById('case-list').offsetTop - 100, behavior: 'smooth' })
-}
+        html += '</ul>'
+        container.innerHTML = html
+    }
 
-// =====================
-// 🔥 FILTER
-// =====================
-document.getElementById("search").addEventListener("input", filterData)
-document.getElementById("filter-status").addEventListener("change", filterData)
+    function changePage(page) {
+        currentPage = page
+        renderCases()
+        const listEl = document.getElementById('case-list')
+        if (listEl) {
+            listEl.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }
+    }
 
-function filterData() {
-    const keyword = document.getElementById("search").value.toLowerCase().trim()
-    const status = document.getElementById("filter-status").value.toLowerCase().trim()
-    
-    filteredData = rawData.filter(c => {
-        const name = (c.student_name || "").toLowerCase()
-        const caseStatus = (c.status || "").toLowerCase()
-        return name.includes(keyword) && (!status || caseStatus === status)
-    })
-    
-    currentPage = 1
-    renderCases()
-}
+    // =====================
+    // 🔥 FILTER
+    // =====================
+    document.getElementById("search").addEventListener("input", filterData)
+    document.getElementById("filter-status").addEventListener("change", filterData)
 
-// =====================
-// 🔥 CREATE CASE
-// =====================
-function createCase() {
-    const btn = document.getElementById("submitCaseBtn")
-    const categorySelect = document.getElementById("category_select").value
-    const studentId = document.getElementById("student_id").value
-    const categoryName = categorySelect === "custom" 
-        ? document.getElementById("category_name").value.trim()
-        : categorySelect
-    
-    if (!studentId) {
-        alert("⚠️ Pilih siswa terlebih dahulu")
-        return
+    function filterData() {
+        const keyword = document.getElementById("search").value.toLowerCase().trim()
+        const status = document.getElementById("filter-status").value.toLowerCase().trim()
+
+        filteredData = rawData.filter(c => {
+            const name = (c.student_name || "").toLowerCase()
+            const caseStatus = (c.status || "").toLowerCase()
+            return name.includes(keyword) && (!status || caseStatus === status)
+        })
+
+        currentPage = 1
+        renderCases()
     }
-    if (!categoryName) {
-        alert("⚠️ Pilih atau buat kategori terlebih dahulu")
-        return
+
+    // =====================
+    // 🔥 CREATE CASE
+    // =====================
+    function createCase() {
+        const btn = document.getElementById("submitCaseBtn")
+        const categorySelect = document.getElementById("category_select").value
+        const studentId = document.getElementById("student_id").value
+        const categoryName = categorySelect === "custom"
+            ? document.getElementById("category_name").value.trim()
+            : categorySelect
+
+        if (!studentId) {
+            return Swal.fire('Peringatan', 'Pilih siswa terlebih dahulu', 'warning')
+        }
+        if (!categoryName) {
+            return Swal.fire('Peringatan', 'Pilih atau buat kategori terlebih dahulu', 'warning')
+        }
+
+        const points = parseInt(document.getElementById("points").value)
+        if (isNaN(points) || points <= 0) {
+            return Swal.fire('Peringatan', 'Poin harus diisi dengan nilai yang valid', 'warning')
+        }
+
+        const originalText = btn.innerHTML
+        btn.disabled = true
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Menyimpan...'
+
+        const data = {
+            student_id: studentId,
+            category_name: categoryName,
+            description: document.getElementById("description").value,
+            points: points
+        }
+
+        fetch("/cases/", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        })
+            .then(res => res.json())
+            .then(() => {
+                const modal = bootstrap.Modal.getInstance(document.getElementById('modalAdd'))
+                if (modal) modal.hide()
+
+                document.getElementById("student_id").value = ""
+                document.getElementById("category_select").value = ""
+                document.getElementById("category_name").value = ""
+                document.getElementById("description").value = ""
+                document.getElementById("points").value = ""
+                document.getElementById("custom-category-box").classList.add("d-none")
+
+                loadCases()
+                Swal.fire({ icon: 'success', title: 'Berhasil', text: 'Kasus berhasil ditambahkan', timer: 1500, showConfirmButton: false })
+            })
+            .catch(() => Swal.fire('Error', 'Gagal menyimpan kasus', 'error'))
+            .finally(() => {
+                btn.disabled = false
+                btn.innerHTML = originalText
+            })
     }
-    
-    const points = parseInt(document.getElementById("points").value)
-    if (isNaN(points) || points <= 0) {
-        alert("⚠️ Poin harus diisi dengan nilai yang valid")
-        return
+
+    // ======================
+    // 🔥 GENERATE SURAT
+    // ======================
+    async function generateLetter(caseId) {
+        const result = await Swal.fire({
+            title: 'Generate Surat?',
+            text: "Generate surat panggilan untuk kasus ini?",
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'Ya, Generate!',
+            cancelButtonText: 'Batal',
+            confirmButtonColor: '#4f46e5',
+            cancelButtonColor: '#ef4444'
+        });
+        if (!result.isConfirmed) return;
+
+        fetch(`/documents/generate-letter/${caseId}`, { method: "POST" })
+            .then(res => res.json())
+            .then(res => {
+                if (res.error) {
+                    Swal.fire('Gagal', res.error, 'error')
+                } else {
+                    Swal.fire({ icon: 'success', title: 'Berhasil', text: res.message || "Surat berhasil digenerate", timer: 1500, showConfirmButton: false })
+                }
+            })
+            .catch(() => Swal.fire('Error', 'Gagal generate surat', 'error'))
     }
-    
-    const originalText = btn.innerHTML
-    btn.disabled = true
-    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Menyimpan...'
-    
-    const data = {
-        student_id: studentId,
-        category_name: categoryName,
-        description: document.getElementById("description").value,
-        points: points
+
+    // ======================
+    // 🔥 VIEW DOCUMENT
+    // ======================
+    function viewDocuments(caseId) {
+        window.location.href = `/documents/page?case_id=${caseId}`
     }
-    
-    fetch("/cases/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data)
-    })
-    .then(res => res.json())
-    .then(() => {
-        const modal = bootstrap.Modal.getInstance(document.getElementById('modalAdd'))
-        if (modal) modal.hide()
-        
-        document.getElementById("student_id").value = ""
-        document.getElementById("category_select").value = ""
-        document.getElementById("category_name").value = ""
-        document.getElementById("description").value = ""
-        document.getElementById("points").value = ""
-        document.getElementById("custom-category-box").classList.add("d-none")
-        
+
+    // =====================
+    // INIT
+    // =====================
+    document.addEventListener("DOMContentLoaded", () => {
+        loadStudents()
+        loadCategories()
         loadCases()
-        alert("✅ Kasus berhasil ditambahkan")
     })
-    .catch(() => alert("❌ Gagal menyimpan kasus"))
-    .finally(() => {
-        btn.disabled = false
-        btn.innerHTML = originalText
-    })
-}
-
-// ======================
-// 🔥 GENERATE SURAT
-// ======================
-function generateLetter(caseId) {
-    if (!confirm("📄 Generate surat panggilan untuk kasus ini?")) return;
-    fetch(`/documents/generate-letter/${caseId}`, { method: "POST" })
-        .then(res => res.json())
-        .then(res => alert(res.message || res.error || "Surat berhasil digenerate"))
-        .catch(() => alert("❌ Gagal generate surat"))
-}
-
-// ======================
-// 🔥 VIEW DOCUMENT
-// ======================
-function viewDocuments(caseId) {
-    window.location.href = `/documents/page?case_id=${caseId}`
-}
-
-// =====================
-// INIT
-// =====================
-document.addEventListener("DOMContentLoaded", () => {
-    loadStudents()
-    loadCategories()
-    loadCases()
-})
 </script>
 {% endblock %}

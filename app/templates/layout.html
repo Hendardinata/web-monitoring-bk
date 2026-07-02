@@ -23,6 +23,9 @@
   <!-- Argon JS -->
   <script src="{{ url_for('static', filename='js/argon-dashboard.min.js') }}"></script>
 
+  <!-- Page Specific Scripts -->
+  {% block scripts %}{% endblock %}
+
 </body>
 
 </html>

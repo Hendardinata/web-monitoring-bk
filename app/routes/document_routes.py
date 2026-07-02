@@ -21,6 +21,7 @@ document_bp = Blueprint("document", __name__)
 # ======================
 @document_bp.route("/documents/page")
 @login_required
+@permission_required('documents')
 def page():
     return render_template("documents/index.html")
 
@@ -30,11 +31,13 @@ def page():
 # ======================
 @document_bp.route("/documents/management")
 @login_required
+@permission_required('documents')
 def management_page():
     return render_template("documents/management.html")
 
 @document_bp.route("/documents/management-data", methods=["GET"])
 @login_required
+@permission_required('documents')
 def get_management_data_route():
     from app.services.document_service import get_management_data
     return jsonify(get_management_data())
@@ -114,6 +117,7 @@ def delete_document_route(doc_id):
 # ======================
 @document_bp.route("/documents", methods=["GET"])
 @login_required
+@permission_required('documents')
 def list_documents():
     return jsonify(get_documents())
 
@@ -123,6 +127,7 @@ def list_documents():
 # ======================
 @document_bp.route("/documents/case/<case_id>", methods=["GET"])
 @login_required
+@permission_required('documents')
 def get_by_case(case_id):
     from app.services.document_service import _serialize
     db = get_db()
@@ -142,6 +147,7 @@ def get_by_case(case_id):
 # ======================
 @document_bp.route("/documents/counseling/<cid>", methods=["GET"])
 @login_required
+@permission_required('documents')
 def get_by_counseling(cid):
     from app.services.document_service import _serialize
     db = get_db()
@@ -161,6 +167,7 @@ def get_by_counseling(cid):
 # ======================
 @document_bp.route("/documents/download/<doc_id>", methods=["GET"])
 @login_required
+@permission_required('documents')
 def download_document(doc_id):
     db = get_db()
 
@@ -220,6 +227,7 @@ def confirm_document_route(doc_id):
 
 @document_bp.route("/documents/overdue", methods=["GET"])
 @login_required
+@permission_required('documents')
 def get_overdue_route():
     result = get_overdue_documents()
     return jsonify(result)

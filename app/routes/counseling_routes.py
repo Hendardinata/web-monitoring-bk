@@ -8,11 +8,13 @@ counseling_bp = Blueprint("counseling", __name__, url_prefix="/counseling")
 
 @counseling_bp.route("/page")
 @login_required
+@permission_required('counseling')
 def page():
     return render_template("counseling/index.html")
 
 @counseling_bp.route("/", methods=["GET"])
 @login_required
+@permission_required('counseling')
 def get_all():
     return jsonify(get_counseling(current_user))
 

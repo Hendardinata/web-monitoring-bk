@@ -881,7 +881,7 @@ async function init() {
         
     } catch (err) {
         console.error(err)
-        alert("Gagal memuat data siswa")
+        Swal.fire('Error', 'Gagal memuat data siswa', 'error')
     }
 }
 
@@ -974,7 +974,14 @@ function renderChart(labels, values, events) {
 // 🔥 ACTIONS LOGIC
 // =====================
 async function sendEmailNotification() {
-    if(!confirm("Kirim notifikasi email ke orang tua/wali siswa sekarang?")) return;
+    const result = await Swal.fire({
+        title: 'Kirim Email?',
+        text: "Kirim notifikasi email ke orang tua/wali siswa sekarang?",
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Ya, Kirim!'
+    });
+    if (!result.isConfirmed) return;
     
     try {
         const res = await fetch(`/send-email/${studentId}`, {
@@ -982,21 +989,19 @@ async function sendEmailNotification() {
         })
         const data = await res.json()
         if(res.ok) {
-            alert("Email berhasil dikirim!")
-            location.reload()
+            Swal.fire({icon: 'success', title: 'Berhasil', text: "Email berhasil dikirim!", timer: 1500, showConfirmButton: false}).then(() => location.reload())
         } else {
-            alert(data.error || "Gagal mengirim email")
+            Swal.fire('Gagal', data.error || "Gagal mengirim email", 'error')
         }
     } catch (e) {
-        alert("Terjadi kesalahan jaringan")
+        Swal.fire('Error', "Terjadi kesalahan jaringan", 'error')
     }
 }
 
 async function generateDocument() {
     const caseId = document.getElementById("select-case-for-doc").value
     if (!caseId) {
-        alert("Silakan pilih kasus terlebih dahulu")
-        return
+        return Swal.fire('Peringatan', 'Silakan pilih kasus terlebih dahulu', 'warning')
     }
 
     try {
@@ -1006,25 +1011,29 @@ async function generateDocument() {
         const data = await res.json()
         
         if (res.ok) {
-            alert(data.message || "Surat berhasil dibuat")
-            
-            // Close modal
-            const modalEl = document.getElementById('generateDocModal');
-            const modal = bootstrap.Modal.getInstance(modalEl);
-            if(modal) modal.hide();
-            
-            // Reload page to see the new document
-            location.reload()
+            Swal.fire({icon: 'success', title: 'Berhasil', text: data.message || "Surat berhasil dibuat", timer: 1500, showConfirmButton: false}).then(() => {
+                const modalEl = document.getElementById('generateDocModal');
+                const modal = bootstrap.Modal.getInstance(modalEl);
+                if(modal) modal.hide();
+                location.reload();
+            });
         } else {
-            alert(data.error || data.message || "Gagal membuat surat")
+            Swal.fire('Gagal', data.error || data.message || "Gagal membuat surat", 'error')
         }
     } catch (e) {
-        alert("Terjadi kesalahan jaringan")
+        Swal.fire('Error', 'Terjadi kesalahan jaringan', 'error')
     }
 }
 
 async function confirmDocument(docId) {
-    if(!confirm("Apakah Anda yakin orang tua/wali sudah hadir dan menindaklanjuti surat ini?")) return;
+    const result = await Swal.fire({
+        title: 'Konfirmasi Kehadiran?',
+        text: "Apakah Anda yakin orang tua/wali sudah hadir dan menindaklanjuti surat ini?",
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Ya, Konfirmasi!'
+    });
+    if (!result.isConfirmed) return;
     
     try {
         const res = await fetch(`/documents/confirm/${docId}`, {
@@ -1033,13 +1042,12 @@ async function confirmDocument(docId) {
         const data = await res.json()
         
         if (res.ok) {
-            alert(data.message || "Dokumen berhasil dikonfirmasi")
-            location.reload()
+            Swal.fire({icon: 'success', title: 'Berhasil', text: data.message || "Dokumen berhasil dikonfirmasi", timer: 1500, showConfirmButton: false}).then(() => location.reload())
         } else {
-            alert(data.error || "Gagal mengonfirmasi dokumen")
+            Swal.fire('Gagal', data.error || "Gagal mengonfirmasi dokumen", 'error')
         }
     } catch (e) {
-        alert("Terjadi kesalahan jaringan")
+        Swal.fire('Error', 'Terjadi kesalahan jaringan', 'error')
     }
 }
 

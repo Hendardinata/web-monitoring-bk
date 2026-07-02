@@ -444,6 +444,7 @@
     </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
 // ========== SEMUA FUNGSI ASLI DIJAGA ==========
 let allDocs = []
@@ -641,24 +642,32 @@ function loadDocs() {
             allDocs = data
             renderDocs(data)
         })
-        .catch(() => alert("❌ Gagal memuat dokumen"))
+        .catch(() => Swal.fire('Error', 'Gagal memuat dokumen', 'error'))
 }
 
 // ======================
 // DELETE DOCUMENT
 // ======================
-function deleteDoc(id) {
-    if (!confirm("⚠️ Yakin ingin menghapus dokumen ini? Data akan hilang permanen.")) return
+async function deleteDoc(id) {
+    const result = await Swal.fire({
+        title: 'Hapus Dokumen?',
+        text: "Yakin ingin menghapus dokumen ini? Data akan hilang permanen.",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#ef4444',
+        confirmButtonText: 'Ya, hapus!'
+    });
+    if (!result.isConfirmed) return;
     
     fetch(`/documents/delete/${id}`, {
         method: "DELETE"
     })
     .then(res => res.json())
     .then(res => {
-        alert(res.message || res.error || "Dokumen dihapus")
+        Swal.fire({icon: 'success', title: 'Berhasil', text: res.message || res.error || "Dokumen dihapus", timer: 1500, showConfirmButton: false})
         loadDocs()
     })
-    .catch(() => alert("❌ Gagal menghapus dokumen"))
+    .catch(() => Swal.fire('Error', 'Gagal menghapus dokumen', 'error'))
 }
 
 // ======================
@@ -692,16 +701,16 @@ document.getElementById("uploadForm").addEventListener("submit", function(e) {
     .then(res => res.json())
     .then(data => {
         if (data.message) {
-            alert("✅ " + data.message)
+            Swal.fire({icon: 'success', title: 'Berhasil', text: data.message, timer: 1500, showConfirmButton: false})
             this.reset()
             loadDocs()
         } else {
-            alert("❌ " + (data.error || "Upload gagal"))
+            Swal.fire('Gagal', data.error || "Upload gagal", 'error')
         }
     })
     .catch(err => {
         console.error(err)
-        alert("❌ Terjadi kesalahan saat upload")
+        Swal.fire('Error', 'Terjadi kesalahan saat upload', 'error')
     })
     .finally(() => {
         btn.disabled = false

@@ -3,6 +3,21 @@ from werkzeug.security import generate_password_hash
 from bson import ObjectId
 from datetime import datetime
 
+BUILT_IN_ROLES = ['admin', 'guru_bk', 'kepala_sekolah']
+
+MENU_PERMISSIONS = [
+    {"code": "dashboard", "label": "Dashboard"},
+    {"code": "students", "label": "Data Siswa"},
+    {"code": "cases", "label": "Kasus (Cases)"},
+    {"code": "counseling", "label": "Konseling"},
+    {"code": "documents", "label": "Dokumentasi & Surat"},
+    {"code": "categories", "label": "Kategori"},
+    {"code": "classes", "label": "Kelas"},
+    {"code": "audit", "label": "Audit Log"},
+    {"code": "users", "label": "Pengaturan Pengguna"},
+    {"code": "ml_detection", "label": "Deteksi ML"},
+]
+
 def seed_default_roles():
     db = get_db()
     default_roles = [
@@ -20,14 +35,20 @@ def seed_default_roles():
 def get_all_roles():
     seed_default_roles()
     db = get_db()
-    return list(db.roles.find().sort("name", 1))
+    roles = list(db.roles.find().sort("name", 1))
 
-def add_role(name, code, description):
+    perms_by_role = {p["role"]: p.get("menus", []) for p in db.permissions.find()}
+    for role in roles:
+        role["menus"] = perms_by_role.get(role["code"], [])
+
+    return roles
+
+def add_role(name, code, description, menus=None):
     db = get_db()
     # Check if role code exists
     if db.roles.find_one({"code": code}):
         return False, "Role dengan kode ini sudah ada"
-    
+
     role = {
         "name": name,
         "code": code,
@@ -35,7 +56,33 @@ def add_role(name, code, description):
         "created_at": datetime.utcnow()
     }
     db.roles.insert_one(role)
+
+    db.permissions.insert_one({
+        "role": code,
+        "menus": menus or []
+    })
     return True, "Role berhasil ditambahkan"
+
+def edit_role(role_id, name, description, menus):
+    db = get_db()
+    try:
+        role = db.roles.find_one({"_id": ObjectId(role_id)})
+        if not role:
+            return False, "Role tidak ditemukan"
+
+        db.roles.update_one(
+            {"_id": ObjectId(role_id)},
+            {"$set": {"name": name, "description": description}}
+        )
+
+        db.permissions.update_one(
+            {"role": role["code"]},
+            {"$set": {"menus": menus or []}},
+            upsert=True
+        )
+        return True, "Role berhasil diperbarui"
+    except Exception as e:
+        return False, str(e)
 
 def delete_role(role_id):
     db = get_db()
@@ -44,11 +91,15 @@ def delete_role(role_id):
         role = db.roles.find_one({"_id": ObjectId(role_id)})
         if not role:
             return False, "Role tidak ditemukan"
-            
+
+        if role["code"] in BUILT_IN_ROLES:
+            return False, "Role bawaan sistem tidak dapat dihapus"
+
         if db.users.find_one({"role": role["code"]}):
             return False, "Tidak dapat menghapus role karena masih digunakan oleh pengguna"
-            
+
         db.roles.delete_one({"_id": ObjectId(role_id)})
+        db.permissions.delete_one({"role": role["code"]})
         return True, "Role berhasil dihapus"
     except Exception as e:
         return False, str(e)
@@ -101,18 +152,34 @@ def delete_user(user_id):
     except Exception as e:
         return False, str(e)
 
-def edit_user(user_id, role_code, assignments):
+def edit_user(user_id, role_code, assignments, username=None, password=None):
     db = get_db()
     try:
         user = db.users.find_one({"_id": ObjectId(user_id)})
         if not user:
             return False, "Pengguna tidak ditemukan"
-            
+
+        # Prevent stripping admin role from the last remaining admin
+        if user["role"] == "admin" and role_code != "admin":
+            admin_count = db.users.count_documents({"role": "admin"})
+            if admin_count <= 1:
+                return False, "Tidak dapat mengubah role satu-satunya Admin"
+
         update_data = {
             "role": role_code,
             "assignments": assignments
         }
-        
+
+        if username:
+            username = username.strip()
+            if username != user["username"]:
+                if db.users.find_one({"username": username, "_id": {"$ne": ObjectId(user_id)}}):
+                    return False, "Username sudah digunakan"
+                update_data["username"] = username
+
+        if password:
+            update_data["password"] = generate_password_hash(password)
+
         db.users.update_one({"_id": ObjectId(user_id)}, {"$set": update_data})
         return True, "Pengguna berhasil diperbarui"
     except Exception as e:

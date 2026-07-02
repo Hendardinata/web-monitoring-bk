@@ -13,6 +13,7 @@
     <ul class="navbar-nav">
 
       <!-- DASHBOARD -->
+      {% if current_user.has_permission('dashboard') %}
       <li class="nav-item">
         <a class="nav-link {% if request.endpoint.startswith('dashboard') %}active bg-gradient-info text-white{% endif %}" 
            href="{{ url_for('dashboard.index') }}">
@@ -24,8 +25,10 @@
           <span>Dashboard</span>
         </a>
       </li>
+      {% endif %}
 
       <!-- DATA SISWA (🔥 FIX DI SINI) -->
+      {% if current_user.has_permission('students') %}
       <li class="nav-item">
         <a class="nav-link {% if request.endpoint.startswith('student') %}active bg-gradient-info text-white{% endif %}" 
            href="{{ url_for('student.list_page') }}">
@@ -37,10 +40,11 @@
           <span>Data Siswa</span>
         </a>
       </li>
+      {% endif %}
 
       <hr class="horizontal dark mt-0">
 
-      {% if current_user.role in ['admin'] %}
+      {% if current_user.has_permission('categories') %}
       <!-- CATEGORY -->
       <li class="nav-item">
         <a class="nav-link {% if request.endpoint == 'category.page' %}active bg-gradient-info text-white{% endif %}" 
@@ -56,6 +60,7 @@
       {% endif %}
 
       <!-- COUNSELING -->
+      {% if current_user.has_permission('counseling') %}
       <li class="nav-item">
         <a class="nav-link {% if request.endpoint.startswith('counseling') %}active bg-gradient-info text-white{% endif %}" 
            href="{{ url_for('counseling.page') }}">
@@ -67,8 +72,10 @@
           <span>Counseling</span>
         </a>
       </li>
+      {% endif %}
 
       <!-- CASE -->
+      {% if current_user.has_permission('cases') %}
       <li class="nav-item">
         <a class="nav-link {% if request.endpoint and request.endpoint.startswith('case.') %}active bg-gradient-info text-white{% endif %}" 
            href="{{ url_for('case.page') }}">
@@ -80,10 +87,12 @@
           <span>Cases</span>
         </a>
       </li>
+      {% endif %}
 
       <hr class="horizontal dark mt-0">
 
       <!-- MANAJEMEN SURAT -->
+      {% if current_user.has_permission('documents') %}
       <li class="nav-item">
         <a class="nav-link {% if request.endpoint == 'document.management_page' %}active bg-gradient-info text-white{% endif %}" 
           href="{{ url_for('document.management_page') }}">
@@ -111,8 +120,9 @@
           <span>Documentation</span>
         </a>
       </li>
+      {% endif %}
       
-      {% if current_user.role in ['admin', 'kepala_sekolah'] %}
+      {% if current_user.has_permission('audit') %}
       <hr class="horizontal dark mt-0">
       
       <!-- AUDIT LOG -->
@@ -127,7 +137,7 @@
       </li>
       {% endif %}
 
-      {% if current_user.role == 'admin' %}
+      {% if current_user.has_permission('users') %}
       <!-- PENGGUNA & ROLE -->
       <li class="nav-item">
         <a class="nav-link {% if request.endpoint and request.endpoint.startswith('user.') %}active bg-gradient-info text-white{% endif %}" 

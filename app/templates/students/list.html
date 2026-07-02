@@ -30,7 +30,7 @@
         background: var(--glass-white);
         backdrop-filter: blur(0px);
         border-radius: 32px;
-        border: 1px solid rgba(255,255,255,0.5);
+        border: 1px solid rgba(255, 255, 255, 0.5);
         box-shadow: var(--card-shadow);
         transition: var(--transition-smooth);
         overflow: hidden;
@@ -56,7 +56,7 @@
         right: -10%;
         width: 300px;
         height: 300px;
-        background: rgba(255,255,255,0.1);
+        background: rgba(255, 255, 255, 0.1);
         border-radius: 50%;
         pointer-events: none;
     }
@@ -68,7 +68,7 @@
         left: -5%;
         width: 200px;
         height: 200px;
-        background: rgba(255,255,255,0.08);
+        background: rgba(255, 255, 255, 0.08);
         border-radius: 50%;
         pointer-events: none;
     }
@@ -83,19 +83,19 @@
         font-weight: 700;
         font-size: 0.9rem;
         transition: var(--transition-smooth);
-        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     }
 
     .btn-premium-primary:hover {
         transform: translateY(-3px);
-        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
         background: white;
         color: #4338ca;
     }
 
     /* Stats Badge */
     .stats-badge {
-        background: rgba(255,255,255,0.2);
+        background: rgba(255, 255, 255, 0.2);
         backdrop-filter: blur(10px);
         border-radius: 40px;
         padding: 0.3rem 1rem;
@@ -108,7 +108,7 @@
     .icon-circle {
         width: 48px;
         height: 48px;
-        background: linear-gradient(135deg, rgba(79,70,229,0.1) 0%, rgba(124,58,237,0.1) 100%);
+        background: linear-gradient(135deg, rgba(79, 70, 229, 0.1) 0%, rgba(124, 58, 237, 0.1) 100%);
         border-radius: 24px;
         display: flex;
         align-items: center;
@@ -127,12 +127,12 @@
         background: white;
         border-radius: 24px;
         transition: var(--transition-smooth);
-        box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
     }
 
     .table-premium tbody tr:hover {
         transform: translateY(-3px);
-        box-shadow: 0 20px 28px -12px rgba(79,70,229,0.15);
+        box-shadow: 0 20px 28px -12px rgba(79, 70, 229, 0.15);
         background: #ffffff;
     }
 
@@ -166,7 +166,7 @@
         color: white;
         font-weight: 700;
         font-size: 1.1rem;
-        box-shadow: 0 8px 14px -6px rgba(79,70,229,0.3);
+        box-shadow: 0 8px 14px -6px rgba(79, 70, 229, 0.3);
         transition: var(--transition-smooth);
     }
 
@@ -191,6 +191,7 @@
         font-weight: 600;
         font-size: 0.75rem;
     }
+
     .badge-perhatian-premium {
         background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
         color: #92400e;
@@ -199,6 +200,7 @@
         font-weight: 600;
         font-size: 0.75rem;
     }
+
     .badge-risiko-premium {
         background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
         color: #991b1b;
@@ -208,6 +210,7 @@
         font-size: 0.75rem;
         animation: pulse 1.5s ease-in-out infinite;
     }
+
     .badge-kasus-khusus-premium {
         background: #ECEFF1;
         color: #455A64;
@@ -217,13 +220,16 @@
         font-weight: 600;
         font-size: 0.75rem;
     }
-    
+
     /* Pulse animation untuk badge risiko tinggi */
     @keyframes pulse {
-        0%, 100% {
+
+        0%,
+        100% {
             opacity: 1;
             transform: scale(1);
         }
+
         50% {
             opacity: 0.85;
             transform: scale(1.02);
@@ -246,52 +252,56 @@
         border: none;
         white-space: nowrap;
     }
-    
+
     .btn-action-premium i {
         font-size: 0.7rem;
     }
-    
+
     /* Detail Button */
     .btn-detail-premium {
         background: white;
         border: 1px solid #e2e8f0;
         color: #1e293b;
     }
+
     .btn-detail-premium:hover {
         background: #f8fafc;
         border-color: #4f46e5;
         transform: scale(0.96);
         color: #4f46e5;
     }
-    
+
     /* Email Button */
     .btn-email-premium {
         background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
         border: 1px solid #fde68a;
         color: #b45309;
     }
+
     .btn-email-premium:hover {
         background: #ffedd5;
         transform: scale(0.96);
     }
-    
+
     /* Edit Button */
     .btn-edit-premium {
         background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
         border: 1px solid #bfdbfe;
         color: #1d4ed8;
     }
+
     .btn-edit-premium:hover {
         background: #dbeafe;
         transform: scale(0.96);
     }
-    
+
     /* Delete Button */
     .btn-delete-premium {
         background: linear-gradient(135deg, #fef2f2 0%, #fee2e2 100%);
         border: 1px solid #fecaca;
         color: #b91c1c;
     }
+
     .btn-delete-premium:hover {
         background: #fee2e2;
         transform: scale(0.96);
@@ -307,9 +317,10 @@
         font-size: 0.85rem;
         width: 280px;
     }
+
     .search-premium:focus {
         border-color: #4f46e5;
-        box-shadow: 0 0 0 4px rgba(79,70,229,0.1);
+        box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
         outline: none;
     }
 
@@ -317,7 +328,7 @@
     .modal-premium .modal-content {
         border-radius: 40px;
         border: none;
-        box-shadow: 0 40px 60px -20px rgba(0,0,0,0.3);
+        box-shadow: 0 40px 60px -20px rgba(0, 0, 0, 0.3);
     }
 
     .input-premium {
@@ -328,9 +339,10 @@
         font-size: 0.9rem;
         width: 100%;
     }
+
     .input-premium:focus {
         border-color: #4f46e5;
-        box-shadow: 0 0 0 4px rgba(79,70,229,0.1);
+        box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
         outline: none;
     }
 
@@ -348,6 +360,7 @@
             opacity: 0;
             transform: translateY(20px);
         }
+
         to {
             opacity: 1;
             transform: translateY(0);
@@ -357,7 +370,7 @@
     .fade-in-up {
         animation: fadeInUp 0.5s ease-out;
     }
-    
+
     /* Toast Notification */
     .toast-notification {
         position: fixed;
@@ -367,22 +380,23 @@
         min-width: 320px;
         background: white;
         border-radius: 20px;
-        box-shadow: 0 20px 35px -12px rgba(0,0,0,0.2);
+        box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.2);
         animation: slideInRight 0.4s ease-out;
         border-left: 4px solid #ef4444;
     }
-    
+
     @keyframes slideInRight {
         from {
             transform: translateX(100%);
             opacity: 0;
         }
+
         to {
             transform: translateX(0);
             opacity: 1;
         }
     }
-    
+
     /* Floating Bell Icon */
     .bell-floating {
         position: fixed;
@@ -398,16 +412,16 @@
         color: rgb(254, 254, 254);
         font-size: 1.5rem;
         cursor: pointer;
-        box-shadow: 0 8px 20px rgba(239,68,68,0.4);
+        box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
         transition: var(--transition-smooth);
         z-index: 1000;
         animation: bellShake 0.5s ease-in-out;
     }
-    
+
     .bell-floating:hover {
         transform: scale(1.1);
     }
-    
+
     .bell-floating .badge-count {
         position: absolute;
         top: -5px;
@@ -419,27 +433,57 @@
         font-size: 0.7rem;
         font-weight: bold;
     }
-    
+
     @keyframes bellShake {
-        0%, 100% { transform: rotate(0deg); }
-        25% { transform: rotate(10deg); }
-        75% { transform: rotate(-10deg); }
+
+        0%,
+        100% {
+            transform: rotate(0deg);
+        }
+
+        25% {
+            transform: rotate(10deg);
+        }
+
+        75% {
+            transform: rotate(-10deg);
+        }
     }
-    
+
     @keyframes ring {
-        0% { transform: rotate(0deg); }
-        10% { transform: rotate(15deg); }
-        20% { transform: rotate(-10deg); }
-        30% { transform: rotate(5deg); }
-        40% { transform: rotate(-5deg); }
-        50% { transform: rotate(0deg); }
-        100% { transform: rotate(0deg); }
+        0% {
+            transform: rotate(0deg);
+        }
+
+        10% {
+            transform: rotate(15deg);
+        }
+
+        20% {
+            transform: rotate(-10deg);
+        }
+
+        30% {
+            transform: rotate(5deg);
+        }
+
+        40% {
+            transform: rotate(-5deg);
+        }
+
+        50% {
+            transform: rotate(0deg);
+        }
+
+        100% {
+            transform: rotate(0deg);
+        }
     }
-    
+
     .bell-ring {
         animation: ring 0.8s ease-in-out;
     }
-    
+
     /* Responsive */
     @media (max-width: 1200px) {
         .btn-action-premium {
@@ -454,22 +498,25 @@
         width: 350px;
         height: 52px;
     }
+
     .search-box-premium input {
         width: 100%;
         height: 100%;
         border-radius: 16px;
         border: 1px solid rgba(0, 0, 0, 0.08);
         background: #ffffff;
-        padding: 0 40px; 
+        padding: 0 40px;
         box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02);
         transition: var(--transition-smooth);
         font-size: 0.9rem;
     }
+
     .search-box-premium input:focus {
         border-color: var(--primary);
         box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
         outline: none;
     }
+
     .search-box-premium .search-icon {
         position: absolute;
         left: 14px;
@@ -477,6 +524,7 @@
         transform: translateY(-50%);
         color: #94a3b8;
     }
+
     .search-box-premium .clear-btn {
         position: absolute;
         right: 14px;
@@ -490,10 +538,11 @@
         padding: 0;
         font-size: 1.1rem;
     }
+
     .search-box-premium .clear-btn:hover {
         color: var(--danger);
     }
-    
+
     /* Filter Select Premium */
     .filter-select-premium {
         height: 52px;
@@ -513,10 +562,50 @@
         background-position: right 12px center;
         padding-right: 32px;
     }
+
     .filter-select-premium:focus {
         border-color: var(--primary);
         box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.15);
         outline: none;
+    }
+
+    /* ===== PAGINATION PREMIUM ===== */
+    .pagination-premium .page-item .page-link {
+        border: none;
+        border-radius: 40px;
+        padding: 0.4rem 0.8rem;
+        font-weight: 600;
+        font-size: 0.8rem;
+        color: #64748b;
+        background: transparent;
+        transition: var(--transition-smooth);
+        min-width: 36px;
+        text-align: center;
+    }
+
+    .pagination-premium .page-item .page-link:hover {
+        background: #eef2ff;
+        color: #4f46e5;
+    }
+
+    .pagination-premium .page-item.active .page-link {
+        background: var(--gradient-primary);
+        color: white;
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    .pagination-premium .page-item.active .page-link:hover {
+        background: var(--gradient-primary);
+        color: white;
+    }
+
+    .pagination-premium .page-item.disabled .page-link {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+
+    .pagination-premium .page-item .page-link i {
+        font-size: 0.7rem;
     }
 </style>
 
@@ -587,14 +676,15 @@
             </div>
 
             <!-- Row 2: Filters & Sort (Grouped in a subtle box) -->
-            <div class="d-flex flex-column flex-xl-row justify-content-between align-items-xl-center gap-3 p-3 rounded-4" style="background: rgba(241, 245, 249, 0.6); border: 1px solid rgba(226, 232, 240, 0.8);">
+            <div class="d-flex flex-column flex-xl-row justify-content-between align-items-xl-center gap-3 p-3 rounded-4"
+                style="background: rgba(241, 245, 249, 0.6); border: 1px solid rgba(226, 232, 240, 0.8);">
                 <div class="d-flex flex-wrap align-items-center gap-2">
                     <span class="text-muted small fw-semibold me-2"><i class="fas fa-filter me-1"></i> Filter:</span>
-                    
+
                     <select id="filter-class" class="filter-select-premium" style="height: 44px; min-width: 150px;">
                         <option value="all">Semua Kelas</option>
                     </select>
-                    
+
                     <select id="filter-risk" class="filter-select-premium" style="height: 44px; min-width: 160px;">
                         <option value="all">Semua Status</option>
                         <option value="Aman">Aman</option>
@@ -602,7 +692,7 @@
                         <option value="Risiko Tinggi">Risiko Tinggi</option>
                         <option value="Kasus Khusus">Kasus Khusus</option>
                     </select>
-                    
+
                     <select id="filter-points" class="filter-select-premium" style="height: 44px; min-width: 140px;">
                         <option value="all">Semua Poin</option>
                         <option value="0-20">0-20</option>
@@ -611,10 +701,12 @@
                         <option value=">100">&gt;100</option>
                     </select>
                 </div>
-                
+
                 <div class="d-flex align-items-center gap-2 mt-2 mt-xl-0">
-                    <span class="text-muted small fw-semibold me-1"><i class="fas fa-sort-amount-down me-1"></i> Urutkan:</span>
-                    <select id="sort-select" class="filter-select-premium" style="height: 44px; border-radius: 12px; min-width: 220px;">
+                    <span class="text-muted small fw-semibold me-1"><i class="fas fa-sort-amount-down me-1"></i>
+                        Urutkan:</span>
+                    <select id="sort-select" class="filter-select-premium"
+                        style="height: 44px; border-radius: 12px; min-width: 220px;">
                         <option value="name_asc">Nama A-Z</option>
                         <option value="name_desc">Nama Z-A</option>
                         <option value="points_desc">Poin Tertinggi</option>
@@ -673,12 +765,15 @@
             <div class="modal-body px-4 pb-3">
                 <div class="row g-3">
                     <div class="col-12">
-                        <label class="form-label fw-semibold small text-secondary">NIS <span class="text-danger">*</span></label>
+                        <label class="form-label fw-semibold small text-secondary">NIS <span
+                                class="text-danger">*</span></label>
                         <input type="text" id="nis" class="form-control input-premium" placeholder="Nomor Induk Siswa">
                     </div>
                     <div class="col-12">
-                        <label class="form-label fw-semibold small text-secondary">Nama Lengkap <span class="text-danger">*</span></label>
-                        <input type="text" id="name" class="form-control input-premium" placeholder="Contoh: Muhammad Rizky">
+                        <label class="form-label fw-semibold small text-secondary">Nama Lengkap <span
+                                class="text-danger">*</span></label>
+                        <input type="text" id="name" class="form-control input-premium"
+                            placeholder="Contoh: Muhammad Rizky">
                     </div>
                     <div class="col-md-6">
                         <label class="form-label fw-semibold small text-secondary">Kelas</label>
@@ -691,15 +786,18 @@
                     </div>
                     <div class="col-md-6">
                         <label class="form-label fw-semibold small text-secondary">Email Siswa</label>
-                        <input type="email" id="email" class="form-control input-premium" placeholder="siswa@sekolah.sch.id">
+                        <input type="email" id="email" class="form-control input-premium"
+                            placeholder="siswa@sekolah.sch.id">
                     </div>
                     <div class="col-md-6">
                         <label class="form-label fw-semibold small text-secondary">Email Orang Tua</label>
-                        <input type="email" id="parent_email" class="form-control input-premium" placeholder="ortu@example.com">
+                        <input type="email" id="parent_email" class="form-control input-premium"
+                            placeholder="ortu@example.com">
                     </div>
                     <div class="col-md-6">
                         <label class="form-label fw-semibold small text-secondary">Kontak Orang Tua</label>
-                        <input type="text" id="parent_contact" class="form-control input-premium" placeholder="0812-3456-7890">
+                        <input type="text" id="parent_contact" class="form-control input-premium"
+                            placeholder="0812-3456-7890">
                     </div>
                 </div>
             </div>
@@ -730,12 +828,16 @@
                 <input type="hidden" id="edit_student_id">
                 <div class="row g-3">
                     <div class="col-12">
-                        <label class="form-label fw-semibold small text-secondary">NIS <span class="text-danger">*</span></label>
-                        <input type="text" id="edit_nis" class="form-control input-premium" placeholder="Nomor Induk Siswa">
+                        <label class="form-label fw-semibold small text-secondary">NIS <span
+                                class="text-danger">*</span></label>
+                        <input type="text" id="edit_nis" class="form-control input-premium"
+                            placeholder="Nomor Induk Siswa">
                     </div>
                     <div class="col-12">
-                        <label class="form-label fw-semibold small text-secondary">Nama Lengkap <span class="text-danger">*</span></label>
-                        <input type="text" id="edit_name" class="form-control input-premium" placeholder="Contoh: Muhammad Rizky">
+                        <label class="form-label fw-semibold small text-secondary">Nama Lengkap <span
+                                class="text-danger">*</span></label>
+                        <input type="text" id="edit_name" class="form-control input-premium"
+                            placeholder="Contoh: Muhammad Rizky">
                     </div>
                     <div class="col-md-6">
                         <label class="form-label fw-semibold small text-secondary">Kelas</label>
@@ -748,15 +850,18 @@
                     </div>
                     <div class="col-md-6">
                         <label class="form-label fw-semibold small text-secondary">Email Siswa</label>
-                        <input type="email" id="edit_email" class="form-control input-premium" placeholder="siswa@sekolah.sch.id">
+                        <input type="email" id="edit_email" class="form-control input-premium"
+                            placeholder="siswa@sekolah.sch.id">
                     </div>
                     <div class="col-md-6">
                         <label class="form-label fw-semibold small text-secondary">Email Orang Tua</label>
-                        <input type="email" id="edit_parent_email" class="form-control input-premium" placeholder="ortu@example.com">
+                        <input type="email" id="edit_parent_email" class="form-control input-premium"
+                            placeholder="ortu@example.com">
                     </div>
                     <div class="col-md-6">
                         <label class="form-label fw-semibold small text-secondary">Kontak Orang Tua</label>
-                        <input type="text" id="edit_parent_contact" class="form-control input-premium" placeholder="0812-3456-7890">
+                        <input type="text" id="edit_parent_contact" class="form-control input-premium"
+                            placeholder="0812-3456-7890">
                     </div>
                 </div>
             </div>
@@ -770,66 +875,67 @@
     </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
-// ========== NOTIFIKASI SUARA BELL ==========
-let hasNotified = false
-let highRiskStudents = []
+    // ========== NOTIFIKASI SUARA BELL ==========
+    let hasNotified = false
+    let highRiskStudents = []
 
-// Fungsi untuk memainkan suara bell
-function playNotificationSound() {
-    // Menggunakan Web Audio API untuk menghasilkan suara bell
-    try {
-        const audioContext = new (window.AudioContext || window.webkitAudioContext)()
-        
-        function playBell() {
-            const oscillator = audioContext.createOscillator()
-            const gainNode = audioContext.createGain()
-            
-            oscillator.connect(gainNode)
-            gainNode.connect(audioContext.destination)
-            
-            oscillator.type = 'sine'
-            oscillator.frequency.value = 880 // Nada A5 untuk bell sound
-            
-            gainNode.gain.value = 0.3
-            
-            oscillator.start()
-            
-            // Bell effect dengan envelope
-            gainNode.gain.exponentialRampToValueAtTime(0.00001, audioContext.currentTime + 1.5)
-            oscillator.stop(audioContext.currentTime + 1.5)
-            
-            // Tambahan harmonik untuk suara bell lebih natural
-            setTimeout(() => {
-                const osc2 = audioContext.createOscillator()
-                const gain2 = audioContext.createGain()
-                osc2.connect(gain2)
-                gain2.connect(audioContext.destination)
-                osc2.type = 'sine'
-                osc2.frequency.value = 1760 // Nada A6
-                gain2.gain.value = 0.15
-                osc2.start()
-                gain2.gain.exponentialRampToValueAtTime(0.00001, audioContext.currentTime + 1)
-                osc2.stop(audioContext.currentTime + 1)
-            }, 100)
+    // Fungsi untuk memainkan suara bell
+    function playNotificationSound() {
+        // Menggunakan Web Audio API untuk menghasilkan suara bell
+        try {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)()
+
+            function playBell() {
+                const oscillator = audioContext.createOscillator()
+                const gainNode = audioContext.createGain()
+
+                oscillator.connect(gainNode)
+                gainNode.connect(audioContext.destination)
+
+                oscillator.type = 'sine'
+                oscillator.frequency.value = 880 // Nada A5 untuk bell sound
+
+                gainNode.gain.value = 0.3
+
+                oscillator.start()
+
+                // Bell effect dengan envelope
+                gainNode.gain.exponentialRampToValueAtTime(0.00001, audioContext.currentTime + 1.5)
+                oscillator.stop(audioContext.currentTime + 1.5)
+
+                // Tambahan harmonik untuk suara bell lebih natural
+                setTimeout(() => {
+                    const osc2 = audioContext.createOscillator()
+                    const gain2 = audioContext.createGain()
+                    osc2.connect(gain2)
+                    gain2.connect(audioContext.destination)
+                    osc2.type = 'sine'
+                    osc2.frequency.value = 1760 // Nada A6
+                    gain2.gain.value = 0.15
+                    osc2.start()
+                    gain2.gain.exponentialRampToValueAtTime(0.00001, audioContext.currentTime + 1)
+                    osc2.stop(audioContext.currentTime + 1)
+                }, 100)
+            }
+
+            playBell()
+
+            // Animasi bell
+            const bell = document.getElementById('floatingBell')
+            if (bell) {
+                bell.classList.add('bell-ring')
+                setTimeout(() => bell.classList.remove('bell-ring'), 800)
+            }
+        } catch (e) {
+            console.log("Audio not supported")
         }
-        
-        playBell()
-        
-        // Animasi bell
-        const bell = document.getElementById('floatingBell')
-        if (bell) {
-            bell.classList.add('bell-ring')
-            setTimeout(() => bell.classList.remove('bell-ring'), 800)
-        }
-    } catch(e) {
-        console.log("Audio not supported")
     }
-}
 
-// Fungsi untuk menampilkan toast notification
-function showRiskToast(studentNames) {
-    const toastHtml = `
+    // Fungsi untuk menampilkan toast notification
+    function showRiskToast(studentNames) {
+        const toastHtml = `
         <div id="riskToast" class="toast-notification">
             <div style="padding: 1rem;">
                 <div style="display: flex; align-items: center; gap: 12px;">
@@ -852,113 +958,113 @@ function showRiskToast(studentNames) {
             </div>
         </div>
     `
-    
-    // Hapus toast yang sudah ada
-    const existingToast = document.getElementById('riskToast')
-    if (existingToast) existingToast.remove()
-    
-    document.body.insertAdjacentHTML('beforeend', toastHtml)
-    
-    // Auto remove setelah 8 detik
-    setTimeout(() => {
-        const toast = document.getElementById('riskToast')
-        if (toast) toast.remove()
-    }, 8000)
-}
 
-// Fungsi untuk mengecek dan memainkan notifikasi
-function checkAndNotifyRisks(students) {
-    highRiskStudents = students.filter(s => s.risk_level === "Risiko Tinggi")
-    const highRiskCount = highRiskStudents.length
-    
-    // Update statistik risiko tinggi
-    const statHighRisk = document.getElementById("stat-highRisk")
-    if (statHighRisk) statHighRisk.innerText = highRiskCount
-    
-    // Update floating bell
-    const bell = document.getElementById('floatingBell')
-    const bellCount = document.getElementById('bellCount')
-    
-    if (highRiskCount > 0) {
-        bell.style.display = 'flex'
-        bellCount.innerText = highRiskCount
-        
-        // Jika belum pernah notifikasi (halaman pertama kali dibuka)
-        if (!hasNotified) {
-            hasNotified = true
-            setTimeout(() => {
-                playNotificationSound()
-                const names = highRiskStudents.map(s => s.name)
-                showRiskToast(names)
-            }, 1000) // Delay 1 detik agar page load sempurna
+        // Hapus toast yang sudah ada
+        const existingToast = document.getElementById('riskToast')
+        if (existingToast) existingToast.remove()
+
+        document.body.insertAdjacentHTML('beforeend', toastHtml)
+
+        // Auto remove setelah 8 detik
+        setTimeout(() => {
+            const toast = document.getElementById('riskToast')
+            if (toast) toast.remove()
+        }, 8000)
+    }
+
+    // Fungsi untuk mengecek dan memainkan notifikasi
+    function checkAndNotifyRisks(students) {
+        highRiskStudents = students.filter(s => s.risk_level === "Risiko Tinggi")
+        const highRiskCount = highRiskStudents.length
+
+        // Update statistik risiko tinggi
+        const statHighRisk = document.getElementById("stat-highRisk")
+        if (statHighRisk) statHighRisk.innerText = highRiskCount
+
+        // Update floating bell
+        const bell = document.getElementById('floatingBell')
+        const bellCount = document.getElementById('bellCount')
+
+        if (highRiskCount > 0) {
+            bell.style.display = 'flex'
+            bellCount.innerText = highRiskCount
+
+            // Jika belum pernah notifikasi (halaman pertama kali dibuka)
+            if (!hasNotified) {
+                hasNotified = true
+                setTimeout(() => {
+                    playNotificationSound()
+                    const names = highRiskStudents.map(s => s.name)
+                    showRiskToast(names)
+                }, 1000) // Delay 1 detik agar page load sempurna
+            }
+        } else {
+            bell.style.display = 'none'
         }
-    } else {
-        bell.style.display = 'none'
-    }
-}
-
-// ========== SEMUA FUNGSI ASLI DIJAGA ==========
-let allStudents = []
-let filteredStudents = []
-let stuPage = 1
-const stuItemsPerPage = 10
-
-function getRiskBadgeClass(risk) {
-    if (risk === "Aman") return "badge-aman-premium"
-    if (risk === "Perhatian") return "badge-perhatian-premium"
-    if (risk === "Risiko Tinggi") return "badge-risiko-premium"
-    if (risk === "Kasus Khusus") return "badge-kasus-khusus-premium"
-    return "badge-aman-premium"
-}
-
-function getInitial(name) {
-    return name ? name.charAt(0).toUpperCase() : "?"
-}
-
-function updateStats(data) {
-    const totalSpan = document.getElementById("stat-total")
-    if (totalSpan) totalSpan.innerText = data.length
-}
-
-function renderTable(data) {
-    filteredStudents = data
-    stuPage = stuPage  // keep current page unless reset externally
-    _renderTablePage()
-}
-
-function _renderTablePage() {
-    const emptyEl = document.getElementById("empty-state")
-    const tableEl = document.getElementById("student-table")
-    emptyEl.classList.add("d-none")
-    tableEl.innerHTML = ""
-
-    updateStats(filteredStudents)
-    checkAndNotifyRisks(filteredStudents)
-
-    if (!filteredStudents || filteredStudents.length === 0) {
-        emptyEl.classList.remove("d-none")
-        renderStuPagination(0, 1)
-        return
     }
 
-    const totalPages = Math.ceil(filteredStudents.length / stuItemsPerPage)
-    if (stuPage > totalPages) stuPage = totalPages
-    if (stuPage < 1) stuPage = 1
+    // ========== SEMUA FUNGSI ASLI DIJAGA ==========
+    let allStudents = []
+    let filteredStudents = []
+    let stuPage = 1
+    const stuItemsPerPage = 10
 
-    const start = (stuPage - 1) * stuItemsPerPage
-    const paginatedData = filteredStudents.slice(start, start + stuItemsPerPage)
+    function getRiskBadgeClass(risk) {
+        if (risk === "Aman") return "badge-aman-premium"
+        if (risk === "Perhatian") return "badge-perhatian-premium"
+        if (risk === "Risiko Tinggi") return "badge-risiko-premium"
+        if (risk === "Kasus Khusus") return "badge-kasus-khusus-premium"
+        return "badge-aman-premium"
+    }
 
-    let html = ""
-    paginatedData.forEach(s => {
-        const riskLabel = s.risk_level || "Aman"
-        const riskClass = getRiskBadgeClass(riskLabel)
-        const emailButtonHtml = s.email_notification_ready 
-            ? `<button class="btn-action-premium btn-email-premium" onclick="sendEmail('${s._id}')"><i class="fas fa-envelope"></i> Email</button>` 
-            : ""
+    function getInitial(name) {
+        return name ? name.charAt(0).toUpperCase() : "?"
+    }
 
-        let actionButtonsHtml = "";
-        if (window.USER_ROLE !== 'kepala_sekolah') {
-            actionButtonsHtml = `
+    function updateStats(data) {
+        const totalSpan = document.getElementById("stat-total")
+        if (totalSpan) totalSpan.innerText = data.length
+    }
+
+    function renderTable(data) {
+        filteredStudents = data
+        stuPage = stuPage  // keep current page unless reset externally
+        _renderTablePage()
+    }
+
+    function _renderTablePage() {
+        const emptyEl = document.getElementById("empty-state")
+        const tableEl = document.getElementById("student-table")
+        emptyEl.classList.add("d-none")
+        tableEl.innerHTML = ""
+
+        updateStats(filteredStudents)
+        checkAndNotifyRisks(filteredStudents)
+
+        if (!filteredStudents || filteredStudents.length === 0) {
+            emptyEl.classList.remove("d-none")
+            renderStuPagination(0, 1)
+            return
+        }
+
+        const totalPages = Math.ceil(filteredStudents.length / stuItemsPerPage)
+        if (stuPage > totalPages) stuPage = totalPages
+        if (stuPage < 1) stuPage = 1
+
+        const start = (stuPage - 1) * stuItemsPerPage
+        const paginatedData = filteredStudents.slice(start, start + stuItemsPerPage)
+
+        let html = ""
+        paginatedData.forEach(s => {
+            const riskLabel = s.risk_level || "Aman"
+            const riskClass = getRiskBadgeClass(riskLabel)
+            const emailButtonHtml = s.email_notification_ready
+                ? `<button class="btn-action-premium btn-email-premium" onclick="sendEmail('${s._id}')"><i class="fas fa-envelope"></i> Email</button>`
+                : ""
+
+            let actionButtonsHtml = "";
+            if (window.USER_ROLE !== 'kepala_sekolah') {
+                actionButtonsHtml = `
                 <button class="btn-action-premium btn-edit-premium" onclick="openEditModal('${s._id}')">
                     <i class="fas fa-edit"></i> Edit
                 </button>
@@ -966,9 +1072,9 @@ function _renderTablePage() {
                     <i class="fas fa-trash"></i> Hapus
                 </button>
             `;
-        }
+            }
 
-        html += `
+            html += `
             <tr>
                 <td class="ps-4" style="border-radius: 24px 0 0 24px;">
                     <div class="d-flex align-items-center gap-3">
@@ -1003,21 +1109,25 @@ function _renderTablePage() {
                 </td>
             </tr>
         `
-    })
-    tableEl.innerHTML = html
+        })
+        tableEl.innerHTML = html
 
-    renderStuPagination(totalPages, stuPage)
-}
+        renderStuPagination(totalPages, stuPage)
+    }
 
-function renderStuPagination(totalPages, current) {
-    const container = document.getElementById("stu-pagination-container")
-    container.innerHTML = ""
+    // =====================
+    // 🔥 RENDER PAGINATION PREMIUM (DIPERBAIKI)
+    // =====================
+    function renderStuPagination(totalPages, current) {
+        const container = document.getElementById("stu-pagination-container")
+        container.innerHTML = ""
 
-    if (totalPages <= 1) return
+        if (totalPages <= 1) return
 
-    let html = '<ul class="pagination pagination-sm mb-0">'
+        let html = '<ul class="pagination pagination-premium mb-0">'
 
-    html += `
+        // Prev Button
+        html += `
         <li class="page-item ${current === 1 ? 'disabled' : ''}">
             <a class="page-link" href="javascript:void(0)" onclick="changeStuPage(${current - 1})">
                 <i class="fas fa-chevron-left"></i>
@@ -1025,23 +1135,34 @@ function renderStuPagination(totalPages, current) {
         </li>
     `
 
-    for (let i = 1; i <= totalPages; i++) {
-        if (totalPages > 5 && (i < current - 2 || i > current + 2)) {
-            if (i === 1 || i === totalPages) {
-                // Always show first and last
-            } else if (i === current - 3 || i === current + 3) {
+        // Page Numbers - show max 5 with ellipsis
+        let startPage = Math.max(1, current - 2)
+        let endPage = Math.min(totalPages, current + 2)
+
+        if (startPage > 1) {
+            html += `<li class="page-item"><a class="page-link" href="javascript:void(0)" onclick="changeStuPage(1)">1</a></li>`
+            if (startPage > 2) {
                 html += `<li class="page-item disabled"><span class="page-link">...</span></li>`
             }
-            if (i !== 1 && i !== totalPages) continue
         }
-        html += `
+
+        for (let i = startPage; i <= endPage; i++) {
+            html += `
             <li class="page-item ${current === i ? 'active' : ''}">
                 <a class="page-link" href="javascript:void(0)" onclick="changeStuPage(${i})">${i}</a>
             </li>
         `
-    }
+        }
 
-    html += `
+        if (endPage < totalPages) {
+            if (endPage < totalPages - 1) {
+                html += `<li class="page-item disabled"><span class="page-link">...</span></li>`
+            }
+            html += `<li class="page-item"><a class="page-link" href="javascript:void(0)" onclick="changeStuPage(${totalPages})">${totalPages}</a></li>`
+        }
+
+        // Next Button
+        html += `
         <li class="page-item ${current === totalPages ? 'disabled' : ''}">
             <a class="page-link" href="javascript:void(0)" onclick="changeStuPage(${current + 1})">
                 <i class="fas fa-chevron-right"></i>
@@ -1049,317 +1170,337 @@ function renderStuPagination(totalPages, current) {
         </li>
     `
 
-    html += '</ul>'
-    container.innerHTML = html
-}
-
-function changeStuPage(page) {
-    stuPage = page
-    _renderTablePage()
-    window.scrollTo({ top: document.getElementById('student-table').offsetTop - 150, behavior: 'smooth' })
-}
-
-function escapeHtml(str) {
-    if (!str) return ''
-    return str.replace(/[&<>]/g, function(m) {
-        if (m === '&') return '&amp;';
-        if (m === '<') return '&lt;';
-        if (m === '>') return '&gt;';
-        return m;
-    })
-}
-
-// ======================
-// FETCH DATA
-// ======================
-function loadStudents() {
-    fetch("/students/")
-        .then(res => res.json())
-        .then(data => {
-            allStudents = data
-            stuPage = 1
-            populateClassFilter(data)
-            renderTable(data)
-        })
-        .catch(err => console.error(err))
-}
-
-function populateClassFilter(data) {
-    const classFilter = document.getElementById("filter-class")
-    // Simpan pilihan yang sedang aktif (jika ada)
-    const currentValue = classFilter.value;
-    
-    classFilter.innerHTML = '<option value="all">Semua Kelas</option>'
-    
-    // Ekstrak data kelas yang unik
-    const uniqueClasses = [...new Set(data.map(s => s.class).filter(c => c && c.trim() !== ''))]
-    uniqueClasses.sort((a, b) => a.localeCompare(b, undefined, {numeric: true, sensitivity: 'base'}))
-    
-    uniqueClasses.forEach(c => {
-        const opt = document.createElement("option")
-        opt.value = c
-        opt.textContent = c
-        classFilter.appendChild(opt)
-    })
-    
-    // Kembalikan ke pilihan sebelumnya jika masih ada di list
-    if (currentValue !== "all" && uniqueClasses.includes(currentValue)) {
-        classFilter.value = currentValue;
+        html += '</ul>'
+        container.innerHTML = html
     }
-}
 
-loadStudents()
-
-// ======================
-// FILTERING & SORTING LOGIC
-// ======================
-const searchInput = document.getElementById("search-input")
-const searchClear = document.getElementById("search-clear")
-const filterClass = document.getElementById("filter-class")
-const filterRisk = document.getElementById("filter-risk")
-const filterPoints = document.getElementById("filter-points")
-const sortSelect = document.getElementById("sort-select")
-
-function applyFiltersAndSort() {
-    let result = [...allStudents]
-    
-    // 1. Search
-    const keyword = searchInput.value.toLowerCase()
-    if (keyword) {
-        result = result.filter(s => 
-            s.name.toLowerCase().includes(keyword) ||
-            (s.nis && s.nis.toLowerCase().includes(keyword))
-        )
+    function changeStuPage(page) {
+        stuPage = page
+        _renderTablePage()
+        const listEl = document.getElementById('student-table')
+        if (listEl) {
+            listEl.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }
     }
-    
-    // Toggle Clear Button
-    searchClear.style.display = keyword ? "block" : "none"
-    
-    // 2. Filter Kelas
-    const cls = filterClass.value
-    if (cls !== "all") {
-        result = result.filter(s => s.class === cls)
-    }
-    
-    // 3. Filter Status Risiko
-    const risk = filterRisk.value
-    if (risk !== "all") {
-        result = result.filter(s => {
-            const currentRisk = s.ml_insight === "Kasus Khusus" ? "Kasus Khusus" : (s.risk_level || "Aman");
-            return currentRisk === risk;
+
+    function escapeHtml(str) {
+        if (!str) return ''
+        return str.replace(/[&<>]/g, function (m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
         })
     }
-    
-    // 4. Filter Poin
-    const pts = filterPoints.value
-    if (pts !== "all") {
-        result = result.filter(s => {
-            const p = s.total_points || s.points || 0;
-            if (pts === "0-20") return p >= 0 && p <= 20;
-            if (pts === "21-50") return p >= 21 && p <= 50;
-            if (pts === "51-100") return p >= 51 && p <= 100;
-            if (pts === ">100") return p > 100;
-            return true;
+
+    // ======================
+    // FETCH DATA
+    // ======================
+    function loadStudents() {
+        fetch("/students/")
+            .then(res => res.json())
+            .then(data => {
+                allStudents = data
+                stuPage = 1
+                populateClassFilter(data)
+                renderTable(data)
+            })
+            .catch(err => console.error(err))
+    }
+
+    function populateClassFilter(data) {
+        const classFilter = document.getElementById("filter-class")
+        // Simpan pilihan yang sedang aktif (jika ada)
+        const currentValue = classFilter.value;
+
+        classFilter.innerHTML = '<option value="all">Semua Kelas</option>'
+
+        // Ekstrak data kelas yang unik
+        const uniqueClasses = [...new Set(data.map(s => s.class).filter(c => c && c.trim() !== ''))]
+        uniqueClasses.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))
+
+        uniqueClasses.forEach(c => {
+            const opt = document.createElement("option")
+            opt.value = c
+            opt.textContent = c
+            classFilter.appendChild(opt)
         })
-    }
-    
-    // 5. Sort
-    const sortVal = sortSelect.value
-    result.sort((a, b) => {
-        if (sortVal === "name_asc") {
-            return (a.name || "").localeCompare(b.name || "")
-        } else if (sortVal === "name_desc") {
-            return (b.name || "").localeCompare(a.name || "")
-        } else if (sortVal === "points_desc") {
-            return (b.total_points || b.points || 0) - (a.total_points || a.points || 0)
-        } else if (sortVal === "points_asc") {
-            return (a.total_points || a.points || 0) - (b.total_points || b.points || 0)
-        } else if (sortVal === "risk_desc") {
-            const levels = {"Aman": 0, "Perhatian": 1, "Risiko Tinggi": 2, "Kasus Khusus": 3};
-            const riskA = levels[a.ml_insight === "Kasus Khusus" ? "Kasus Khusus" : (a.risk_level || "Aman")] || 0;
-            const riskB = levels[b.ml_insight === "Kasus Khusus" ? "Kasus Khusus" : (b.risk_level || "Aman")] || 0;
-            return riskB - riskA;
-        } else if (sortVal === "newest") {
-            return allStudents.indexOf(b) - allStudents.indexOf(a)
+
+        // Kembalikan ke pilihan sebelumnya jika masih ada di list
+        if (currentValue !== "all" && uniqueClasses.includes(currentValue)) {
+            classFilter.value = currentValue;
         }
-        return 0;
-    })
-
-    stuPage = 1
-    renderTable(result)
-}
-
-// Event Listeners
-searchInput.addEventListener("keyup", applyFiltersAndSort)
-filterClass.addEventListener("change", applyFiltersAndSort)
-filterRisk.addEventListener("change", applyFiltersAndSort)
-filterPoints.addEventListener("change", applyFiltersAndSort)
-sortSelect.addEventListener("change", applyFiltersAndSort)
-
-searchClear.addEventListener("click", () => {
-    searchInput.value = ""
-    applyFiltersAndSort()
-    searchInput.focus()
-})
-
-// ======================
-// ADD STUDENT
-// ======================
-function addStudent() {
-    const btn = document.getElementById("submitBtn")
-    const nis = document.getElementById("nis").value.trim()
-    const name = document.getElementById("name").value.trim()
-    if (!nis || !name) {
-        return alert("⚠️ NIS & Nama wajib diisi")
     }
 
-    const originalText = btn.innerHTML
-    btn.disabled = true
-    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Menyimpan...'
+    loadStudents()
 
-    const data = {
-        nis: nis,
-        name: name,
-        class: document.getElementById("class").value,
-        email: document.getElementById("email").value,
-        parent_email: document.getElementById("parent_email").value,
-        parent_contact: document.getElementById("parent_contact").value
-    }
+    // ======================
+    // FILTERING & SORTING LOGIC
+    // ======================
+    const searchInput = document.getElementById("search-input")
+    const searchClear = document.getElementById("search-clear")
+    const filterClass = document.getElementById("filter-class")
+    const filterRisk = document.getElementById("filter-risk")
+    const filterPoints = document.getElementById("filter-points")
+    const sortSelect = document.getElementById("sort-select")
 
-    fetch("/students/", {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify(data)
-    })
-    .then(res => res.json())
-    .then(res => {
-        if (res.message) {
-            const modalEl = document.getElementById('modalAddStudent')
-            const modal = bootstrap.Modal.getInstance(modalEl)
-            if (modal) modal.hide()
-            document.querySelectorAll("#modalAddStudent input").forEach(i => i.value = "")
-            loadStudents()
-            alert("✅ Siswa berhasil ditambahkan")
-        } else {
-            alert(res.error || "Gagal simpan")
+    function applyFiltersAndSort() {
+        let result = [...allStudents]
+
+        // 1. Search
+        const keyword = searchInput.value.toLowerCase()
+        if (keyword) {
+            result = result.filter(s =>
+                s.name.toLowerCase().includes(keyword) ||
+                (s.nis && s.nis.toLowerCase().includes(keyword))
+            )
         }
-    })
-    .catch(() => alert("❌ Server error"))
-    .finally(() => {
-        btn.disabled = false
-        btn.innerHTML = originalText
-    })
-}
 
-// ======================
-// OPEN EDIT MODAL
-// ======================
-function openEditModal(studentId) {
-    const student = allStudents.find(s => s._id === studentId)
-    if (!student) {
-        alert("Data siswa tidak ditemukan")
-        return
-    }
-    
-    document.getElementById("edit_student_id").value = student._id
-    document.getElementById("edit_nis").value = student.nis || ''
-    document.getElementById("edit_name").value = student.name || ''
-    document.getElementById("edit_class").value = student.class || ''
-    document.getElementById("edit_email").value = student.email || ''
-    document.getElementById("edit_parent_email").value = student.parent_email || ''
-    document.getElementById("edit_parent_contact").value = student.parent_contact || ''
-    
-    const modalEl = document.getElementById('modalEditStudent')
-    const modal = new bootstrap.Modal(modalEl)
-    modal.show()
-}
+        // Toggle Clear Button
+        searchClear.style.display = keyword ? "block" : "none"
 
-// ======================
-// UPDATE STUDENT
-// ======================
-function updateStudent() {
-    const btn = document.getElementById("updateBtn")
-    const studentId = document.getElementById("edit_student_id").value
-    const nis = document.getElementById("edit_nis").value.trim()
-    const name = document.getElementById("edit_name").value.trim()
-    
-    if (!nis || !name) {
-        return alert("⚠️ NIS & Nama wajib diisi")
-    }
-    
-    const originalText = btn.innerHTML
-    btn.disabled = true
-    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Mengupdate...'
-    
-    const data = {
-        nis: nis,
-        name: name,
-        class: document.getElementById("edit_class").value,
-        email: document.getElementById("edit_email").value,
-        parent_email: document.getElementById("edit_parent_email").value,
-        parent_contact: document.getElementById("edit_parent_contact").value
-    }
-    
-    fetch(`/students/${studentId}`, {
-        method: "PUT",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify(data)
-    })
-    .then(res => res.json())
-    .then(res => {
-        if (res.message) {
-            const modalEl = document.getElementById('modalEditStudent')
-            const modal = bootstrap.Modal.getInstance(modalEl)
-            if (modal) modal.hide()
-            loadStudents()
-            alert("✅ Data siswa berhasil diupdate")
-        } else {
-            alert(res.error || "Gagal update data")
+        // 2. Filter Kelas
+        const cls = filterClass.value
+        if (cls !== "all") {
+            result = result.filter(s => s.class === cls)
         }
-    })
-    .catch(() => alert("❌ Server error"))
-    .finally(() => {
-        btn.disabled = false
-        btn.innerHTML = originalText
-    })
-}
 
-// ======================
-// SEND EMAIL
-// ======================
-function sendEmail(studentId) {
-    if (!confirm("📧 Kirim email peringatan ke siswa & orang tua?")) return;
-    fetch(`/send-email/${studentId}`, {
-        method: "POST"
-    })
-    .then(res => res.json())
-    .then(data => {
-        alert(data.message || data.error || "Email terkirim")
-        loadStudents()
-    })
-    .catch(err => {
-        console.error(err)
-        alert("❌ Terjadi kesalahan")
-    })
-}
+        // 3. Filter Status Risiko
+        const risk = filterRisk.value
+        if (risk !== "all") {
+            result = result.filter(s => {
+                const currentRisk = s.ml_insight === "Kasus Khusus" ? "Kasus Khusus" : (s.risk_level || "Aman");
+                return currentRisk === risk;
+            })
+        }
 
-// ======================
-// DELETE STUDENT
-// ======================
-function deleteStudent(studentId, studentName) {
-    if (!confirm(`⚠️ Yakin ingin menghapus siswa "${studentName}" ? Data akan hilang permanen.`)) return;
-    fetch(`/students/${studentId}`, {
-        method: "DELETE"
+        // 4. Filter Poin
+        const pts = filterPoints.value
+        if (pts !== "all") {
+            result = result.filter(s => {
+                const p = s.total_points || s.points || 0;
+                if (pts === "0-20") return p >= 0 && p <= 20;
+                if (pts === "21-50") return p >= 21 && p <= 50;
+                if (pts === "51-100") return p >= 51 && p <= 100;
+                if (pts === ">100") return p > 100;
+                return true;
+            })
+        }
+
+        // 5. Sort
+        const sortVal = sortSelect.value
+        result.sort((a, b) => {
+            if (sortVal === "name_asc") {
+                return (a.name || "").localeCompare(b.name || "")
+            } else if (sortVal === "name_desc") {
+                return (b.name || "").localeCompare(a.name || "")
+            } else if (sortVal === "points_desc") {
+                return (b.total_points || b.points || 0) - (a.total_points || a.points || 0)
+            } else if (sortVal === "points_asc") {
+                return (a.total_points || a.points || 0) - (b.total_points || b.points || 0)
+            } else if (sortVal === "risk_desc") {
+                const levels = { "Aman": 0, "Perhatian": 1, "Risiko Tinggi": 2, "Kasus Khusus": 3 };
+                const riskA = levels[a.ml_insight === "Kasus Khusus" ? "Kasus Khusus" : (a.risk_level || "Aman")] || 0;
+                const riskB = levels[b.ml_insight === "Kasus Khusus" ? "Kasus Khusus" : (b.risk_level || "Aman")] || 0;
+                return riskB - riskA;
+            } else if (sortVal === "newest") {
+                return allStudents.indexOf(b) - allStudents.indexOf(a)
+            }
+            return 0;
+        })
+
+        stuPage = 1
+        renderTable(result)
+    }
+
+    // Event Listeners
+    searchInput.addEventListener("keyup", applyFiltersAndSort)
+    filterClass.addEventListener("change", applyFiltersAndSort)
+    filterRisk.addEventListener("change", applyFiltersAndSort)
+    filterPoints.addEventListener("change", applyFiltersAndSort)
+    sortSelect.addEventListener("change", applyFiltersAndSort)
+
+    searchClear.addEventListener("click", () => {
+        searchInput.value = ""
+        applyFiltersAndSort()
+        searchInput.focus()
     })
-    .then(res => res.json())
-    .then(data => {
-        alert(data.message || data.error || "Siswa dihapus")
-        loadStudents()
-    })
-    .catch(err => {
-        console.error(err)
-        alert("❌ Gagal menghapus data")
-    })
-}
+
+    // ======================
+    // ADD STUDENT
+    // ======================
+    function addStudent() {
+        const btn = document.getElementById("submitBtn")
+        const nis = document.getElementById("nis").value.trim()
+        const name = document.getElementById("name").value.trim()
+        if (!nis || !name) {
+            return Swal.fire('Peringatan', 'NIS & Nama wajib diisi', 'warning')
+        }
+
+        const originalText = btn.innerHTML
+        btn.disabled = true
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Menyimpan...'
+
+        const data = {
+            nis: nis,
+            name: name,
+            class: document.getElementById("class").value,
+            email: document.getElementById("email").value,
+            parent_email: document.getElementById("parent_email").value,
+            parent_contact: document.getElementById("parent_contact").value
+        }
+
+        fetch("/students/", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        })
+            .then(res => res.json())
+            .then(res => {
+                if (res.message) {
+                    const modalEl = document.getElementById('modalAddStudent')
+                    const modal = bootstrap.Modal.getInstance(modalEl)
+                    if (modal) modal.hide()
+                    document.querySelectorAll("#modalAddStudent input").forEach(i => i.value = "")
+                    loadStudents()
+                    Swal.fire({ icon: 'success', title: 'Berhasil', text: 'Siswa berhasil ditambahkan', timer: 1500, showConfirmButton: false })
+                } else {
+                    Swal.fire('Gagal', res.error || "Gagal simpan", 'error')
+                }
+            })
+            .catch(() => Swal.fire('Error', 'Server error', 'error'))
+            .finally(() => {
+                btn.disabled = false
+                btn.innerHTML = originalText
+            })
+    }
+
+    // ======================
+    // OPEN EDIT MODAL
+    // ======================
+    function openEditModal(studentId) {
+        const student = allStudents.find(s => s._id === studentId)
+        if (!student) {
+            Swal.fire('Error', 'Data siswa tidak ditemukan', 'error')
+            return
+        }
+
+        document.getElementById("edit_student_id").value = student._id
+        document.getElementById("edit_nis").value = student.nis || ''
+        document.getElementById("edit_name").value = student.name || ''
+        document.getElementById("edit_class").value = student.class || ''
+        document.getElementById("edit_email").value = student.email || ''
+        document.getElementById("edit_parent_email").value = student.parent_email || ''
+        document.getElementById("edit_parent_contact").value = student.parent_contact || ''
+
+        const modalEl = document.getElementById('modalEditStudent')
+        const modal = new bootstrap.Modal(modalEl)
+        modal.show()
+    }
+
+    // ======================
+    // UPDATE STUDENT
+    // ======================
+    function updateStudent() {
+        const btn = document.getElementById("updateBtn")
+        const studentId = document.getElementById("edit_student_id").value
+        const nis = document.getElementById("edit_nis").value.trim()
+        const name = document.getElementById("edit_name").value.trim()
+
+        if (!nis || !name) {
+            return Swal.fire('Peringatan', 'NIS & Nama wajib diisi', 'warning')
+        }
+
+        const originalText = btn.innerHTML
+        btn.disabled = true
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Mengupdate...'
+
+        const data = {
+            nis: nis,
+            name: name,
+            class: document.getElementById("edit_class").value,
+            email: document.getElementById("edit_email").value,
+            parent_email: document.getElementById("edit_parent_email").value,
+            parent_contact: document.getElementById("edit_parent_contact").value
+        }
+
+        fetch(`/students/${studentId}`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        })
+            .then(res => res.json())
+            .then(res => {
+                if (res.message) {
+                    const modalEl = document.getElementById('modalEditStudent')
+                    const modal = bootstrap.Modal.getInstance(modalEl)
+                    if (modal) modal.hide()
+                    loadStudents()
+                    Swal.fire({ icon: 'success', title: 'Berhasil', text: 'Data siswa berhasil diupdate', timer: 1500, showConfirmButton: false })
+                } else {
+                    Swal.fire('Gagal', res.error || "Gagal update data", 'error')
+                }
+            })
+            .catch(() => Swal.fire('Error', 'Server error', 'error'))
+            .finally(() => {
+                btn.disabled = false
+                btn.innerHTML = originalText
+            })
+    }
+
+    // ======================
+    // SEND EMAIL
+    // ======================
+    async function sendEmail(studentId) {
+        const result = await Swal.fire({
+            title: 'Kirim Email?',
+            text: "Kirim email peringatan ke siswa & orang tua?",
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'Ya, Kirim!'
+        });
+        if (!result.isConfirmed) return;
+
+        fetch(`/send-email/${studentId}`, {
+            method: "POST"
+        })
+            .then(res => res.json())
+            .then(data => {
+                Swal.fire('Berhasil', data.message || data.error || "Email terkirim", 'success')
+                loadStudents()
+            })
+            .catch(err => {
+                console.error(err)
+                Swal.fire('Error', 'Terjadi kesalahan', 'error')
+            })
+    }
+
+    // ======================
+    // DELETE STUDENT
+    // ======================
+    async function deleteStudent(studentId, studentName) {
+        const result = await Swal.fire({
+            title: 'Hapus Siswa?',
+            text: `Yakin ingin menghapus siswa "${studentName}" ? Data akan hilang permanen.`,
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#ef4444',
+            confirmButtonText: 'Ya, hapus!'
+        });
+        if (!result.isConfirmed) return;
+
+        fetch(`/students/${studentId}`, {
+            method: "DELETE"
+        })
+            .then(res => res.json())
+            .then(data => {
+                Swal.fire({ icon: 'success', title: 'Berhasil', text: data.message || data.error || "Siswa dihapus", timer: 1500, showConfirmButton: false })
+                loadStudents()
+            })
+            .catch(err => {
+                console.error(err)
+                Swal.fire('Error', 'Gagal menghapus data', 'error')
+            })
+    }
 </script>
 {% endblock %}

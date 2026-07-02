@@ -1,19 +1,25 @@
 {% extends "layout.html" %}
 
 {% block content %}
-<!-- PREMIUM DESIGN - Manajemen Surat -->
+<!-- PREMIUM DESIGN - Manajemen Surat (Selaras dengan Halaman Lain) -->
 <style>
+    /* Premium Color System */
     :root {
         --primary: #4f46e5;
+        --primary-dark: #4338ca;
+        --primary-light: #818cf8;
+        --secondary: #64748b;
         --success: #10b981;
         --warning: #f59e0b;
         --danger: #ef4444;
         --info: #3b82f6;
-        --gray: #6b7280;
         --gradient-primary: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        --gradient-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        --gradient-warning: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        --gradient-danger: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
         --glass-white: rgba(255, 255, 255, 0.98);
-        --card-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.02);
-        --card-hover: 0 15px 30px -10px rgba(0, 0, 0, 0.1);
+        --card-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.02);
+        --card-hover: 0 25px 40px -12px rgba(0, 0, 0, 0.15);
         --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
@@ -24,8 +30,8 @@
     /* Modern Card Base */
     .card-premium {
         background: var(--glass-white);
-        border-radius: 24px;
-        border: 1px solid rgba(255, 255, 255, 0.8);
+        border-radius: 32px;
+        border: 1px solid rgba(255, 255, 255, 0.5);
         box-shadow: var(--card-shadow);
         transition: var(--transition-smooth);
         overflow: hidden;
@@ -38,8 +44,8 @@
     /* Header Premium */
     .header-premium {
         background: var(--gradient-primary);
-        border-radius: 24px;
-        padding: 2rem;
+        border-radius: 32px;
+        padding: 2rem 2rem;
         position: relative;
         overflow: hidden;
     }
@@ -47,183 +53,297 @@
     .header-premium::before {
         content: '';
         position: absolute;
-        top: -50%;
+        top: -30%;
         right: -10%;
-        width: 400px;
-        height: 400px;
-        background: radial-gradient(circle, rgba(255, 255, 255, 0.15) 0%, transparent 70%);
+        width: 300px;
+        height: 300px;
+        background: rgba(255, 255, 255, 0.1);
         border-radius: 50%;
         pointer-events: none;
     }
 
-    /* KPI Cards */
-    .kpi-card {
-        background: white;
-        border-radius: 20px;
-        padding: 1.5rem;
-        border: 1px solid #f1f5f9;
-        box-shadow: var(--card-shadow);
+    .header-premium::after {
+        content: '';
+        position: absolute;
+        bottom: -20%;
+        left: -5%;
+        width: 200px;
+        height: 200px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    /* Stats Badge */
+    .stats-badge {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        border-radius: 40px;
+        padding: 0.3rem 1rem;
+        color: white;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+
+    /* Icon Circle */
+    .icon-circle {
+        width: 48px;
+        height: 48px;
+        background: linear-gradient(135deg, rgba(79, 70, 229, 0.1) 0%, rgba(124, 58, 237, 0.1) 100%);
+        border-radius: 24px;
         display: flex;
-        flex-direction: column;
-        height: 100%;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* KPI Cards Premium */
+    .kpi-card-premium {
+        background: white;
+        border-radius: 24px;
+        padding: 1.5rem 1.75rem;
+        border: 1px solid #f0f2f5;
         transition: var(--transition-smooth);
+        position: relative;
+        overflow: hidden;
     }
 
-    .kpi-card:hover {
-        transform: translateY(-5px);
+    .kpi-card-premium::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 4px;
+        border-radius: 24px 24px 0 0;
     }
 
-    .kpi-value {
-        font-size: 2.5rem;
-        font-weight: 800;
-        line-height: 1;
-        margin-bottom: 0.5rem;
+    .kpi-card-premium:hover {
+        transform: translateY(-4px);
+        box-shadow: var(--card-hover);
     }
 
-    .kpi-label {
-        font-size: 0.85rem;
-        font-weight: 700;
-        letter-spacing: 1px;
+    .kpi-card-blue::before {
+        background: var(--gradient-primary);
     }
 
-    /* Specific KPI Colors */
-    .kpi-gray .kpi-value {
-        color: #64748b;
+    .kpi-card-red::before {
+        background: var(--gradient-danger);
     }
 
-    .kpi-gray .kpi-label {
-        color: #94a3b8;
+    .kpi-card-green::before {
+        background: var(--gradient-success);
     }
 
-    .kpi-blue .kpi-value {
-        color: #3b82f6;
+    .kpi-card-yellow::before {
+        background: var(--gradient-warning);
     }
 
-    .kpi-blue .kpi-label {
-        color: #60a5fa;
+    .kpi-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        margin-bottom: 0.75rem;
     }
 
-    .kpi-red .kpi-value {
+    .kpi-icon-blue {
+        background: rgba(79, 70, 229, 0.1);
+        color: #4f46e5;
+    }
+
+    .kpi-icon-red {
+        background: rgba(239, 68, 68, 0.1);
         color: #ef4444;
     }
 
-    .kpi-red .kpi-label {
-        color: #f87171;
-    }
-
-    .kpi-green .kpi-value {
+    .kpi-icon-green {
+        background: rgba(16, 185, 129, 0.1);
         color: #10b981;
     }
 
-    .kpi-green .kpi-label {
-        color: #34d399;
+    .kpi-icon-yellow {
+        background: rgba(245, 158, 11, 0.1);
+        color: #f59e0b;
     }
 
-    /* Search Bar */
-    .search-bar-modern {
+    .kpi-value-premium {
+        font-size: 2.25rem;
+        font-weight: 800;
+        color: #0f172a;
+        line-height: 1.2;
+        margin-bottom: 0.15rem;
+    }
+
+    .kpi-label-premium {
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+        color: #94a3b8;
+    }
+
+    /* Search & Filter Premium */
+    .search-premium {
         background: white;
         border: 2px solid #e2e8f0;
-        border-radius: 40px;
-        padding: 0.8rem 1.5rem 0.8rem 3rem;
+        border-radius: 48px;
+        padding: 0.7rem 1.2rem 0.7rem 2.8rem;
         width: 100%;
-        font-size: 0.95rem;
+        font-size: 0.9rem;
         transition: var(--transition-smooth);
     }
 
-    .search-bar-modern:focus {
-        border-color: var(--primary);
+    .search-premium:focus {
+        border-color: #4f46e5;
         box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
         outline: none;
     }
 
-    .search-icon {
+    .search-icon-premium {
         position: absolute;
         top: 50%;
         left: 1.2rem;
         transform: translateY(-50%);
         color: #94a3b8;
-        font-size: 1.1rem;
+        font-size: 0.9rem;
     }
 
-    /* Filters */
-    .filter-select {
+    .select-premium {
         border: 2px solid #e2e8f0;
-        border-radius: 40px;
-        padding: 0.6rem 1.2rem;
+        border-radius: 48px;
+        padding: 0.7rem 1.2rem;
         font-size: 0.85rem;
-        font-weight: 600;
+        font-weight: 500;
         color: #475569;
         background: white;
         cursor: pointer;
         transition: var(--transition-smooth);
+        width: 100%;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        padding-right: 2.5rem;
     }
 
-    .filter-select:focus,
-    .filter-select:hover {
-        border-color: var(--primary-light);
+    .select-premium:focus,
+    .select-premium:hover {
+        border-color: #4f46e5;
+        box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
         outline: none;
     }
 
-    /* Timeline Cards */
-    .letter-card {
-        display: flex;
-        flex-direction: column;
-        padding: 1.5rem;
+    /* Letter Card Premium */
+    .letter-card-premium {
         background: white;
-        border-radius: 20px;
-        border: 1px solid #e2e8f0;
+        border-radius: 24px;
+        padding: 1.5rem;
+        border: 1px solid #f0f2f5;
         margin-bottom: 1rem;
+        transition: var(--transition-smooth);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .letter-card-premium::before {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: 4px;
+        background: var(--gradient-primary);
+        border-radius: 24px 0 0 24px;
+        opacity: 0;
         transition: var(--transition-smooth);
     }
 
-    .letter-card:hover {
-        border-color: #cbd5e1;
-        box-shadow: var(--card-shadow);
-        transform: translateX(5px);
+    .letter-card-premium:hover::before {
+        opacity: 1;
     }
 
-    @media (min-width: 768px) {
-        .letter-card {
-            flex-direction: row;
-            align-items: center;
-            justify-content: space-between;
-        }
+    .letter-card-premium:hover {
+        transform: translateX(6px);
+        border-color: #e0e7ff;
+        box-shadow: 0 12px 24px -12px rgba(79, 70, 229, 0.12);
     }
 
-    /* Badges */
-    .status-badge {
-        padding: 0.5rem 1.2rem;
+    .letter-icon {
+        width: 52px;
+        height: 52px;
+        background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #4f46e5;
+        font-size: 1.3rem;
+        flex-shrink: 0;
+    }
+
+    /* Badge Status Premium */
+    .badge-status-premium {
+        padding: 5px 16px;
         border-radius: 40px;
-        font-weight: 700;
-        font-size: 0.75rem;
-        letter-spacing: 0.5px;
+        font-weight: 600;
+        font-size: 0.7rem;
         display: inline-flex;
         align-items: center;
         gap: 0.5rem;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
     }
 
-    .status-menunggu {
-        background: #eff6ff;
+    .badge-menunggu {
+        background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
         color: #2563eb;
     }
 
-    .status-terlambat {
-        background: #fef2f2;
+    .badge-terlambat {
+        background: linear-gradient(135deg, #fef2f2 0%, #fecaca 100%);
         color: #dc2626;
     }
 
-    .status-selesai {
-        background: #ecfdf5;
+    .badge-selesai {
+        background: linear-gradient(135deg, #ecfdf5 0%, #a7f3d0 100%);
         color: #059669;
     }
 
-    .status-belum {
-        background: #f1f5f9;
+    .badge-draft {
+        background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
         color: #475569;
     }
 
-    /* Action Buttons */
-    .btn-action {
+    /* Info Grid Premium */
+    .info-grid-premium {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 0.4rem 1rem;
+        font-size: 0.8rem;
+    }
+
+    .info-grid-premium .info-icon {
+        color: #94a3b8;
+        width: 18px;
+        text-align: center;
+        font-size: 0.7rem;
+    }
+
+    .info-grid-premium .info-text {
+        color: #1e293b;
+        font-weight: 500;
+    }
+
+    .info-grid-premium .info-text-muted {
+        color: #94a3b8;
+        font-weight: 400;
+    }
+
+    /* Action Buttons Premium */
+    .btn-action-premium {
         width: 38px;
         height: 38px;
         border-radius: 50%;
@@ -235,83 +355,137 @@
         color: #64748b;
         transition: var(--transition-smooth);
         cursor: pointer;
+        text-decoration: none;
     }
 
-    .btn-action:hover {
+    .btn-action-premium:hover {
         background: #f8fafc;
-        transform: scale(1.1);
+        transform: scale(1.05);
     }
 
-    .btn-action.btn-view:hover {
+    .btn-action-view:hover {
         color: #3b82f6;
         border-color: #bfdbfe;
         background: #eff6ff;
     }
 
-    .btn-action.btn-download:hover {
+    .btn-action-download:hover {
         color: #8b5cf6;
         border-color: #ddd6fe;
         background: #f5f3ff;
     }
 
-    .btn-konfirmasi {
+    .btn-action-delete:hover {
+        color: #dc2626;
+        border-color: #fecaca;
+        background: #fef2f2;
+    }
+
+    .btn-confirm-premium {
         border-radius: 40px;
-        padding: 0.5rem 1rem;
-        font-size: 0.75rem;
+        padding: 0.45rem 1.2rem;
+        font-size: 0.7rem;
         font-weight: 700;
-        background: #2563eb;
+        background: var(--gradient-primary);
         color: white;
         border: none;
         transition: var(--transition-smooth);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
     }
 
-    .btn-konfirmasi:hover {
-        background: #1d4ed8;
+    .btn-confirm-premium:hover {
         transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(79, 70, 229, 0.3);
     }
 
-    .btn-cetak {
+    .btn-print-premium {
         border-radius: 40px;
-        padding: 0.5rem 1rem;
-        font-size: 0.75rem;
+        padding: 0.45rem 1.2rem;
+        font-size: 0.7rem;
         font-weight: 700;
-        background: #dc2626;
+        background: var(--gradient-danger);
         color: white;
         border: none;
         transition: var(--transition-smooth);
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
     }
 
-    .btn-cetak:hover {
-        background: #b91c1c;
+    .btn-print-premium:hover {
         transform: translateY(-2px);
+        box-shadow: 0 6px 14px rgba(239, 68, 68, 0.3);
     }
 
-    .info-grid {
-        display: grid;
-        grid-template-columns: auto 1fr;
-        gap: 0.5rem 1rem;
-        font-size: 0.85rem;
-        margin-top: 1rem;
+    .btn-success-disabled {
+        border-radius: 40px;
+        padding: 0.45rem 1.2rem;
+        font-size: 0.7rem;
+        font-weight: 700;
+        background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+        color: #065f46;
+        border: none;
+        cursor: default;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
     }
 
-    .info-icon {
-        color: #94a3b8;
-        width: 20px;
+    /* Pagination Premium */
+    .pagination-premium .page-item .page-link {
+        border: none;
+        border-radius: 40px;
+        padding: 0.5rem 0.9rem;
+        font-weight: 600;
+        font-size: 0.8rem;
+        color: #64748b;
+        background: transparent;
+        transition: var(--transition-smooth);
+    }
+
+    .pagination-premium .page-item .page-link:hover {
+        background: #eef2ff;
+        color: #4f46e5;
+    }
+
+    .pagination-premium .page-item.active .page-link {
+        background: var(--gradient-primary);
+        color: white;
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    .pagination-premium .page-item.disabled .page-link {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+
+    /* Empty State Premium */
+    .empty-premium {
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        border-radius: 48px;
+        padding: 3rem;
         text-align: center;
     }
 
-    .info-text {
-        color: #334155;
-        font-weight: 500;
+    /* Animations */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
     }
 
-    /* Empty State */
-    .empty-state {
-        padding: 4rem 2rem;
-        text-align: center;
-        background: white;
-        border-radius: 20px;
-        border: 2px dashed #e2e8f0;
+    .fade-in-up {
+        animation: fadeInUp 0.5s ease-out;
     }
 </style>
 
@@ -326,7 +500,7 @@
                     <div>
                         <h2 class="fw-bold mb-0" style="letter-spacing: -0.02em;">Manajemen Dokumen</h2>
                         <p class="text-white-50 mb-0 small">Kelola dan pantau seluruh surat berdasarkan status tindak
-                            lanjut.</p>
+                            lanjut</p>
                     </div>
                 </div>
             </div>
@@ -339,86 +513,119 @@
             </div>
             <div class="col-auto">
                 <div class="stats-badge">
-                    <i class="fas fa-cloud-upload-alt me-1"></i> Siap Upload
+                    <i class="fas fa-clock me-1"></i> Terbaru: <span id="stat-latest">-</span>
                 </div>
             </div>
         </div>
     </div>
 
-
-    <!-- KPI CARDS -->
-    <div class="row g-3 mb-4">
-        <div class="col-md-4">
-            <div class="kpi-card kpi-blue">
-                <div class="kpi-value" id="kpi-menunggu">0</div>
-                <div class="kpi-label">MENUNGGU</div>
+    <!-- KPI CARDS PREMIUM -->
+    <div class="row g-4 mb-5">
+        <div class="col-md-3 col-6 fade-in-up" style="animation-delay: 0.05s;">
+            <div class="kpi-card-premium kpi-card-blue">
+                <div class="kpi-icon kpi-icon-blue">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="kpi-value-premium" id="kpi-menunggu">0</div>
+                <div class="kpi-label-premium">Menunggu Konfirmasi</div>
             </div>
         </div>
-        <div class="col-md-4">
-            <div class="kpi-card kpi-red">
-                <div class="kpi-value" id="kpi-deadline">0</div>
-                <div class="kpi-label">DEADLINE TERLEWATI</div>
+        <div class="col-md-3 col-6 fade-in-up" style="animation-delay: 0.1s;">
+            <div class="kpi-card-premium kpi-card-red">
+                <div class="kpi-icon kpi-icon-red">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="kpi-value-premium" id="kpi-deadline">0</div>
+                <div class="kpi-label-premium">Melewati Deadline</div>
             </div>
         </div>
-        <div class="col-md-4">
-            <div class="kpi-card kpi-green">
-                <div class="kpi-value" id="kpi-selesai">0</div>
-                <div class="kpi-label">SELESAI</div>
+        <div class="col-md-3 col-6 fade-in-up" style="animation-delay: 0.15s;">
+            <div class="kpi-card-premium kpi-card-green">
+                <div class="kpi-icon kpi-icon-green">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <div class="kpi-value-premium" id="kpi-selesai">0</div>
+                <div class="kpi-label-premium">Selesai</div>
+            </div>
+        </div>
+        <div class="col-md-3 col-6 fade-in-up" style="animation-delay: 0.2s;">
+            <div class="kpi-card-premium kpi-card-yellow">
+                <div class="kpi-icon kpi-icon-yellow">
+                    <i class="fas fa-file-signature"></i>
+                </div>
+                <div class="kpi-value-premium" id="kpi-draft">0</div>
+                <div class="kpi-label-premium">Draft Surat</div>
             </div>
         </div>
     </div>
 
-    <!-- MAIN CONTENT -->
-    <div class="card-premium p-4 mb-4">
-
-        <!-- Search & Filter Bar -->
-        <div class="row g-3 mb-4 align-items-center">
-            <div class="col-lg-6">
-                <div class="position-relative">
-                    <i class="fas fa-search search-icon"></i>
-                    <input type="text" id="searchInput" class="search-bar-modern"
-                        placeholder="Cari nama siswa, nama pelanggaran, tanggal, atau ID kasus...">
+    <!-- MAIN CARD PREMIUM -->
+    <div class="card-premium fade-in-up" style="animation-delay: 0.25s;">
+        <div class="px-4 pt-4 pb-2">
+            <div class="d-flex align-items-center gap-2">
+                <div class="icon-circle">
+                    <i class="fas fa-list-ul text-primary" style="font-size: 1.3rem;"></i>
+                </div>
+                <div>
+                    <h5 class="fw-bold mb-0">Daftar Dokumen</h5>
+                    <p class="text-muted small mb-0">Semua surat yang telah dibuat dan dikelola</p>
                 </div>
             </div>
-            <div class="col-lg-3 col-md-6">
-                <select class="form-select filter-select w-100" id="filterStatus">
-                    <option value="Semua Status">Semua Status</option>
-                    <option value="Menunggu Konfirmasi">Menunggu Konfirmasi</option>
-                    <option value="Melewati Deadline">Deadline Terlewati</option>
-                    <option value="Selesai">Selesai</option>
-                </select>
+        </div>
+        <div class="card-body px-4 pt-3 pb-4">
+            <!-- Search & Filter -->
+            <div class="row g-3 mb-4 align-items-center">
+                <div class="col-lg-5">
+                    <div class="position-relative">
+                        <i class="fas fa-search search-icon-premium"></i>
+                        <input type="text" id="searchInput" class="search-premium"
+                            placeholder="Cari nama siswa, kategori, atau ID kasus...">
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <select class="select-premium" id="filterStatus">
+                        <option value="Semua Status">Semua Status</option>
+                        <option value="Menunggu Konfirmasi">Menunggu Konfirmasi</option>
+                        <option value="Melewati Deadline">Melewati Deadline</option>
+                        <option value="Selesai">Selesai</option>
+                        <option value="Belum Dibuat">Draft</option>
+                    </select>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <select class="select-premium" id="filterType">
+                        <option value="Semua Jenis">Semua Jenis Surat</option>
+                        <option value="SP1">SP1</option>
+                        <option value="SP2">SP2</option>
+                        <option value="SP3">SP3</option>
+                        <option value="Pembinaan">Pembinaan</option>
+                    </select>
+                </div>
+                <div class="col-lg-1">
+                    <button class="btn btn-premium-refresh" onclick="refreshData()" title="Refresh Data">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
             </div>
-            <div class="col-lg-3 col-md-6">
-                <select class="form-select filter-select w-100" id="filterType">
-                    <option value="Semua Jenis Surat">Semua Jenis Surat</option>
-                    <option value="SP1">SP1</option>
-                    <option value="SP2">SP2</option>
-                    <option value="SP3">SP3</option>
-                    <option value="Pembinaan">Pembinaan</option>
-                </select>
+
+            <!-- Letter List -->
+            <div id="letterList"></div>
+
+            <!-- Pagination -->
+            <div id="paginationControls" class="d-flex justify-content-center mt-4"></div>
+
+            <!-- Empty State -->
+            <div id="emptyState" class="d-none">
+                <div class="empty-premium d-inline-block w-100 px-5 py-4">
+                    <i class="fas fa-folder-open fa-3x text-muted opacity-25 mb-3"></i>
+                    <h6 class="fw-semibold mb-1">Tidak Ada Dokumen</h6>
+                    <p class="text-muted small mb-0">Tidak ada surat yang sesuai dengan kriteria pencarian</p>
+                </div>
             </div>
         </div>
-
-        <!-- LIST CONTAINER -->
-        <div id="letterList">
-            <!-- Cards akan dimuat oleh JS -->
-        </div>
-
-        <!-- PAGINATION CONTROLS -->
-        <div id="paginationControls" class="d-flex justify-content-center mt-4">
-            <!-- Navigasi pagination dimuat oleh JS -->
-        </div>
-
-        <!-- EMPTY STATE -->
-        <div class="empty-state d-none" id="emptyState">
-            <i class="fas fa-folder-open fa-4x text-muted opacity-25 mb-3"></i>
-            <h5 class="fw-bold text-dark">Tidak ada surat yang sesuai dengan pencarian.</h5>
-            <p class="text-muted">Belum ada surat yang tersedia untuk ditampilkan.</p>
-        </div>
-
     </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
     let lettersData = [];
     let currentPage = 1;
@@ -431,88 +638,139 @@
         if (!dateStr) return "-";
         const date = new Date(dateStr);
         return date.toLocaleDateString("id-ID", {
-            day: 'numeric', month: 'long', year: 'numeric'
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric'
         });
     }
 
-    function renderBadge(status) {
-        if (status === "Menunggu Konfirmasi") {
-            return `<span class="status-badge status-menunggu"><i class="fas fa-clock"></i> MENUNGGU</span>`;
-        } else if (status === "Melewati Deadline") {
-            return `<span class="status-badge status-terlambat"><i class="fas fa-exclamation-circle"></i> TERLAMBAT</span>`;
-        } else if (status === "Terkonfirmasi" || status === "Selesai") {
-            return `<span class="status-badge status-selesai"><i class="fas fa-check-circle"></i> SELESAI ✓</span>`;
-        } else {
-            return `<span class="status-badge status-belum"><i class="fas fa-minus-circle"></i> BELUM DIBUAT</span>`;
-        }
+    function formatFullDate(dateStr) {
+        if (!dateStr) return "-";
+        const date = new Date(dateStr);
+        return date.toLocaleDateString("id-ID", {
+            day: 'numeric',
+            month: 'long',
+            year: 'numeric'
+        });
+    }
+
+    function getStatusBadge(status) {
+        const map = {
+            'Menunggu Konfirmasi': 'badge-menunggu',
+            'Melewati Deadline': 'badge-terlambat',
+            'Selesai': 'badge-selesai',
+            'Terkonfirmasi': 'badge-selesai',
+            'Belum Dibuat': 'badge-draft'
+        };
+        const cls = map[status] || 'badge-draft';
+        const icon = status === 'Menunggu Konfirmasi' ? 'fa-clock' :
+            status === 'Melewati Deadline' ? 'fa-exclamation-circle' :
+                status === 'Selesai' || status === 'Terkonfirmasi' ? 'fa-check-circle' :
+                    'fa-minus-circle';
+        return `<span class="badge-status-premium ${cls}"><i class="fas ${icon}"></i> ${status}</span>`;
+    }
+
+    function getStatusDisplay(status) {
+        if (status === 'Terkonfirmasi') return 'Selesai';
+        if (status === 'Belum Dibuat') return 'Draft';
+        return status;
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        const div = document.createElement('div');
+        div.textContent = str;
+        return div.innerHTML;
     }
 
     // ======================
-    // RENDER & FILTERING
+    // LOAD DATA
     // ======================
     function loadManagementData() {
         fetch("/documents/management-data")
             .then(res => res.json())
             .then(data => {
-                lettersData = data.filter(d => d.status !== "Belum Dibuat");
+                lettersData = data;
                 updateKPIs();
+                updateStats();
                 renderLetters();
             })
             .catch(err => {
                 console.error(err);
-                // alert("Gagal memuat data surat.");
+                Swal.fire('Error', 'Gagal memuat data surat.', 'error');
             });
     }
 
+    function updateStats() {
+        document.getElementById("stat-total").innerText = lettersData.length;
+        if (lettersData.length > 0) {
+            const latest = lettersData.reduce((a, b) => new Date(a.created_at) > new Date(b.created_at) ? a : b);
+            document.getElementById("stat-latest").innerText = formatDate(latest.created_at);
+        } else {
+            document.getElementById("stat-latest").innerText = '-';
+        }
+    }
+
     function updateKPIs() {
-        let menunggu = 0, deadline = 0, selesai = 0;
+        let menunggu = 0,
+            deadline = 0,
+            selesai = 0,
+            draft = 0;
 
         lettersData.forEach(d => {
-            if (d.status === "Menunggu Konfirmasi") menunggu++;
-            else if (d.status === "Melewati Deadline") deadline++;
-            else if (d.status === "Selesai" || d.status === "Terkonfirmasi") selesai++;
+            const status = d.status || 'Belum Dibuat';
+            if (status === "Menunggu Konfirmasi") menunggu++;
+            else if (status === "Melewati Deadline") deadline++;
+            else if (status === "Selesai" || status === "Terkonfirmasi") selesai++;
+            else if (status === "Belum Dibuat") draft++;
         });
 
         document.getElementById("kpi-menunggu").innerText = menunggu;
         document.getElementById("kpi-deadline").innerText = deadline;
         document.getElementById("kpi-selesai").innerText = selesai;
+        document.getElementById("kpi-draft").innerText = draft;
     }
 
+    // ======================
+    // RENDER LETTERS
+    // ======================
     function renderLetters() {
         const listContainer = document.getElementById("letterList");
         const emptyState = document.getElementById("emptyState");
+        const paginationContainer = document.getElementById("paginationControls");
 
         const searchVal = document.getElementById("searchInput").value.toLowerCase().trim();
         const statusVal = document.getElementById("filterStatus").value;
         const typeVal = document.getElementById("filterType").value;
 
         let filtered = lettersData.filter(d => {
+            const status = d.status || 'Belum Dibuat';
+
             // Search filter
             const matchSearch =
                 (d.student_name && d.student_name.toLowerCase().includes(searchVal)) ||
                 (d.category_name && d.category_name.toLowerCase().includes(searchVal)) ||
                 (d.case_id && d.case_id.toLowerCase().includes(searchVal)) ||
-                (d.title && d.title.toLowerCase().includes(searchVal)) ||
-                (formatDate(d.created_at).toLowerCase().includes(searchVal));
+                (d.title && d.title.toLowerCase().includes(searchVal));
 
             if (!matchSearch) return false;
 
             // Status filter
             if (statusVal !== "Semua Status") {
-                if (statusVal === "Selesai" && (d.status !== "Selesai" && d.status !== "Terkonfirmasi")) return false;
-                if (statusVal !== "Selesai" && d.status !== statusVal) return false;
+                const displayStatus = getStatusDisplay(status);
+                if (displayStatus !== statusVal) return false;
             }
 
             // Type filter
-            if (typeVal !== "Semua Jenis Surat") {
-                if (d.status === "Belum Dibuat") return false; // Belum punya jenis surat
-                if (!d.title.toLowerCase().includes(typeVal.toLowerCase())) return false;
+            if (typeVal !== "Semua Jenis") {
+                if (status === "Belum Dibuat") return false;
+                if (!d.title || !d.title.toLowerCase().includes(typeVal.toLowerCase())) return false;
             }
 
             return true;
         });
 
-        // PAGINATION LOGIC
+        // Pagination
         const totalPages = Math.ceil(filtered.length / itemsPerPage);
         if (currentPage > totalPages) currentPage = totalPages || 1;
 
@@ -524,137 +782,135 @@
 
         if (filtered.length === 0) {
             emptyState.classList.remove("d-none");
-            document.getElementById("paginationControls").innerHTML = "";
-        } else {
-            emptyState.classList.add("d-none");
+            paginationContainer.innerHTML = "";
+            return;
+        }
 
-            paginatedData.forEach(d => {
-                let actionsHtml = "";
+        emptyState.classList.add("d-none");
 
-                if (d.status !== "Belum Dibuat" && d.document_id) {
-                    // Detail & Download available
-                    actionsHtml += `
-                    <a href="/documents/download/${d.document_id}?preview=true" target="_blank" class="btn-action btn-view" title="Detail">
+        paginatedData.forEach((d, index) => {
+            const status = d.status || 'Belum Dibuat';
+            const displayStatus = getStatusDisplay(status);
+            const titleDisplay = status === "Belum Dibuat" ? "Draft Surat" : (d.title || "Surat");
+            const hasDocument = d.document_id && status !== "Belum Dibuat";
+
+            let actionsHtml = '';
+
+            if (hasDocument) {
+                // View & Download
+                actionsHtml += `
+                    <a href="/documents/download/${d.document_id}?preview=true" target="_blank" class="btn-action-premium btn-action-view" title="Lihat Dokumen">
                         <i class="fas fa-eye"></i>
                     </a>
-                    <a href="/documents/download/${d.document_id}" class="btn-action btn-download" title="Download">
+                    <a href="/documents/download/${d.document_id}" class="btn-action-premium btn-action-download" title="Download">
                         <i class="fas fa-download"></i>
                     </a>
                 `;
 
-                    if (window.USER_ROLE !== 'kepala_sekolah') {
-                        if (d.status === "Menunggu Konfirmasi") {
-                            actionsHtml += `
-                            <button onclick="confirmLetter('${d.document_id}')" class="btn-konfirmasi ms-2">
-                                <i class="fas fa-check-circle me-1"></i> Konfirmasi
-                            </button>
-                        `;
-                        } else if (d.status === "Melewati Deadline") {
-                            actionsHtml += `
-                            <button onclick="generateNewLetter('${d.case_id}')" class="btn-cetak ms-2">
-                                <i class="fas fa-sync-alt me-1"></i> Cetak Ulang
-                            </button>
-                        `;
-                        } else if (d.status === "Selesai" || d.status === "Terkonfirmasi") {
-                            actionsHtml += `
-                            <button class="btn btn-sm btn-outline-success ms-2 mb-0" disabled style="border-radius:40px; padding: 0.5rem 1rem;">
-                                ✓ Terkonfirmasi
-                            </button>
-                        `;
-                        }
-                    } else if (d.status === "Selesai" || d.status === "Terkonfirmasi") {
-                        actionsHtml += `
-                        <button class="btn btn-sm btn-outline-success ms-2 mb-0" disabled style="border-radius:40px; padding: 0.5rem 1rem;">
-                            ✓ Terkonfirmasi
+                // Confirm or status actions
+                if (status === "Menunggu Konfirmasi") {
+                    actionsHtml += `
+                        <button onclick="confirmLetter('${d.document_id}')" class="btn-confirm-premium">
+                            <i class="fas fa-check-circle"></i> Konfirmasi
                         </button>
                     `;
-                    }
-                } else {
-                    // Belum Dibuat
-                    if (window.USER_ROLE !== 'kepala_sekolah') {
-                        actionsHtml += `
-                        <button onclick="generateNewLetter('${d.case_id}')" class="btn-konfirmasi">
-                            <i class="fas fa-plus me-1"></i> Buat Surat
+                } else if (status === "Melewati Deadline") {
+                    actionsHtml += `
+                        <button onclick="generateNewLetter('${d.case_id}')" class="btn-print-premium">
+                            <i class="fas fa-sync-alt"></i> Cetak Ulang
                         </button>
                     `;
-                    }
+                } else if (status === "Selesai" || status === "Terkonfirmasi") {
+                    actionsHtml += `
+                        <span class="btn-success-disabled">
+                            <i class="fas fa-check-circle"></i> Terkonfirmasi
+                        </span>
+                    `;
                 }
+            } else {
+                // Draft - only if not kepala sekolah
+                if (window.USER_ROLE !== 'kepala_sekolah') {
+                    actionsHtml += `
+                        <button onclick="generateNewLetter('${d.case_id}')" class="btn-confirm-premium">
+                            <i class="fas fa-plus"></i> Buat Surat
+                        </button>
+                    `;
+                }
+            }
 
-                const titleDisplay = d.status === "Belum Dibuat" ? "Draft Surat" : escapeHtml(d.title);
-
-                const card = `
-                <div class="letter-card">
-                    <div class="d-flex align-items-start gap-4 flex-grow-1">
-                        <div class="bg-light p-3 rounded-circle text-primary" style="font-size: 1.5rem;">
-                            <i class="fas fa-file-signature"></i>
+            const card = `
+                <div class="letter-card-premium">
+                    <div class="d-flex flex-column flex-lg-row align-items-lg-start gap-4">
+                        <div class="letter-icon">
+                            <i class="fas ${status === 'Belum Dibuat' ? 'fa-file' : 'fa-file-signature'}"></i>
                         </div>
-                        <div>
-                            <h5 class="fw-bold mb-1 text-dark">${titleDisplay}</h5>
-                            <div class="info-grid">
+                        <div class="flex-grow-1">
+                            <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                                <h5 class="fw-bold mb-0 text-dark" style="font-size:1rem;">${escapeHtml(titleDisplay)}</h5>
+                                ${getStatusBadge(status)}
+                            </div>
+                            <div class="info-grid-premium">
                                 <div class="info-icon"><i class="fas fa-user"></i></div>
-                                <div class="info-text">${escapeHtml(d.student_name)}</div>
+                                <div class="info-text">${escapeHtml(d.student_name || 'Tidak diketahui')}</div>
 
                                 <div class="info-icon"><i class="fas fa-tag"></i></div>
-                                <div class="info-text text-danger">${escapeHtml(d.category_name)}</div>
+                                <div class="info-text">${escapeHtml(d.category_name || 'Kategori tidak tersedia')}</div>
 
                                 <div class="info-icon"><i class="fas fa-id-badge"></i></div>
-                                <div class="info-text text-muted" style="font-size: 0.75rem; font-family: monospace;">${d.case_id}</div>
+                                <div class="info-text info-text-muted" style="font-family:monospace;font-size:0.7rem;">${d.case_id || '-'}</div>
 
                                 <div class="info-icon"><i class="fas fa-calendar-alt"></i></div>
-                                <div class="info-text">Dibuat: ${formatDate(d.created_at)}</div>
+                                <div class="info-text">Dibuat: ${formatFullDate(d.created_at)}</div>
 
                                 ${d.deadline ? `
                                 <div class="info-icon"><i class="fas fa-clock"></i></div>
-                                <div class="info-text">Deadline: ${formatDate(d.deadline)}</div>
+                                <div class="info-text ${status === 'Melewati Deadline' ? 'text-danger' : ''}">Deadline: ${formatFullDate(d.deadline)}</div>
                                 ` : ''}
                             </div>
                         </div>
-                    </div>
-
-                    <div class="mt-4 mt-md-0 d-flex flex-column align-items-md-end gap-3 text-end">
-                        <div>${renderBadge(d.status)}</div>
-                        <div class="d-flex align-items-center gap-2 justify-content-end">
+                        <div class="d-flex flex-wrap align-items-center gap-2 mt-2 mt-lg-0">
                             ${actionsHtml}
                         </div>
                     </div>
                 </div>
             `;
-                listContainer.insertAdjacentHTML("beforeend", card);
-            });
-            
-            renderPagination(totalPages);
-        }
+
+            listContainer.insertAdjacentHTML("beforeend", card);
+        });
+
+        renderPagination(totalPages);
     }
 
     function renderPagination(totalPages) {
-        const paginationContainer = document.getElementById("paginationControls");
+        const container = document.getElementById("paginationControls");
         if (totalPages <= 1) {
-            paginationContainer.innerHTML = "";
+            container.innerHTML = "";
             return;
         }
 
-        let html = '<ul class="pagination pagination-primary m-0">';
+        let html = '<ul class="pagination pagination-premium m-0">';
 
-        // Prev Button
+        // Prev
         html += `
             <li class="page-item ${currentPage === 1 ? 'disabled' : ''}">
-                <a class="page-link" href="javascript:void(0)" onclick="goToPage(${currentPage - 1})" aria-label="Previous">
-                    <i class="fas fa-angle-left"></i>
+                <a class="page-link" href="javascript:void(0)" onclick="goToPage(${currentPage - 1})">
+                    <i class="fas fa-chevron-left"></i>
                 </a>
             </li>
         `;
 
-        // Page Numbers
-        for (let i = 1; i <= totalPages; i++) {
-            if (totalPages > 5 && (i < currentPage - 2 || i > currentPage + 2)) {
-                if (i === 1 || i === totalPages) {
-                    // Always show first and last
-                } else if (i === currentPage - 3 || i === currentPage + 3) {
-                    html += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
-                }
-                if (i !== 1 && i !== totalPages) continue;
+        // Pages
+        let startPage = Math.max(1, currentPage - 2);
+        let endPage = Math.min(totalPages, currentPage + 2);
+
+        if (startPage > 1) {
+            html += `<li class="page-item"><a class="page-link" href="javascript:void(0)" onclick="goToPage(1)">1</a></li>`;
+            if (startPage > 2) {
+                html += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
             }
-            
+        }
+
+        for (let i = startPage; i <= endPage; i++) {
             html += `
                 <li class="page-item ${currentPage === i ? 'active' : ''}">
                     <a class="page-link" href="javascript:void(0)" onclick="goToPage(${i})">${i}</a>
@@ -662,93 +918,169 @@
             `;
         }
 
-        // Next Button
+        if (endPage < totalPages) {
+            if (endPage < totalPages - 1) {
+                html += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
+            }
+            html += `<li class="page-item"><a class="page-link" href="javascript:void(0)" onclick="goToPage(${totalPages})">${totalPages}</a></li>`;
+        }
+
+        // Next
         html += `
             <li class="page-item ${currentPage === totalPages ? 'disabled' : ''}">
-                <a class="page-link" href="javascript:void(0)" onclick="goToPage(${currentPage + 1})" aria-label="Next">
-                    <i class="fas fa-angle-right"></i>
+                <a class="page-link" href="javascript:void(0)" onclick="goToPage(${currentPage + 1})">
+                    <i class="fas fa-chevron-right"></i>
                 </a>
             </li>
         `;
 
         html += '</ul>';
-        paginationContainer.innerHTML = html;
+        container.innerHTML = html;
     }
 
     function goToPage(page) {
         currentPage = page;
         renderLetters();
-        window.scrollTo({ top: document.getElementById('letterList').offsetTop - 100, behavior: 'smooth' });
+        document.getElementById('letterList').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
     // ======================
     // ACTIONS
     // ======================
-    function confirmLetter(docId) {
-        if (!confirm("Apakah Anda yakin telah mengkonfirmasi surat ini dengan Orang Tua?")) return;
+    async function confirmLetter(docId) {
+        const result = await Swal.fire({
+            title: 'Konfirmasi Kehadiran?',
+            text: "Apakah Anda yakin telah mengkonfirmasi surat ini dengan Orang Tua?",
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'Ya, Konfirmasi!',
+            cancelButtonText: 'Batal',
+            confirmButtonColor: '#4f46e5',
+            cancelButtonColor: '#ef4444'
+        });
+
+        if (!result.isConfirmed) return;
 
         fetch(`/documents/confirm/${docId}`, { method: "POST" })
             .then(res => res.json())
             .then(data => {
-                if (data.error) alert("❌ " + data.error);
-                else {
-                    alert("✅ " + data.message);
+                if (data.error) {
+                    Swal.fire('Gagal', data.error, 'error');
+                } else {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Berhasil!',
+                        text: data.message || 'Surat berhasil dikonfirmasi',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
                     loadManagementData();
                 }
             })
-            .catch(err => {
-                alert("Terjadi kesalahan.");
-                console.error(err);
+            .catch(() => {
+                Swal.fire('Error', 'Terjadi kesalahan saat konfirmasi.', 'error');
             });
     }
 
-    function generateNewLetter(caseId) {
-        if (!confirm("Apakah Anda yakin ingin memproses/mencetak ulang surat ini?")) return;
+    async function generateNewLetter(caseId) {
+        const result = await Swal.fire({
+            title: 'Generate Surat?',
+            text: "Apakah Anda yakin ingin memproses/mencetak ulang surat ini?",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonText: 'Ya, Generate!',
+            cancelButtonText: 'Batal',
+            confirmButtonColor: '#4f46e5',
+            cancelButtonColor: '#ef4444'
+        });
 
-        // Simulate loading state if desired
+        if (!result.isConfirmed) return;
 
         fetch(`/documents/generate-letter/${caseId}`, { method: "POST" })
             .then(res => res.json())
             .then(data => {
-                if (data.error) alert("❌ " + data.error);
-                else {
-                    alert("✅ Surat berhasil digenerate!");
+                if (data.error) {
+                    Swal.fire('Gagal', data.error, 'error');
+                } else {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Berhasil!',
+                        text: 'Surat berhasil digenerate!',
+                        timer: 1500,
+                        showConfirmButton: false
+                    });
                     loadManagementData();
                 }
             })
-            .catch(err => {
-                alert("Terjadi kesalahan.");
-                console.error(err);
+            .catch(() => {
+                Swal.fire('Error', 'Terjadi kesalahan saat generate surat.', 'error');
             });
     }
 
-    function escapeHtml(str) {
-        if (!str) return '';
-        return str.replace(/[&<>]/g, function (m) {
-            if (m === '&') return '&amp;';
-            if (m === '<') return '&lt;';
-            if (m === '>') return '&gt;';
-            return m;
-        });
+    function refreshData() {
+        const btn = document.querySelector('.btn-premium-refresh');
+        const icon = btn.querySelector('i');
+        icon.classList.add('fa-spin');
+        btn.disabled = true;
+
+        loadManagementData();
+
+        setTimeout(() => {
+            icon.classList.remove('fa-spin');
+            btn.disabled = false;
+        }, 800);
     }
 
     // ======================
     // EVENT LISTENERS
     // ======================
-    document.getElementById("searchInput").addEventListener("keyup", function() {
-        currentPage = 1; // Reset to page 1 on search
-        renderLetters();
-    });
-    document.getElementById("filterStatus").addEventListener("change", function() {
-        currentPage = 1; // Reset to page 1 on filter
-        renderLetters();
-    });
-    document.getElementById("filterType").addEventListener("change", function() {
-        currentPage = 1; // Reset to page 1 on filter
+    document.getElementById("searchInput").addEventListener("keyup", function () {
+        currentPage = 1;
         renderLetters();
     });
 
-    // Initial Load
+    document.getElementById("filterStatus").addEventListener("change", function () {
+        currentPage = 1;
+        renderLetters();
+    });
+
+    document.getElementById("filterType").addEventListener("change", function () {
+        currentPage = 1;
+        renderLetters();
+    });
+
+    // ======================
+    // INIT
+    // ======================
     document.addEventListener("DOMContentLoaded", loadManagementData);
+
+    // Refresh button style
+    const style = document.createElement('style');
+    style.textContent = `
+        .btn-premium-refresh {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            border: 2px solid #e2e8f0;
+            background: white;
+            color: #64748b;
+            transition: var(--transition-smooth);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .btn-premium-refresh:hover {
+            border-color: #4f46e5;
+            color: #4f46e5;
+            background: #eef2ff;
+            transform: rotate(45deg);
+        }
+        .btn-premium-refresh:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+    `;
+    document.head.appendChild(style);
 </script>
 {% endblock %}

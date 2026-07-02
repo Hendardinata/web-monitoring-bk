@@ -33,7 +33,7 @@
         background: var(--glass-white);
         backdrop-filter: blur(0px);
         border-radius: 32px;
-        border: 1px solid rgba(255,255,255,0.5);
+        border: 1px solid rgba(255, 255, 255, 0.5);
         box-shadow: var(--card-shadow);
         transition: var(--transition-smooth);
         overflow: hidden;
@@ -59,7 +59,7 @@
         right: -10%;
         width: 300px;
         height: 300px;
-        background: rgba(255,255,255,0.1);
+        background: rgba(255, 255, 255, 0.1);
         border-radius: 50%;
         pointer-events: none;
     }
@@ -71,7 +71,7 @@
         left: -5%;
         width: 200px;
         height: 200px;
-        background: rgba(255,255,255,0.08);
+        background: rgba(255, 255, 255, 0.08);
         border-radius: 50%;
         pointer-events: none;
     }
@@ -86,19 +86,19 @@
         font-weight: 700;
         font-size: 0.9rem;
         transition: var(--transition-smooth);
-        box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
     }
 
     .btn-premium-primary:hover {
         transform: translateY(-3px);
-        box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
         background: white;
         color: #4338ca;
     }
 
     /* Stats Badge */
     .stats-badge {
-        background: rgba(255,255,255,0.2);
+        background: rgba(255, 255, 255, 0.2);
         backdrop-filter: blur(10px);
         border-radius: 40px;
         padding: 0.3rem 1rem;
@@ -111,7 +111,7 @@
     .icon-circle {
         width: 48px;
         height: 48px;
-        background: linear-gradient(135deg, rgba(79,70,229,0.1) 0%, rgba(124,58,237,0.1) 100%);
+        background: linear-gradient(135deg, rgba(79, 70, 229, 0.1) 0%, rgba(124, 58, 237, 0.1) 100%);
         border-radius: 24px;
         display: flex;
         align-items: center;
@@ -134,9 +134,10 @@
         transition: var(--transition-smooth);
         background: white;
     }
+
     .select-premium:focus {
         border-color: #4f46e5;
-        box-shadow: 0 0 0 3px rgba(79,70,229,0.1);
+        box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
         outline: none;
     }
 
@@ -172,7 +173,7 @@
         border-radius: 50%;
         background: var(--gradient-primary);
         border: 2px solid white;
-        box-shadow: 0 2px 6px rgba(79,70,229,0.3);
+        box-shadow: 0 2px 6px rgba(79, 70, 229, 0.3);
         z-index: 2;
     }
 
@@ -206,7 +207,7 @@
     .timeline-card-premium:hover {
         transform: translateX(6px);
         border-color: #e0e7ff;
-        box-shadow: 0 12px 24px -12px rgba(79,70,229,0.15);
+        box-shadow: 0 12px 24px -12px rgba(79, 70, 229, 0.15);
     }
 
     /* Badge Status Premium */
@@ -218,6 +219,7 @@
         font-weight: 600;
         font-size: 0.7rem;
     }
+
     .badge-status-completed {
         background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
         color: #065f46;
@@ -226,6 +228,7 @@
         font-weight: 600;
         font-size: 0.7rem;
     }
+
     .badge-status-canceled {
         background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);
         color: #991b1b;
@@ -259,10 +262,12 @@
         font-size: 0.75rem;
         transition: var(--transition-smooth);
     }
+
     .btn-complete:hover {
         transform: scale(0.96);
-        box-shadow: 0 6px 14px rgba(16,185,129,0.3);
+        box-shadow: 0 6px 14px rgba(16, 185, 129, 0.3);
     }
+
     .btn-cancel-premium {
         background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
         border: none;
@@ -273,19 +278,21 @@
         font-size: 0.75rem;
         transition: var(--transition-smooth);
     }
+
     .btn-cancel-premium:hover {
         transform: scale(0.96);
-        box-shadow: 0 6px 14px rgba(239,68,68,0.3);
+        box-shadow: 0 6px 14px rgba(239, 68, 68, 0.3);
     }
 
     /* Modal Premium */
     .modal-premium .modal-content {
         border-radius: 40px;
         border: none;
-        box-shadow: 0 40px 60px -20px rgba(0,0,0,0.3);
+        box-shadow: 0 40px 60px -20px rgba(0, 0, 0, 0.3);
     }
 
-    .input-premium, .select-premium-modal {
+    .input-premium,
+    .select-premium-modal {
         border-radius: 20px;
         border: 2px solid #e2e8f0;
         padding: 0.8rem 1rem;
@@ -293,11 +300,14 @@
         font-size: 0.9rem;
         width: 100%;
     }
-    .input-premium:focus, .select-premium-modal:focus {
+
+    .input-premium:focus,
+    .select-premium-modal:focus {
         border-color: #4f46e5;
-        box-shadow: 0 0 0 4px rgba(79,70,229,0.1);
+        box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
         outline: none;
     }
+
     textarea.input-premium {
         resize: vertical;
         min-height: 80px;
@@ -317,6 +327,7 @@
             opacity: 0;
             transform: translateY(20px);
         }
+
         to {
             opacity: 1;
             transform: translateY(0);
@@ -330,6 +341,48 @@
     /* Small text utility */
     .text-small {
         font-size: 0.7rem;
+    }
+
+    /* ===== PAGINATION PREMIUM - SAMA DENGAN HALAMAN LAIN ===== */
+    .pagination-premium .page-item .page-link {
+        border: none;
+        border-radius: 40px;
+        padding: 0.5rem 0.9rem;
+        font-weight: 600;
+        font-size: 0.8rem;
+        color: #64748b;
+        background: transparent;
+        transition: var(--transition-smooth);
+        margin: 0 2px;
+    }
+
+    .pagination-premium .page-item .page-link:hover {
+        background: #eef2ff;
+        color: #4f46e5;
+    }
+
+    .pagination-premium .page-item.active .page-link {
+        background: var(--gradient-primary);
+        color: white;
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    .pagination-premium .page-item.disabled .page-link {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+
+    .pagination-premium .page-item .page-link i {
+        font-size: 0.7rem;
+    }
+
+    /* Responsive pagination */
+    @media (max-width: 480px) {
+        .pagination-premium .page-item .page-link {
+            padding: 0.35rem 0.6rem;
+            font-size: 0.7rem;
+            margin: 0 1px;
+        }
     }
 </style>
 
@@ -417,7 +470,7 @@
                     <p class="text-muted small mb-0">Klik "Tambah Konseling" untuk memulai sesi baru</p>
                 </div>
             </div>
-            <!-- PAGINATION CONTAINER -->
+            <!-- PAGINATION CONTAINER - PREMIUM -->
             <div id="pagination-container" class="mt-4 d-flex justify-content-center"></div>
         </div>
     </div>
@@ -439,11 +492,13 @@
             <div class="modal-body px-4 pb-3">
                 <div class="row g-3">
                     <div class="col-md-6">
-                        <label class="form-label fw-semibold small text-secondary">Pilih Siswa <span class="text-danger">*</span></label>
+                        <label class="form-label fw-semibold small text-secondary">Pilih Siswa <span
+                                class="text-danger">*</span></label>
                         <select id="student_id" class="form-control select-premium-modal"></select>
                     </div>
                     <div class="col-md-6">
-                        <label class="form-label fw-semibold small text-secondary">Tipe Konseling <span class="text-danger">*</span></label>
+                        <label class="form-label fw-semibold small text-secondary">Tipe Konseling <span
+                                class="text-danger">*</span></label>
                         <select id="type" class="form-control select-premium-modal">
                             <option value="case">Dengan Kasus</option>
                             <option value="general">Tanpa Kasus (Umum)</option>
@@ -458,8 +513,10 @@
                     </div>
                     <div class="col-md-6">
                         <label class="form-label fw-semibold small text-secondary">Pengurangan Poin</label>
-                        <input type="number" id="points" class="form-control input-premium" placeholder="Masukkan jumlah poin" oninput="handlePointInput()">
-                        <small id="point-info" class="text-muted text-small">* Akan divalidasi sesuai aturan sistem</small>
+                        <input type="number" id="points" class="form-control input-premium"
+                            placeholder="Masukkan jumlah poin" oninput="handlePointInput()">
+                        <small id="point-info" class="text-muted text-small">* Akan divalidasi sesuai aturan
+                            sistem</small>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label fw-semibold small text-secondary">Batas Tanggal</label>
@@ -468,11 +525,13 @@
                     </div>
                     <div class="col-12">
                         <label class="form-label fw-semibold small text-secondary">Catatan Konseling</label>
-                        <textarea id="notes" class="form-control input-premium" rows="2" placeholder="Catatan selama sesi konseling..."></textarea>
+                        <textarea id="notes" class="form-control input-premium" rows="2"
+                            placeholder="Catatan selama sesi konseling..."></textarea>
                     </div>
                     <div class="col-12">
                         <label class="form-label fw-semibold small text-secondary">Tindak Lanjut</label>
-                        <textarea id="follow_up" class="form-control input-premium" rows="2" placeholder="Rencana tindak lanjut setelah konseling..."></textarea>
+                        <textarea id="follow_up" class="form-control input-premium" rows="2"
+                            placeholder="Rencana tindak lanjut setelah konseling..."></textarea>
                     </div>
                 </div>
             </div>
@@ -486,109 +545,110 @@
     </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
-// ========== SEMUA FUNGSI ASLI DIJAGA ==========
-let rawData = []
-let filteredData = []
-let currentPage = 1
-const itemsPerPage = 10
-let currentMaxPoint = 0
+    // ========== SEMUA FUNGSI ASLI DIJAGA ==========
+    let rawData = []
+    let filteredData = []
+    let currentPage = 1
+    const itemsPerPage = 10
+    let currentMaxPoint = 0
 
-const urlParams = new URLSearchParams(window.location.search)
-const selectedStudentId = urlParams.get("student_id")
+    const urlParams = new URLSearchParams(window.location.search)
+    const selectedStudentId = urlParams.get("student_id")
 
-function updateStats(data) {
-    const totalSpan = document.getElementById("stat-total")
-    const ongoingSpan = document.getElementById("stat-ongoing")
-    const completedSpan = document.getElementById("stat-completed")
-    
-    if (totalSpan) totalSpan.innerText = data.length
-    if (ongoingSpan) ongoingSpan.innerText = data.filter(c => c.status === "ongoing").length
-    if (completedSpan) completedSpan.innerText = data.filter(c => c.status === "completed").length
-}
+    function updateStats(data) {
+        const totalSpan = document.getElementById("stat-total")
+        const ongoingSpan = document.getElementById("stat-ongoing")
+        const completedSpan = document.getElementById("stat-completed")
 
-// =====================
-// 🔥 LOAD STUDENTS
-// =====================
-function loadStudents() {
-    fetch("/students/")
-        .then(res => res.json())
-        .then(data => {
-            const formSelect = document.getElementById("student_id")
-            const filterSelect = document.getElementById("filter-student")
-            
-            formSelect.innerHTML = "<option value=''>-- Pilih Siswa --</option>"
-            filterSelect.innerHTML = "<option value=''>Semua Siswa</option>"
-            
-            data.forEach(s => {
-                formSelect.innerHTML += `<option value="${s._id}">${s.name} (${s.class || '-'})</option>`
-                filterSelect.innerHTML += `<option value="${s._id}">${s.name}</option>`
-            })
-            
-            if (selectedStudentId) {
-                setTimeout(() => {
-                    formSelect.value = selectedStudentId
-                    handleStudentChange(selectedStudentId)
-                }, 100)
-            }
-        })
-}
-
-// =====================
-// 🔥 LOAD COUNSELING
-// =====================
-function loadData() {
-    fetch("/counseling/")
-        .then(res => res.json())
-        .then(data => {
-            rawData = data
-            filteredData = data
-            updateStats(data)
-            renderData()
-        })
-}
-
-// =====================
-// 🔥 RENDER PREMIUM & PAGINATION
-// =====================
-function renderData() {
-    const el = document.getElementById("counseling-list")
-    el.innerHTML = ""
-    
-    if (!filteredData || filteredData.length === 0) {
-        document.getElementById("empty-state").classList.remove("d-none")
-        renderPagination(0, 1)
-        return
+        if (totalSpan) totalSpan.innerText = data.length
+        if (ongoingSpan) ongoingSpan.innerText = data.filter(c => c.status === "ongoing").length
+        if (completedSpan) completedSpan.innerText = data.filter(c => c.status === "completed").length
     }
-    
-    document.getElementById("empty-state").classList.add("d-none")
-    const today = new Date().toISOString().slice(0,10)
-    
-    const totalPages = Math.ceil(filteredData.length / itemsPerPage)
-    if (currentPage > totalPages) currentPage = totalPages
-    if (currentPage < 1) currentPage = 1
-    
-    const start = (currentPage - 1) * itemsPerPage
-    const paginatedData = filteredData.slice(start, start + itemsPerPage)
-    
-    paginatedData.forEach(c => {
-        // Auto cancel if deadline passed
-        if (c.status === "ongoing" && c.deadline && c.deadline.slice(0,10) < today) {
-            cancel(c._id, true)
+
+    // =====================
+    // 🔥 LOAD STUDENTS
+    // =====================
+    function loadStudents() {
+        fetch("/students/")
+            .then(res => res.json())
+            .then(data => {
+                const formSelect = document.getElementById("student_id")
+                const filterSelect = document.getElementById("filter-student")
+
+                formSelect.innerHTML = "<option value=''>-- Pilih Siswa --</option>"
+                filterSelect.innerHTML = "<option value=''>Semua Siswa</option>"
+
+                data.forEach(s => {
+                    formSelect.innerHTML += `<option value="${s._id}">${s.name} (${s.class || '-'})</option>`
+                    filterSelect.innerHTML += `<option value="${s._id}">${s.name}</option>`
+                })
+
+                if (selectedStudentId) {
+                    setTimeout(() => {
+                        formSelect.value = selectedStudentId
+                        handleStudentChange(selectedStudentId)
+                    }, 100)
+                }
+            })
+    }
+
+    // =====================
+    // 🔥 LOAD COUNSELING
+    // =====================
+    function loadData() {
+        fetch("/counseling/")
+            .then(res => res.json())
+            .then(data => {
+                rawData = data
+                filteredData = data
+                updateStats(data)
+                renderData()
+            })
+    }
+
+    // =====================
+    // 🔥 RENDER PREMIUM & PAGINATION
+    // =====================
+    function renderData() {
+        const el = document.getElementById("counseling-list")
+        el.innerHTML = ""
+
+        if (!filteredData || filteredData.length === 0) {
+            document.getElementById("empty-state").classList.remove("d-none")
+            renderPagination(0, 1)
+            return
         }
-        
-        let statusClass = "badge-status-ongoing"
-        let statusText = "Ongoing"
-        if (c.status === "completed") {
-            statusClass = "badge-status-completed"
-            statusText = "Selesai"
-        }
-        if (c.status === "canceled") {
-            statusClass = "badge-status-canceled"
-            statusText = "Dibatalkan"
-        }
-        
-        el.innerHTML += `
+
+        document.getElementById("empty-state").classList.add("d-none")
+        const today = new Date().toISOString().slice(0, 10)
+
+        const totalPages = Math.ceil(filteredData.length / itemsPerPage)
+        if (currentPage > totalPages) currentPage = totalPages
+        if (currentPage < 1) currentPage = 1
+
+        const start = (currentPage - 1) * itemsPerPage
+        const paginatedData = filteredData.slice(start, start + itemsPerPage)
+
+        paginatedData.forEach(c => {
+            // Auto cancel if deadline passed
+            if (c.status === "ongoing" && c.deadline && c.deadline.slice(0, 10) < today) {
+                cancel(c._id, true)
+            }
+
+            let statusClass = "badge-status-ongoing"
+            let statusText = "Ongoing"
+            if (c.status === "completed") {
+                statusClass = "badge-status-completed"
+                statusText = "Selesai"
+            }
+            if (c.status === "canceled") {
+                statusClass = "badge-status-canceled"
+                statusText = "Dibatalkan"
+            }
+
+            el.innerHTML += `
             <div class="timeline-item-premium">
                 <div class="timeline-card-premium">
                     <div class="d-flex flex-column flex-sm-row justify-content-between align-items-sm-start gap-2">
@@ -599,7 +659,7 @@ function renderData() {
                             </div>
                             ${c.notes ? `<p class="text-muted small mb-2">📝 ${escapeHtml(c.notes.substring(0, 100))}${c.notes.length > 100 ? '...' : ''}</p>` : ''}
                             ${c.follow_up ? `<small class="text-muted d-block mb-2"><i class="fas fa-clipboard-list me-1"></i> Tindak Lanjut: ${escapeHtml(c.follow_up.substring(0, 80))}${c.follow_up.length > 80 ? '...' : ''}</small>` : ''}
-                            ${c.deadline ? `<small class="text-warning d-flex align-items-center gap-1"><i class="fas fa-calendar-alt"></i> Deadline: ${c.deadline.slice(0,10)}</small>` : ''}
+                            ${c.deadline ? `<small class="text-warning d-flex align-items-center gap-1"><i class="fas fa-calendar-alt"></i> Deadline: ${c.deadline.slice(0, 10)}</small>` : ''}
                         </div>
                         <div class="d-flex flex-wrap align-items-center gap-2">
                             ${c.points > 0 ? `<span class="badge-point-premium"><i class="fas fa-minus-circle"></i> -${c.points} Poin</span>` : ''}
@@ -619,240 +679,291 @@ function renderData() {
                 </div>
             </div>
         `
-    })
-    
-    renderPagination(totalPages, currentPage)
-}
+        })
 
-function renderPagination(totalPages, current) {
-    const container = document.getElementById("pagination-container")
-    container.innerHTML = ""
-    
-    if (totalPages <= 1) return
-    
-    let html = '<ul class="pagination pagination-sm mb-0">'
-    
-    html += `
+        renderPagination(totalPages, currentPage)
+    }
+
+    // =====================
+    // 🔥 RENDER PAGINATION PREMIUM
+    // =====================
+    function renderPagination(totalPages, current) {
+        const container = document.getElementById("pagination-container")
+        container.innerHTML = ""
+
+        if (totalPages <= 1) return
+
+        let html = '<ul class="pagination pagination-premium mb-0">'
+
+        // Prev Button
+        html += `
         <li class="page-item ${current === 1 ? 'disabled' : ''}">
             <a class="page-link" href="javascript:void(0)" onclick="changePage(${current - 1})">
                 <i class="fas fa-chevron-left"></i>
             </a>
         </li>
     `
-    
-    for (let i = 1; i <= totalPages; i++) {
-        if (totalPages > 5 && (i < current - 2 || i > current + 2)) {
-            if (i === 1 || i === totalPages) {
-                // Always show first and last
-            } else if (i === current - 3 || i === current + 3) {
+
+        // Page Numbers - show max 5 with smart ellipsis
+        let startPage = Math.max(1, current - 2)
+        let endPage = Math.min(totalPages, current + 2)
+
+        if (startPage > 1) {
+            html += `<li class="page-item"><a class="page-link" href="javascript:void(0)" onclick="changePage(1)">1</a></li>`
+            if (startPage > 2) {
                 html += `<li class="page-item disabled"><span class="page-link">...</span></li>`
             }
-            if (i !== 1 && i !== totalPages) continue
         }
-        
-        html += `
+
+        for (let i = startPage; i <= endPage; i++) {
+            html += `
             <li class="page-item ${current === i ? 'active' : ''}">
                 <a class="page-link" href="javascript:void(0)" onclick="changePage(${i})">${i}</a>
             </li>
         `
-    }
-    
-    html += `
+        }
+
+        if (endPage < totalPages) {
+            if (endPage < totalPages - 1) {
+                html += `<li class="page-item disabled"><span class="page-link">...</span></li>`
+            }
+            html += `<li class="page-item"><a class="page-link" href="javascript:void(0)" onclick="changePage(${totalPages})">${totalPages}</a></li>`
+        }
+
+        // Next Button
+        html += `
         <li class="page-item ${current === totalPages ? 'disabled' : ''}">
             <a class="page-link" href="javascript:void(0)" onclick="changePage(${current + 1})">
                 <i class="fas fa-chevron-right"></i>
             </a>
         </li>
     `
-    
-    html += '</ul>'
-    container.innerHTML = html
-}
 
-function changePage(page) {
-    currentPage = page
-    renderData()
-    window.scrollTo({ top: document.getElementById('counseling-list').offsetTop - 100, behavior: 'smooth' })
-}
+        html += '</ul>'
+        container.innerHTML = html
+    }
 
-function escapeHtml(str) {
-    if (!str) return ''
-    return str.replace(/[&<>]/g, function(m) {
-        if (m === '&') return '&amp;';
-        if (m === '<') return '&lt;';
-        if (m === '>') return '&gt;';
-        return m;
-    })
-}
+    function changePage(page) {
+        currentPage = page
+        renderData()
+        const listEl = document.getElementById('counseling-list')
+        if (listEl) {
+            listEl.scrollIntoView({ behavior: 'smooth', block: 'start' })
+        }
+    }
 
-// =====================
-// 🔥 FILTER
-// =====================
-document.getElementById("filter-student").addEventListener("change", filterData)
-document.getElementById("filter-status").addEventListener("change", filterData)
+    function escapeHtml(str) {
+        if (!str) return ''
+        return str.replace(/[&<>]/g, function (m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        })
+    }
 
-function filterData() {
-    const studentId = document.getElementById("filter-student").value
-    const status = document.getElementById("filter-status").value
-    filteredData = rawData.filter(c => {
-        const matchStudent = studentId ? c.student_id === studentId : true
-        const matchStatus = status ? c.status === status : true
-        return matchStudent && matchStatus
-    })
-    currentPage = 1
-    renderData()
-}
+    // =====================
+    // 🔥 FILTER
+    // =====================
+    document.getElementById("filter-student").addEventListener("change", filterData)
+    document.getElementById("filter-status").addEventListener("change", filterData)
 
-// =====================
-// 🔥 CASE LOGIC
-// =====================
-function loadCasesByStudent(studentId) {
-    fetch("/cases/")
-        .then(res => res.json())
-        .then(data => {
-            const select = document.getElementById("case_id")
-            select.innerHTML = "<option value=''>-- Pilih Kasus --</option>"
-            const filtered = data.filter(c => c.student_id === studentId && (c.status === "open" || c.status === "ongoing"))
-            filtered.forEach(c => {
-                const max = Math.floor(c.points / 2)
-                select.innerHTML += `<option value="${c._id}" data-max="${max}">${c.category_name || c.custom_category || 'Kasus'} (max poin: ${max})</option>`
+    function filterData() {
+        const studentId = document.getElementById("filter-student").value
+        const status = document.getElementById("filter-status").value
+        filteredData = rawData.filter(c => {
+            const matchStudent = studentId ? c.student_id === studentId : true
+            const matchStatus = status ? c.status === status : true
+            return matchStudent && matchStatus
+        })
+        currentPage = 1
+        renderData()
+    }
+
+    // =====================
+    // 🔥 CASE LOGIC
+    // =====================
+    function loadCasesByStudent(studentId) {
+        fetch("/cases/")
+            .then(res => res.json())
+            .then(data => {
+                const select = document.getElementById("case_id")
+                select.innerHTML = "<option value=''>-- Pilih Kasus --</option>"
+                const filtered = data.filter(c => c.student_id === studentId && (c.status === "open" || c.status === "ongoing"))
+                filtered.forEach(c => {
+                    const max = Math.floor(c.points / 2)
+                    select.innerHTML += `<option value="${c._id}" data-max="${max}">${c.category_name || c.custom_category || 'Kasus'} (max poin: ${max})</option>`
+                })
             })
+    }
+
+    function setGeneralMax(studentId) {
+        fetch(`/students/${studentId}`)
+            .then(res => res.json())
+            .then(s => {
+                currentMaxPoint = Math.floor((s.total_points || 0) / 4)
+                const input = document.getElementById("points")
+                input.value = ""
+                input.max = currentMaxPoint
+                input.placeholder = `Max: ${currentMaxPoint} poin`
+            })
+    }
+
+    function handleTypeChange() {
+        const type = document.getElementById("type").value
+        const studentId = document.getElementById("student_id").value
+        const caseContainer = document.getElementById("case-container")
+        if (type === "general") {
+            caseContainer.style.display = "none"
+            if (studentId) setGeneralMax(studentId)
+        } else {
+            caseContainer.style.display = "block"
+            currentMaxPoint = 0
+        }
+    }
+
+    function handleStudentChange(studentId) {
+        const type = document.getElementById("type").value
+        if (type === "case") {
+            loadCasesByStudent(studentId)
+        } else {
+            setGeneralMax(studentId)
+        }
+    }
+
+    function handleCaseChange() {
+        const select = document.getElementById("case_id")
+        const selected = select.options[select.selectedIndex]
+        const max = parseInt(selected.getAttribute("data-max")) || 0
+        currentMaxPoint = max
+        const input = document.getElementById("points")
+        input.value = ""
+        input.max = max
+        input.placeholder = `Max: ${max} poin`
+    }
+
+    function handlePointInput() {
+        const input = document.getElementById("points")
+        let value = parseInt(input.value)
+        if (isNaN(value)) return
+        if (value > currentMaxPoint) input.value = currentMaxPoint
+        if (value < 0) input.value = 0
+    }
+
+    // =====================
+    // 🔥 CREATE
+    // =====================
+    // =====================
+    // 🔥 CREATE
+    // =====================
+    function createCounseling() {
+        const btn = document.getElementById("submitCounselingBtn")
+        const studentId = document.getElementById("student_id").value
+        const type = document.getElementById("type").value
+        const caseId = document.getElementById("case_id").value
+        const points = parseInt(document.getElementById("points").value || 0)
+        const deadline = document.getElementById("deadline").value
+
+        if (!studentId) return Swal.fire('Peringatan', 'Pilih siswa terlebih dahulu', 'warning')
+        if (type === "case" && !caseId) return Swal.fire('Peringatan', 'Pilih kasus yang akan ditangani', 'warning')
+
+        const originalText = btn.innerHTML
+        btn.disabled = true
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Menyimpan...'
+
+        const data = {
+            student_id: studentId,
+            type: type,
+            case_id: type === "case" ? caseId : null,
+            points: points,
+            deadline: deadline,
+            notes: document.getElementById("notes").value,
+            follow_up: document.getElementById("follow_up").value
+        }
+
+        fetch("/counseling/", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
         })
-}
+            .then(res => res.json())
+            .then(() => {
+                const modal = bootstrap.Modal.getInstance(document.getElementById('modalAdd'))
+                if (modal) modal.hide()
+                document.getElementById("notes").value = ""
+                document.getElementById("follow_up").value = ""
+                document.getElementById("points").value = ""
+                document.getElementById("deadline").value = ""
 
-function setGeneralMax(studentId) {
-    fetch(`/students/${studentId}`)
-        .then(res => res.json())
-        .then(s => {
-            currentMaxPoint = Math.floor((s.total_points || 0) / 4)
-            const input = document.getElementById("points")
-            input.value = ""
-            input.max = currentMaxPoint
-            input.placeholder = `Max: ${currentMaxPoint} poin`
-        })
-}
-
-function handleTypeChange() {
-    const type = document.getElementById("type").value
-    const studentId = document.getElementById("student_id").value
-    const caseContainer = document.getElementById("case-container")
-    if (type === "general") {
-        caseContainer.style.display = "none"
-        if (studentId) setGeneralMax(studentId)
-    } else {
-        caseContainer.style.display = "block"
-        currentMaxPoint = 0
+                // 🔥 REFRESH HALAMAN SETELAH BERHASIL TAMBAH DATA
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Berhasil',
+                    text: 'Sesi konseling berhasil ditambahkan',
+                    timer: 1500,
+                    showConfirmButton: false
+                }).then(() => {
+                    location.reload()
+                })
+            })
+            .catch(() => {
+                Swal.fire('Error', 'Gagal menyimpan data', 'error')
+                btn.disabled = false
+                btn.innerHTML = originalText
+            })
+            .finally(() => {
+                btn.disabled = false
+                btn.innerHTML = originalText
+            })
     }
-}
 
-function handleStudentChange(studentId) {
-    const type = document.getElementById("type").value
-    if (type === "case") {
-        loadCasesByStudent(studentId)
-    } else {
-        setGeneralMax(studentId)
+    // =====================
+    // 🔥 COMPLETE
+    // =====================
+    async function complete(id) {
+        const result = await Swal.fire({
+            title: 'Selesai?',
+            text: "Selesaikan sesi konseling ini?",
+            icon: 'question',
+            showCancelButton: true,
+            confirmButtonText: 'Ya, Selesaikan!'
+        });
+        if (!result.isConfirmed) return;
+
+        fetch(`/counseling/complete/${id}`, { method: "POST" })
+            .then(() => loadData())
+            .catch(() => Swal.fire('Error', 'Gagal update status', 'error'))
     }
-}
 
-function handleCaseChange() {
-    const select = document.getElementById("case_id")
-    const selected = select.options[select.selectedIndex]
-    const max = parseInt(selected.getAttribute("data-max")) || 0
-    currentMaxPoint = max
-    const input = document.getElementById("points")
-    input.value = ""
-    input.max = max
-    input.placeholder = `Max: ${max} poin`
-}
-
-function handlePointInput() {
-    const input = document.getElementById("points")
-    let value = parseInt(input.value)
-    if (isNaN(value)) return
-    if (value > currentMaxPoint) input.value = currentMaxPoint
-    if (value < 0) input.value = 0
-}
-
-// =====================
-// 🔥 CREATE
-// =====================
-function createCounseling() {
-    const btn = document.getElementById("submitCounselingBtn")
-    const studentId = document.getElementById("student_id").value
-    const type = document.getElementById("type").value
-    const caseId = document.getElementById("case_id").value
-    const points = parseInt(document.getElementById("points").value || 0)
-    const deadline = document.getElementById("deadline").value
-    
-    if (!studentId) return alert("⚠️ Pilih siswa terlebih dahulu")
-    if (type === "case" && !caseId) return alert("⚠️ Pilih kasus yang akan ditangani")
-    
-    const originalText = btn.innerHTML
-    btn.disabled = true
-    btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Menyimpan...'
-    
-    const data = {
-        student_id: studentId,
-        type: type,
-        case_id: type === "case" ? caseId : null,
-        points: points,
-        deadline: deadline,
-        notes: document.getElementById("notes").value,
-        follow_up: document.getElementById("follow_up").value
+    // =====================
+    // 🔥 CANCEL
+    // =====================
+    async function cancel(id, silent = false) {
+        if (!silent) {
+            const result = await Swal.fire({
+                title: 'Batalkan?',
+                text: "Batalkan sesi konseling ini?",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#ef4444',
+                confirmButtonText: 'Ya, Batalkan!'
+            });
+            if (!result.isConfirmed) return;
+        }
+        fetch(`/counseling/cancel/${id}`, { method: "POST" })
+            .then(() => loadData())
+            .catch(() => Swal.fire('Error', 'Gagal membatalkan', 'error'))
     }
-    
-    fetch("/counseling/", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data)
-    })
-    .then(res => res.json())
-    .then(() => {
-        const modal = bootstrap.Modal.getInstance(document.getElementById('modalAdd'))
-        if (modal) modal.hide()
-        document.getElementById("notes").value = ""
-        document.getElementById("follow_up").value = ""
-        document.getElementById("points").value = ""
-        document.getElementById("deadline").value = ""
+
+    // =====================
+    // 🔥 EVENTS
+    // =====================
+    document.addEventListener("DOMContentLoaded", () => {
+        document.getElementById("type").addEventListener("change", handleTypeChange)
+        document.getElementById("student_id").addEventListener("change", e => handleStudentChange(e.target.value))
+        document.getElementById("case_id").addEventListener("change", handleCaseChange)
+        loadStudents()
         loadData()
-        alert("✅ Sesi konseling berhasil ditambahkan")
     })
-    .catch(() => alert("❌ Gagal menyimpan data"))
-    .finally(() => {
-        btn.disabled = false
-        btn.innerHTML = originalText
-    })
-}
-
-// =====================
-// 🔥 COMPLETE
-// =====================
-function complete(id) {
-    if (!confirm("✅ Selesaikan sesi konseling ini?")) return
-    fetch(`/counseling/complete/${id}`, { method: "POST" })
-        .then(() => loadData())
-        .catch(() => alert("Gagal update status"))
-}
-
-// =====================
-// 🔥 CANCEL
-// =====================
-function cancel(id, silent = false) {
-    if (!silent && !confirm("❌ Batalkan sesi konseling ini?")) return
-    fetch(`/counseling/cancel/${id}`, { method: "POST" })
-        .then(() => loadData())
-        .catch(() => alert("Gagal membatalkan"))
-}
-
-// =====================
-// 🔥 EVENTS
-// =====================
-document.addEventListener("DOMContentLoaded", () => {
-    document.getElementById("type").addEventListener("change", handleTypeChange)
-    document.getElementById("student_id").addEventListener("change", e => handleStudentChange(e.target.value))
-    document.getElementById("case_id").addEventListener("change", handleCaseChange)
-    loadStudents()
-    loadData()
-})
 </script>
 {% endblock %}

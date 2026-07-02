@@ -13,6 +13,7 @@ category_bp = Blueprint("category", __name__, url_prefix="/categories")
 # ======================
 @category_bp.route("/page")
 @login_required
+@permission_required('categories')
 def page():
     return render_template("category/index.html")
 
@@ -22,6 +23,7 @@ def page():
 # ======================
 @category_bp.route("/all", methods=["GET"])
 @login_required
+@permission_required('categories')
 def get_all():
     db = get_db()
 
@@ -38,6 +40,7 @@ def get_all():
 # ======================
 @category_bp.route("/pending", methods=["GET"])
 @login_required
+@permission_required('categories')
 def pending():
     return jsonify(get_pending_categories())
 

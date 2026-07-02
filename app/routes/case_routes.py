@@ -12,6 +12,7 @@ case_bp = Blueprint("case", __name__, url_prefix="/cases")
 # =====================
 @case_bp.route("/page")
 @login_required
+@permission_required('cases')
 def page():
     return render_template("cases/index.html")
 
@@ -39,5 +40,6 @@ def create():
 # =====================
 @case_bp.route("/", methods=["GET"])
 @login_required
+@permission_required('cases')
 def get_all():
     return jsonify(get_cases(current_user))

@@ -386,6 +386,7 @@
     </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
 // ========== ALL ORIGINAL LOGIC PRESERVED & ENHANCED ==========
 let catData = []
@@ -606,8 +607,8 @@ function addCategory() {
     const points = parseInt(document.getElementById("category_points").value)
     const btn = document.getElementById("submitCategoryBtn")
 
-    if (!name) return alert("⚠️ Nama kategori wajib diisi")
-    if (isNaN(points) || points <= 0) return alert("⚠️ Point harus lebih dari 0")
+    if (!name) return Swal.fire('Peringatan', 'Nama kategori wajib diisi', 'warning')
+    if (isNaN(points) || points <= 0) return Swal.fire('Peringatan', 'Point harus lebih dari 0', 'warning')
 
     const originalText = btn.innerHTML
     btn.disabled = true
@@ -620,7 +621,7 @@ function addCategory() {
     })
     .then(res => res.json())
     .then(res => {
-        alert(res.message || "Kategori berhasil ditambahkan")
+        Swal.fire({icon: 'success', title: 'Berhasil', text: res.message || "Kategori berhasil ditambahkan", timer: 1500, showConfirmButton: false})
         document.getElementById("category_name").value = ""
         document.getElementById("category_points").value = ""
         loadPending()
@@ -630,7 +631,7 @@ function addCategory() {
     })
     .catch(err => {
         console.error(err)
-        alert("Terjadi kesalahan server")
+        Swal.fire('Error', 'Terjadi kesalahan server', 'error')
     })
     .finally(() => {
         btn.disabled = false
@@ -641,31 +642,48 @@ function addCategory() {
 // ======================
 // 🔥 APPROVE
 // ======================
-function approveCategory(id) {
-    if (!confirm("✅ Setujui kategori ini? Kategori akan langsung aktif dan dapat digunakan.")) return
+async function approveCategory(id) {
+    const result = await Swal.fire({
+        title: 'Setujui Kategori?',
+        text: "Setujui kategori ini? Kategori akan langsung aktif dan dapat digunakan.",
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'Ya, Setujui!'
+    });
+    if (!result.isConfirmed) return;
+    
     fetch(`/categories/approve/${id}`, { method: "POST" })
         .then(res => res.json())
         .then(res => {
-            alert(res.message || "Kategori berhasil disetujui")
+            Swal.fire({icon: 'success', title: 'Berhasil', text: res.message || "Kategori berhasil disetujui", timer: 1500, showConfirmButton: false})
             loadCategories()
             loadPending()
         })
-        .catch(() => alert("Gagal approve kategori"))
+        .catch(() => Swal.fire('Error', 'Gagal approve kategori', 'error'))
 }
 
 // ======================
 // 🔥 REJECT
 // ======================
-function rejectCategory(id) {
-    if (!confirm("❌ Tolak kategori ini? Data akan dihapus dan tidak dapat dikembalikan.")) return
+async function rejectCategory(id) {
+    const result = await Swal.fire({
+        title: 'Tolak Kategori?',
+        text: "Tolak kategori ini? Data akan dihapus dan tidak dapat dikembalikan.",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#ef4444',
+        confirmButtonText: 'Ya, Tolak!'
+    });
+    if (!result.isConfirmed) return;
+    
     fetch(`/categories/reject/${id}`, { method: "POST" })
         .then(res => res.json())
         .then(res => {
-            alert(res.message || "Kategori ditolak")
+            Swal.fire({icon: 'success', title: 'Berhasil', text: res.message || "Kategori ditolak", timer: 1500, showConfirmButton: false})
             loadPending()
             loadCategories()
         })
-        .catch(() => alert("Gagal reject kategori"))
+        .catch(() => Swal.fire('Error', 'Gagal reject kategori', 'error'))
 }
 </script>
 {% endblock %}

@@ -22,7 +22,10 @@ def create_app():
         db = get_db()
         user_data = db.users.find_one({"_id": ObjectId(user_id)})
         if user_data:
-            return User(user_data)
+            role = user_data.get("role", "admin")
+            perm_doc = db.permissions.find_one({"role": role})
+            permissions = perm_doc.get("menus", []) if perm_doc else []
+            return User(user_data, permissions=permissions)
         return None
 
     # register blueprints
