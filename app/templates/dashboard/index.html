@@ -218,31 +218,48 @@
         background: #E8F5E9;
         color: #2E7D32;
     }
+
     .badge-ml-konflik {
         background: #FFF3E0;
         color: #E65100;
     }
+
     .badge-ml-anomali {
         background: #F3E5F5;
         color: #6A1B9A;
     }
+
     /* Kasus Khusus - abu-abu netral */
     .badge-kasus-khusus {
         background: #ECEFF1;
         color: #455A64;
         border: 1px solid #CFD8DC;
     }
+
     /* Legacy aliases */
-    .badge-anomaly { background: #F3E5F5; color: #6A1B9A; }
-    .badge-normal  { background: #E8F5E9; color: #2E7D32; }
-    .badge-ml      { background: #ECEFF1; color: #455A64; border: 1px solid #CFD8DC; }
+    .badge-anomaly {
+        background: #F3E5F5;
+        color: #6A1B9A;
+    }
+
+    .badge-normal {
+        background: #E8F5E9;
+        color: #2E7D32;
+    }
+
+    .badge-ml {
+        background: #ECEFF1;
+        color: #455A64;
+        border: 1px solid #CFD8DC;
+    }
+
     /* KPI group labels */
     .kpi-group-label {
         font-size: 0.65rem;
         font-weight: 700;
         letter-spacing: 0.08em;
         text-transform: uppercase;
-        color: rgba(255,255,255,0.7);
+        color: rgba(255, 255, 255, 0.7);
         margin-bottom: 0.5rem;
     }
 
@@ -357,6 +374,45 @@
         border-left: 4px solid;
     }
 
+    /* ===== PAGINATION PREMIUM ===== */
+    .pagination-premium .page-item .page-link {
+        border: none;
+        border-radius: 40px;
+        padding: 0.4rem 0.8rem;
+        font-weight: 600;
+        font-size: 0.8rem;
+        color: #64748b;
+        background: transparent;
+        transition: var(--transition-smooth);
+        min-width: 36px;
+        text-align: center;
+    }
+
+    .pagination-premium .page-item .page-link:hover {
+        background: #eef2ff;
+        color: #4f46e5;
+    }
+
+    .pagination-premium .page-item.active .page-link {
+        background: var(--gradient-primary);
+        color: white;
+        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    }
+
+    .pagination-premium .page-item.active .page-link:hover {
+        background: var(--gradient-primary);
+        color: white;
+    }
+
+    .pagination-premium .page-item.disabled .page-link {
+        opacity: 0.4;
+        cursor: not-allowed;
+    }
+
+    .pagination-premium .page-item .page-link i {
+        font-size: 0.7rem;
+    }
+
     @keyframes slideIn {
         from {
             transform: translateX(100%);
@@ -388,7 +444,7 @@
     /* Accordion Item Hover Effect */
     .hover-effect:hover {
         transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(0,0,0,0.08) !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08) !important;
         border-color: #cbd5e1 !important;
     }
 </style>
@@ -428,7 +484,8 @@
             </div>
             <div class="col-md-3 col-sm-6">
                 <div class="kpi-premium">
-                    <div class="kpi-icon-premium" style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);">
+                    <div class="kpi-icon-premium"
+                        style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);">
                         <i class="fas fa-folder-open fa-lg text-primary"></i>
                     </div>
                     <h6 class="text-muted mb-1 small">Kasus Baru</h6>
@@ -437,7 +494,8 @@
             </div>
             <div class="col-md-3 col-sm-6">
                 <div class="kpi-premium">
-                    <div class="kpi-icon-premium" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);">
+                    <div class="kpi-icon-premium"
+                        style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);">
                         <i class="fas fa-comments fa-lg text-success"></i>
                     </div>
                     <h6 class="text-muted mb-1 small">Konseling</h6>
@@ -446,7 +504,8 @@
             </div>
             <div class="col-md-3 col-sm-6">
                 <div class="kpi-premium">
-                    <div class="kpi-icon-premium" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);">
+                    <div class="kpi-icon-premium"
+                        style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);">
                         <i class="fas fa-envelope fa-lg text-warning"></i>
                     </div>
                     <h6 class="text-muted mb-1 small">Surat Terbit</h6>
@@ -455,7 +514,8 @@
             </div>
             <div class="col-md-3 col-sm-6">
                 <div class="kpi-premium">
-                    <div class="kpi-icon-premium" style="background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);">
+                    <div class="kpi-icon-premium"
+                        style="background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);">
                         <i class="fas fa-clock fa-lg text-danger"></i>
                     </div>
                     <h6 class="text-muted mb-1 small">Deadline</h6>
@@ -473,7 +533,8 @@
             </div>
             <div class="col-md-2 col-sm-6">
                 <div class="kpi-premium">
-                    <div class="kpi-icon-premium" style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);">
+                    <div class="kpi-icon-premium"
+                        style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);">
                         <i class="fas fa-users fa-lg text-primary"></i>
                     </div>
                     <h6 class="text-muted mb-1 small">Total Siswa</h6>
@@ -501,7 +562,8 @@
                                     <span class="badge" id="trend-counseling-perc" style="font-size: 0.7rem;"></span>
                                 </div>
                             </div>
-                            <div class="mt-auto p-2 rounded" id="trend-insight-box" style="background: #f8fafc; border-left: 3px solid #cbd5e1;">
+                            <div class="mt-auto p-2 rounded" id="trend-insight-box"
+                                style="background: #f8fafc; border-left: 3px solid #cbd5e1;">
                                 <small class="fw-bold" id="trend-insight-text">Memuat insight tren...</small>
                             </div>
                         </div>
@@ -515,11 +577,13 @@
         <!-- Row 2: Risk Level Group -->
         <div class="row mb-3 g-3">
             <div class="col-12">
-                <div class="kpi-group-label"><i class="fas fa-shield-alt me-1"></i> Risk Level — Tingkat Risiko Siswa</div>
+                <div class="kpi-group-label"><i class="fas fa-shield-alt me-1"></i> Risk Level — Tingkat Risiko Siswa
+                </div>
             </div>
             <div class="col-md-4 col-sm-6">
                 <div class="kpi-premium">
-                    <div class="kpi-icon-premium" style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);">
+                    <div class="kpi-icon-premium"
+                        style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);">
                         <i class="fas fa-shield-alt fa-lg text-success"></i>
                     </div>
                     <h6 class="text-muted mb-1 small">Aman</h6>
@@ -529,7 +593,8 @@
             </div>
             <div class="col-md-4 col-sm-6">
                 <div class="kpi-premium">
-                    <div class="kpi-icon-premium" style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);">
+                    <div class="kpi-icon-premium"
+                        style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);">
                         <i class="fas fa-exclamation-triangle fa-lg text-warning"></i>
                     </div>
                     <h6 class="text-muted mb-1 small">Perhatian</h6>
@@ -539,7 +604,8 @@
             </div>
             <div class="col-md-4 col-sm-6">
                 <div class="kpi-premium">
-                    <div class="kpi-icon-premium" style="background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);">
+                    <div class="kpi-icon-premium"
+                        style="background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);">
                         <i class="fas fa-exclamation-circle fa-lg text-danger"></i>
                     </div>
                     <h6 class="text-muted mb-1 small">Risiko Tinggi</h6>
@@ -671,47 +737,47 @@
             </div>
             <!-- PAGINATION CONTAINER -->
             <div id="dash-pagination-container" class="mt-3 d-flex justify-content-center pb-2"></div>
-    </div>
-    
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-
-    <!-- NOTIFICATION SCRIPT -->
-    <div class="floating-stats-premium">
-        <div class="stat-card-premium" id="last-update">
-            <i class="fas fa-clock me-1 text-muted"></i>
-            <span>Belum dianalisis</span>
         </div>
-    </div>
 
-    <script>
-        // ========== ML ANALYTICS FUNCTIONS ==========
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-        // ========== OTHER FUNCTIONS ==========
-        let currentData = [];
-        let dashFilteredData = [];
-        let dashPage = 1;
-        const dashItemsPerPage = 10;
+        <!-- NOTIFICATION SCRIPT -->
+        <div class="floating-stats-premium">
+            <div class="stat-card-premium" id="last-update">
+                <i class="fas fa-clock me-1 text-muted"></i>
+                <span>Belum dianalisis</span>
+            </div>
+        </div>
 
-        function getRiskBadgeClass(risk) {
-            if (risk === "Aman") return "badge-aman";
-            if (risk === "Perhatian") return "badge-perhatian";
-            if (risk === "Risiko Tinggi") return "badge-risiko";
-            if (risk === "Kasus Khusus") return "badge-kasus-khusus";
-            return "badge-aman";
-        }
+        <script>
+            // ========== ML ANALYTICS FUNCTIONS ==========
 
-        function getRiskIcon(risk) {
-            if (risk === "Aman") return "fa-shield-alt";
-            if (risk === "Perhatian") return "fa-exclamation-triangle";
-            if (risk === "Risiko Tinggi") return "fa-skull-crosswalk";
-            return "fa-question-circle";
-        }
+            // ========== OTHER FUNCTIONS ==========
+            let currentData = [];
+            let dashFilteredData = [];
+            let dashPage = 1;
+            const dashItemsPerPage = 10;
 
-        function showNotification(message, type) {
-            const notification = document.createElement('div');
-            notification.className = 'notification-premium';
-            notification.style.borderLeftColor = type === 'success' ? '#10b981' : '#ef4444';
-            notification.innerHTML = `
+            function getRiskBadgeClass(risk) {
+                if (risk === "Aman") return "badge-aman";
+                if (risk === "Perhatian") return "badge-perhatian";
+                if (risk === "Risiko Tinggi") return "badge-risiko";
+                if (risk === "Kasus Khusus") return "badge-kasus-khusus";
+                return "badge-aman";
+            }
+
+            function getRiskIcon(risk) {
+                if (risk === "Aman") return "fa-shield-alt";
+                if (risk === "Perhatian") return "fa-exclamation-triangle";
+                if (risk === "Risiko Tinggi") return "fa-skull-crosswalk";
+                return "fa-question-circle";
+            }
+
+            function showNotification(message, type) {
+                const notification = document.createElement('div');
+                notification.className = 'notification-premium';
+                notification.style.borderLeftColor = type === 'success' ? '#10b981' : '#ef4444';
+                notification.innerHTML = `
         <div class="d-flex align-items-center gap-3">
             <div class="icon-circle" style="background: ${type === 'success' ? 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)' : 'linear-gradient(135deg, #fee2e2 0%, #fecaca 100%)'};">
                 <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'} ${type === 'success' ? 'text-success' : 'text-danger'}"></i>
@@ -722,59 +788,59 @@
             </div>
         </div>
     `;
-            document.body.appendChild(notification);
-            setTimeout(() => {
-                notification.style.animation = 'slideOut 0.3s ease';
-                setTimeout(() => notification.remove(), 300);
-            }, 3000);
-        }
+                document.body.appendChild(notification);
+                setTimeout(() => {
+                    notification.style.animation = 'slideOut 0.3s ease';
+                    setTimeout(() => notification.remove(), 300);
+                }, 3000);
+            }
 
-        function animateKPI(elementId, newValue) {
-            const element = document.getElementById(elementId);
-            if (!element) return;
-            const oldValue = parseInt(element.innerText) || 0;
-            const difference = newValue - oldValue;
-            const duration = 500;
-            const steps = 30;
-            const stepDuration = duration / steps;
-            const increment = difference / steps;
-            let currentStep = 0;
-            const timer = setInterval(() => {
-                currentStep++;
-                const currentValue = oldValue + (increment * currentStep);
-                element.innerText = Math.round(currentValue);
-                if (currentStep >= steps) {
-                    element.innerText = newValue;
-                    clearInterval(timer);
-                    element.closest('.kpi-premium')?.classList.add('pulse-update');
-                    setTimeout(() => element.closest('.kpi-premium')?.classList.remove('pulse-update'), 300);
-                }
-            }, stepDuration);
-        }
+            function animateKPI(elementId, newValue) {
+                const element = document.getElementById(elementId);
+                if (!element) return;
+                const oldValue = parseInt(element.innerText) || 0;
+                const difference = newValue - oldValue;
+                const duration = 500;
+                const steps = 30;
+                const stepDuration = duration / steps;
+                const increment = difference / steps;
+                let currentStep = 0;
+                const timer = setInterval(() => {
+                    currentStep++;
+                    const currentValue = oldValue + (increment * currentStep);
+                    element.innerText = Math.round(currentValue);
+                    if (currentStep >= steps) {
+                        element.innerText = newValue;
+                        clearInterval(timer);
+                        element.closest('.kpi-premium')?.classList.add('pulse-update');
+                        setTimeout(() => element.closest('.kpi-premium')?.classList.remove('pulse-update'), 300);
+                    }
+                }, stepDuration);
+            }
 
-        async function updateKPIs() {
-            try {
-                const kpiRes = await fetch("/dashboard/kpi");
-                if (!kpiRes.ok) throw new Error('Failed to fetch KPI');
-                const kpi = await kpiRes.json();
-                animateKPI('kpi-total', kpi.total || 0);
-                animateKPI('kpi-aman', kpi.aman || 0);
-                animateKPI('kpi-perhatian', kpi.perhatian || 0);
-                animateKPI('kpi-tinggi', kpi.tinggi || 0);
-                animateKPI('kpi-ml-normal', kpi.ml_normal || 0);
-                animateKPI('kpi-ml-konflik', kpi.ml_konflik || 0);
-                animateKPI('kpi-ml-anomali', kpi.ml_anomali || 0);
-                
-                // Fetch Overdue Notifications
+            async function updateKPIs() {
                 try {
-                    const resOverdue = await fetch("/documents/overdue");
-                    const overdueData = await resOverdue.json();
-                    const overdueContainer = document.getElementById("overdue-notifications");
-                    
-                    if (overdueData && overdueData.length > 0) {
-                        let html = '';
-                        overdueData.forEach(d => {
-                            html += `
+                    const kpiRes = await fetch("/dashboard/kpi");
+                    if (!kpiRes.ok) throw new Error('Failed to fetch KPI');
+                    const kpi = await kpiRes.json();
+                    animateKPI('kpi-total', kpi.total || 0);
+                    animateKPI('kpi-aman', kpi.aman || 0);
+                    animateKPI('kpi-perhatian', kpi.perhatian || 0);
+                    animateKPI('kpi-tinggi', kpi.tinggi || 0);
+                    animateKPI('kpi-ml-normal', kpi.ml_normal || 0);
+                    animateKPI('kpi-ml-konflik', kpi.ml_konflik || 0);
+                    animateKPI('kpi-ml-anomali', kpi.ml_anomali || 0);
+
+                    // Fetch Overdue Notifications
+                    try {
+                        const resOverdue = await fetch("/documents/overdue");
+                        const overdueData = await resOverdue.json();
+                        const overdueContainer = document.getElementById("overdue-notifications");
+
+                        if (overdueData && overdueData.length > 0) {
+                            let html = '';
+                            overdueData.forEach(d => {
+                                html += `
                                 <div class="alert alert-danger d-flex align-items-center shadow-sm mb-2" role="alert" style="border-radius: 12px; border: none; border-left: 4px solid #ef4444;">
                                     <i class="fas fa-exclamation-triangle fa-lg me-3"></i>
                                     <div>
@@ -782,132 +848,132 @@
                                     </div>
                                 </div>
                             `;
-                        });
-                        overdueContainer.innerHTML = html;
-                    } else {
-                        overdueContainer.innerHTML = '';
+                            });
+                            overdueContainer.innerHTML = html;
+                        } else {
+                            overdueContainer.innerHTML = '';
+                        }
+                    } catch (e) {
+                        console.error("Gagal memuat notifikasi keterlambatan", e);
                     }
-                } catch(e) {
-                    console.error("Gagal memuat notifikasi keterlambatan", e);
+                } catch (err) {
+                    console.error('KPI update error:', err);
                 }
-            } catch (err) {
-                console.error('KPI update error:', err);
             }
-        }
 
-        function escapeHtml(str) {
-            if (!str) return '';
-            return str.replace(/[&<>]/g, function (m) {
-                if (m === '&') return '&amp;';
-                if (m === '<') return '&lt;';
-                if (m === '>') return '&gt;';
-                return m;
-            });
-        }
+            function escapeHtml(str) {
+                if (!str) return '';
+                return str.replace(/[&<>]/g, function (m) {
+                    if (m === '&') return '&amp;';
+                    if (m === '<') return '&lt;';
+                    if (m === '>') return '&gt;';
+                    return m;
+                });
+            }
 
-        async function fetchMLData() {
-            const res = await fetch("/dashboard/run-ml");
-            if (!res.ok) throw new Error('Failed to fetch data');
-            const data = await res.json();
-            currentData = data;
-            return data;
-        }
+            async function fetchMLData() {
+                const res = await fetch("/dashboard/run-ml");
+                if (!res.ok) throw new Error('Failed to fetch data');
+                const data = await res.json();
+                currentData = data;
+                return data;
+            }
 
-        function renderTable() {
-            const tbody = document.getElementById("ml-table-body");
-            try {
-                const data = currentData;
-                if (!data || data.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-muted">Tidak ada data siswa</td></tr>`;
-                    renderDashPagination(0, 1);
-                    return;
-                }
-                tbody.innerHTML = '';
-                const searchQuery = document.getElementById("searchInput")?.value.toLowerCase() || "";
-                const riskFilter = document.getElementById("riskFilter")?.value || "";
-                const mlInsightFilter = document.getElementById("mlInsightFilter")?.value || "";
-                const sortFilter = document.getElementById("sortFilter")?.value || "points_desc";
+            function renderTable() {
+                const tbody = document.getElementById("ml-table-body");
+                try {
+                    const data = currentData;
+                    if (!data || data.length === 0) {
+                        tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-muted">Tidak ada data siswa</td></tr>`;
+                        renderDashPagination(0, 1);
+                        return;
+                    }
+                    tbody.innerHTML = '';
+                    const searchQuery = document.getElementById("searchInput")?.value.toLowerCase() || "";
+                    const riskFilter = document.getElementById("riskFilter")?.value || "";
+                    const mlInsightFilter = document.getElementById("mlInsightFilter")?.value || "";
+                    const sortFilter = document.getElementById("sortFilter")?.value || "points_desc";
 
-                dashFilteredData = data.filter(s => {
-                    const matchSearch = (s.name || '').toLowerCase().includes(searchQuery) || (s.class || '').toLowerCase().includes(searchQuery);
-                    const matchRisk = riskFilter ? s.risk_level === riskFilter : true;
+                    dashFilteredData = data.filter(s => {
+                        const matchSearch = (s.name || '').toLowerCase().includes(searchQuery) || (s.class || '').toLowerCase().includes(searchQuery);
+                        const matchRisk = riskFilter ? s.risk_level === riskFilter : true;
 
-                    // ML Insight filter: normal / konflik / anomali
-                    let matchML = true;
-                    if (mlInsightFilter === 'anomali') {
-                        matchML = s.anomaly === true;
-                    } else if (mlInsightFilter === 'konflik') {
-                        matchML = (s.ml_risk && s.ml_risk !== s.risk_level);
-                    } else if (mlInsightFilter === 'normal') {
-                        matchML = s.anomaly !== true && (!s.ml_risk || s.ml_risk === s.risk_level);
+                        // ML Insight filter: normal / konflik / anomali
+                        let matchML = true;
+                        if (mlInsightFilter === 'anomali') {
+                            matchML = s.anomaly === true;
+                        } else if (mlInsightFilter === 'konflik') {
+                            matchML = (s.ml_risk && s.ml_risk !== s.risk_level);
+                        } else if (mlInsightFilter === 'normal') {
+                            matchML = s.anomaly !== true && (!s.ml_risk || s.ml_risk === s.risk_level);
+                        }
+
+                        return matchSearch && matchRisk && matchML;
+                    });
+
+                    dashFilteredData.sort((a, b) => {
+                        if (sortFilter === 'points_desc') return (b.points || 0) - (a.points || 0);
+                        if (sortFilter === 'points_asc') return (a.points || 0) - (b.points || 0);
+                        if (sortFilter === 'name_asc') return (a.name || '').localeCompare(b.name || '');
+                        return 0;
+                    });
+
+                    if (dashFilteredData.length === 0) {
+                        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-5 text-muted">Tidak ada data siswa yang sesuai filter</td></tr>`;
+                        renderDashPagination(0, 1);
+                        return;
                     }
 
-                    return matchSearch && matchRisk && matchML;
-                });
+                    // Pagination slice
+                    const totalPages = Math.ceil(dashFilteredData.length / dashItemsPerPage);
+                    if (dashPage > totalPages) dashPage = totalPages;
+                    if (dashPage < 1) dashPage = 1;
+                    const start = (dashPage - 1) * dashItemsPerPage;
+                    const paginatedData = dashFilteredData.slice(start, start + dashItemsPerPage);
 
-                dashFilteredData.sort((a, b) => {
-                    if (sortFilter === 'points_desc') return (b.points || 0) - (a.points || 0);
-                    if (sortFilter === 'points_asc') return (a.points || 0) - (b.points || 0);
-                    if (sortFilter === 'name_asc') return (a.name || '').localeCompare(b.name || '');
-                    return 0;
-                });
+                    paginatedData.forEach((s, index) => {
+                        const riskBadgeClass = getRiskBadgeClass(s.risk_level);
+                        const riskIcon = getRiskIcon(s.risk_level);
 
-                if (dashFilteredData.length === 0) {
-                    tbody.innerHTML = `<tr><td colspan="6" class="text-center py-5 text-muted">Tidak ada data siswa yang sesuai filter</td></tr>`;
-                    renderDashPagination(0, 1);
-                    return;
-                }
-
-                // Pagination slice
-                const totalPages = Math.ceil(dashFilteredData.length / dashItemsPerPage);
-                if (dashPage > totalPages) dashPage = totalPages;
-                if (dashPage < 1) dashPage = 1;
-                const start = (dashPage - 1) * dashItemsPerPage;
-                const paginatedData = dashFilteredData.slice(start, start + dashItemsPerPage);
-
-                paginatedData.forEach((s, index) => {
-                    const riskBadgeClass = getRiskBadgeClass(s.risk_level);
-                    const riskIcon = getRiskIcon(s.risk_level);
-
-                    // ML Insight logic
-                    const isAnomaly = s.anomaly === true;
-                    const isKonflik = s.ml_risk && s.ml_risk !== s.risk_level;
-                    let mlInsightBadge = '';
-                    if (isAnomaly && isKonflik) {
-                        mlInsightBadge = `
+                        // ML Insight logic
+                        const isAnomaly = s.anomaly === true;
+                        const isKonflik = s.ml_risk && s.ml_risk !== s.risk_level;
+                        let mlInsightBadge = '';
+                        if (isAnomaly && isKonflik) {
+                            mlInsightBadge = `
                             <span class="badge-premium badge-ml-anomali mb-1 d-inline-flex"><i class="fas fa-robot me-1"></i>Anomali</span>
                             <div><span class="badge-premium badge-ml-konflik"><i class="fas fa-exchange-alt me-1"></i>Konflik</span></div>`;
-                    } else if (isAnomaly) {
-                        mlInsightBadge = `<span class="badge-premium badge-ml-anomali"><i class="fas fa-robot me-1"></i>Anomali</span>`;
-                    } else if (isKonflik) {
-                        mlInsightBadge = `<span class="badge-premium badge-ml-konflik"><i class="fas fa-exchange-alt me-1"></i>Konflik<small class="ms-1 opacity-75">(${s.ml_risk})</small></span>`;
-                    } else {
-                        mlInsightBadge = `<span class="badge-premium badge-ml-normal"><i class="fas fa-check-circle me-1"></i>Normal</span>`;
-                    }
+                        } else if (isAnomaly) {
+                            mlInsightBadge = `<span class="badge-premium badge-ml-anomali"><i class="fas fa-robot me-1"></i>Anomali</span>`;
+                        } else if (isKonflik) {
+                            mlInsightBadge = `<span class="badge-premium badge-ml-konflik"><i class="fas fa-exchange-alt me-1"></i>Konflik<small class="ms-1 opacity-75">(${s.ml_risk})</small></span>`;
+                        } else {
+                            mlInsightBadge = `<span class="badge-premium badge-ml-normal"><i class="fas fa-check-circle me-1"></i>Normal</span>`;
+                        }
 
-                    // Row highlight
-                    let rowStyle = '';
-                    if (s.risk_level === 'Risiko Tinggi') {
-                        rowStyle = 'background-color: rgba(239, 68, 68, 0.05);';
-                    } else if (s.risk_level === 'Perhatian') {
-                        rowStyle = 'background-color: rgba(245, 158, 11, 0.05);';
-                    } else if (s.risk_level === 'Kasus Khusus') {
-                        rowStyle = 'background-color: rgba(69, 90, 100, 0.04);';
-                    }
+                        // Row highlight
+                        let rowStyle = '';
+                        if (s.risk_level === 'Risiko Tinggi') {
+                            rowStyle = 'background-color: rgba(239, 68, 68, 0.05);';
+                        } else if (s.risk_level === 'Perhatian') {
+                            rowStyle = 'background-color: rgba(245, 158, 11, 0.05);';
+                        } else if (s.risk_level === 'Kasus Khusus') {
+                            rowStyle = 'background-color: rgba(69, 90, 100, 0.04);';
+                        }
 
-                    const recCount = (s.recommendations || []).length;
-                    let recContent = '<span class="text-muted">-</span>';
-                    
-                    if (recCount > 0) {
-                        const recListItems = s.recommendations.map(r => {
-                            if (!r) return '';
-                            let badgeColor = '#3b82f6'; // info
-                            let badgeBg = '#eff6ff';
-                            if (r.priority === 'danger') { badgeColor = '#ef4444'; badgeBg = '#fef2f2'; }
-                            else if (r.priority === 'warning') { badgeColor = '#f59e0b'; badgeBg = '#fffbeb'; }
-                            else if (r.priority === 'success') { badgeColor = '#10b981'; badgeBg = '#ecfdf5'; }
+                        const recCount = (s.recommendations || []).length;
+                        let recContent = '<span class="text-muted">-</span>';
 
-                            return `
+                        if (recCount > 0) {
+                            const recListItems = s.recommendations.map(r => {
+                                if (!r) return '';
+                                let badgeColor = '#3b82f6'; // info
+                                let badgeBg = '#eff6ff';
+                                if (r.priority === 'danger') { badgeColor = '#ef4444'; badgeBg = '#fef2f2'; }
+                                else if (r.priority === 'warning') { badgeColor = '#f59e0b'; badgeBg = '#fffbeb'; }
+                                else if (r.priority === 'success') { badgeColor = '#10b981'; badgeBg = '#ecfdf5'; }
+
+                                return `
                     <div class="mb-2 p-2 border rounded-3 text-start hover-effect" style="background: ${badgeBg}; border-color: rgba(0,0,0,0.05) !important; transition: all 0.2s ease;">
                         <div class="d-flex align-items-center gap-2 mb-1">
                             <div class="icon-circle" style="width: 24px; height: 24px; background: white; color: ${badgeColor}; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
@@ -919,11 +985,11 @@
                         <a href="${escapeHtml(r.action_url)}" class="btn btn-sm m-0 py-1 px-2" style="font-size: 0.6rem; font-weight: 600; color: ${badgeColor}; background: white; border: 1px solid ${badgeColor};">Aksi &rarr;</a>
                     </div>
                     `;
-                        }).join('');
+                            }).join('');
 
-                        const collapseId = `rekom-collapse-${index}`;
-                        
-                        recContent = `
+                            const collapseId = `rekom-collapse-${index}`;
+
+                            recContent = `
                         <div class="rekom-accordion">
                             <button class="btn btn-sm w-100 d-flex justify-content-between align-items-center bg-white shadow-sm" 
                                     style="border-radius: 16px; padding: 0.5rem 0.75rem; border: 1px solid #e2e8f0; transition: all 0.3s ease;" 
@@ -944,12 +1010,12 @@
                             </div>
                         </div>
                         `;
-                    }
+                        }
 
-                    const row = document.createElement('tr');
-                    row.style.opacity = '0';
-                    row.style.transform = 'translateY(10px)';
-                    row.innerHTML = `
+                        const row = document.createElement('tr');
+                        row.style.opacity = '0';
+                        row.style.transform = 'translateY(10px)';
+                        row.innerHTML = `
                 <td class="ps-4" style="border-radius: 20px 0 0 20px; ${rowStyle}">
                     <div class="d-flex align-items-center gap-2">
                         <div class="icon-circle" style="width: 32px; height: 32px;">
@@ -977,291 +1043,303 @@
                     ${recContent}
                   </td>
             `;
-                    tbody.appendChild(row);
-                    setTimeout(() => {
-                        row.style.transition = 'all 0.3s ease';
-                        row.style.opacity = '1';
-                        row.style.transform = 'translateY(0)';
-                    }, index * 50);
-                });
+                        tbody.appendChild(row);
+                        setTimeout(() => {
+                            row.style.transition = 'all 0.3s ease';
+                            row.style.opacity = '1';
+                            row.style.transform = 'translateY(0)';
+                        }, index * 50);
+                    });
 
-                renderDashPagination(totalPages, dashPage);
-            } catch (err) {
-                console.error('Render table error:', err);
-                tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-danger">Gagal merender data</td></tr>`;
+                    renderDashPagination(totalPages, dashPage);
+                } catch (err) {
+                    console.error('Render table error:', err);
+                    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-danger">Gagal merender data</td></tr>`;
+                }
             }
-        }
 
-        function renderDashPagination(totalPages, current) {
-            const container = document.getElementById("dash-pagination-container");
-            container.innerHTML = "";
+            function renderDashPagination(totalPages, current) {
+                const container = document.getElementById("dash-pagination-container");
+                container.innerHTML = "";
 
-            if (totalPages <= 1) return;
+                if (totalPages <= 1) return;
 
-            let html = '<ul class="pagination pagination-sm mb-0">';
+                let html = '<ul class="pagination pagination-premium mb-0">';
 
-            html += `
-                <li class="page-item ${current === 1 ? 'disabled' : ''}">
-                    <a class="page-link" href="javascript:void(0)" onclick="changeDashPage(${current - 1})">
-                        <i class="fas fa-chevron-left"></i>
-                    </a>
-                </li>
-            `;
+                // Prev Button
+                html += `
+        <li class="page-item ${current === 1 ? 'disabled' : ''}">
+            <a class="page-link" href="javascript:void(0)" onclick="changeDashPage(${current - 1})">
+                <i class="fas fa-chevron-left"></i>
+            </a>
+        </li>
+    `;
 
-            for (let i = 1; i <= totalPages; i++) {
-                if (totalPages > 5 && (i < current - 2 || i > current + 2)) {
-                    if (i === 1 || i === totalPages) {
-                        // Always show first and last
-                    } else if (i === current - 3 || i === current + 3) {
+                // Page Numbers - show max 5 with ellipsis
+                let startPage = Math.max(1, current - 2);
+                let endPage = Math.min(totalPages, current + 2);
+
+                if (startPage > 1) {
+                    html += `<li class="page-item"><a class="page-link" href="javascript:void(0)" onclick="changeDashPage(1)">1</a></li>`;
+                    if (startPage > 2) {
                         html += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
                     }
-                    if (i !== 1 && i !== totalPages) continue;
                 }
-                html += `
-                    <li class="page-item ${current === i ? 'active' : ''}">
-                        <a class="page-link" href="javascript:void(0)" onclick="changeDashPage(${i})">${i}</a>
-                    </li>
-                `;
-            }
 
-            html += `
-                <li class="page-item ${current === totalPages ? 'disabled' : ''}">
-                    <a class="page-link" href="javascript:void(0)" onclick="changeDashPage(${current + 1})">
-                        <i class="fas fa-chevron-right"></i>
-                    </a>
-                </li>
-            `;
+                for (let i = startPage; i <= endPage; i++) {
+                    html += `
+            <li class="page-item ${current === i ? 'active' : ''}">
+                <a class="page-link" href="javascript:void(0)" onclick="changeDashPage(${i})">${i}</a>
+            </li>
+        `;
+                }
 
-            html += '</ul>';
-            container.innerHTML = html;
-        }
-
-        function changeDashPage(page) {
-            dashPage = page;
-            renderTable();
-            window.scrollTo({ top: document.getElementById('ml-table-body').closest('table').offsetTop - 150, behavior: 'smooth' });
-        }
-
-        async function runML() {
-            const tbody = document.getElementById("ml-table-body");
-
-            tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5"><div class="loading-spinner-premium" style="width: 40px; height: 40px; margin: 0 auto 1rem;"></div><p class="text-muted fw-bold">Memuat Analisis AI...</p></td></tr>`;
-
-            try {
-                await updateKPIs();
-                await fetchTrendData();
-                await fetchMLData();
-                renderTable();
-
-                const now = new Date();
-                document.getElementById('last-update').innerHTML = `<i class="fas fa-check-circle me-1 text-success"></i> Update: ${now.toLocaleTimeString()}`;
-
-            } catch (err) {
-                console.error(err);
-                tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-danger">Error: ${err.message}<br><button class="btn-outline-premium mt-2" onclick="runML()"><i class="fas fa-redo me-1"></i> Coba Lagi</button></td></tr>`;
-                showNotification('Gagal menganalisis data!', 'error');
-            }
-        }
-
-        let isRefreshing = false;
-        async function refreshData() {
-            if (isRefreshing) return;
-            isRefreshing = true;
-            try {
-                await runML();
-                showNotification('Data berhasil di-refresh', 'success');
-            } finally {
-                isRefreshing = false;
-            }
-        }
-
-        let filterTimeout;
-        function applyFilters() {
-            clearTimeout(filterTimeout);
-            filterTimeout = setTimeout(() => {
-                dashPage = 1;
-                renderTable();
-            }, 300);
-        }
-
-        let autoRefreshInterval;
-        function startAutoRefresh() {
-            if (autoRefreshInterval) clearInterval(autoRefreshInterval);
-            autoRefreshInterval = setInterval(() => {
-                if (currentData.length > 0) refreshData();
-            }, 30000);
-        }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            runML(); // Auto-run on load (which includes updateKPIs and renderTable)
-            startAutoRefresh();
-        });
-
-        // TREND CHART LOGIC
-        let trendChartInstance = null;
-
-        async function fetchTrendData() {
-            try {
-                const res = await fetch("/dashboard/trend");
-                const data = await res.json();
-                renderTrendChart(data);
-                updateTrendUI(data.summary);
-            } catch (err) {
-                console.error("Failed to load trend data", err);
-            }
-        }
-
-        function updateTrendUI(summary) {
-            document.getElementById("trend-cases-total").innerText = summary.cases_this_month;
-            document.getElementById("trend-counseling-total").innerText = summary.counseling_this_month;
-            
-            const casesPercEl = document.getElementById("trend-cases-perc");
-            const counselPercEl = document.getElementById("trend-counseling-perc");
-            
-            // Format percentage with arrow and color
-            if (summary.cases_perc > 0) {
-                casesPercEl.innerHTML = `↑ +${summary.cases_perc}%`;
-                casesPercEl.className = "badge bg-danger bg-opacity-10 text-danger";
-            } else {
-                casesPercEl.innerHTML = `↓ ${summary.cases_perc}%`;
-                casesPercEl.className = "badge bg-success bg-opacity-10 text-success";
-            }
-            
-            if (summary.counseling_perc > 0) {
-                counselPercEl.innerHTML = `↑ +${summary.counseling_perc}%`;
-                counselPercEl.className = "badge bg-success bg-opacity-10 text-success";
-            } else {
-                counselPercEl.innerHTML = `↓ ${summary.counseling_perc}%`;
-                counselPercEl.className = "badge bg-danger bg-opacity-10 text-danger";
-            }
-            
-            const insightBox = document.getElementById("trend-insight-box");
-            const insightText = document.getElementById("trend-insight-text");
-            
-            insightText.innerText = summary.insight_text;
-            
-            if (summary.insight_type === "positive") {
-                insightBox.style.borderLeftColor = "#22C55E";
-                insightBox.style.backgroundColor = "#dcfce7";
-                insightText.className = "fw-bold text-success";
-            } else if (summary.insight_type === "warning") {
-                insightBox.style.borderLeftColor = "#EF4444";
-                insightBox.style.backgroundColor = "#fee2e2";
-                insightText.className = "fw-bold text-danger";
-            } else {
-                insightBox.style.borderLeftColor = "#64748B";
-                insightBox.style.backgroundColor = "#f1f5f9";
-                insightText.className = "fw-bold text-secondary";
-            }
-        }
-
-        function renderTrendChart(data) {
-            const ctx = document.getElementById('trendChart').getContext('2d');
-            
-            if (trendChartInstance) {
-                trendChartInstance.destroy();
-            }
-            
-            trendChartInstance = new Chart(ctx, {
-                type: 'line',
-                data: {
-                    labels: data.labels,
-                    datasets: [
-                        {
-                            label: 'Kasus (Pelanggaran)',
-                            data: data.cases,
-                            borderColor: '#EF4444',
-                            backgroundColor: 'rgba(239, 68, 68, 0.1)',
-                            borderWidth: 2,
-                            tension: 0.4,
-                            fill: true,
-                            pointBackgroundColor: '#EF4444',
-                            pointBorderColor: '#fff',
-                            pointBorderWidth: 2,
-                            pointRadius: 4,
-                            pointHoverRadius: 6
-                        },
-                        {
-                            label: 'Tindakan Konseling',
-                            data: data.counseling,
-                            borderColor: '#22C55E',
-                            backgroundColor: 'rgba(34, 197, 94, 0.1)',
-                            borderWidth: 2,
-                            tension: 0.4,
-                            fill: true,
-                            pointBackgroundColor: '#22C55E',
-                            pointBorderColor: '#fff',
-                            pointBorderWidth: 2,
-                            pointRadius: 4,
-                            pointHoverRadius: 6
-                        }
-                    ]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: {
-                        legend: {
-                            position: 'top',
-                            align: 'end',
-                            labels: {
-                                usePointStyle: true,
-                                boxWidth: 8,
-                                font: {
-                                    size: 11,
-                                    family: "'Inter', sans-serif"
-                                }
-                            }
-                        },
-                        tooltip: {
-                            mode: 'index',
-                            intersect: false,
-                            backgroundColor: 'rgba(255, 255, 255, 0.9)',
-                            titleColor: '#1e293b',
-                            bodyColor: '#334155',
-                            borderColor: '#e2e8f0',
-                            borderWidth: 1,
-                            padding: 10,
-                            bodyFont: {
-                                size: 13
-                            },
-                            callbacks: {
-                                title: function(context) {
-                                    return 'Periode: ' + context[0].label;
-                                }
-                            }
-                        }
-                    },
-                    scales: {
-                        x: {
-                            grid: {
-                                display: false,
-                                drawBorder: false
-                            },
-                            ticks: {
-                                font: { size: 10 }
-                            }
-                        },
-                        y: {
-                            beginAtZero: true,
-                            grid: {
-                                color: '#f1f5f9',
-                                drawBorder: false
-                            },
-                            ticks: {
-                                font: { size: 10 },
-                                precision: 0
-                            }
-                        }
-                    },
-                    interaction: {
-                        mode: 'nearest',
-                        axis: 'x',
-                        intersect: false
+                if (endPage < totalPages) {
+                    if (endPage < totalPages - 1) {
+                        html += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
                     }
+                    html += `<li class="page-item"><a class="page-link" href="javascript:void(0)" onclick="changeDashPage(${totalPages})">${totalPages}</a></li>`;
                 }
-            });
-        }
-    </script>
 
-    {% endblock %}
+                // Next Button
+                html += `
+        <li class="page-item ${current === totalPages ? 'disabled' : ''}">
+            <a class="page-link" href="javascript:void(0)" onclick="changeDashPage(${current + 1})">
+                <i class="fas fa-chevron-right"></i>
+            </a>
+        </li>
+    `;
+
+                html += '</ul>';
+                container.innerHTML = html;
+            }
+
+            function changeDashPage(page) {
+                dashPage = page;
+                renderTable();
+                window.scrollTo({ top: document.getElementById('ml-table-body').closest('table').offsetTop - 150, behavior: 'smooth' });
+            }
+
+            async function runML() {
+                const tbody = document.getElementById("ml-table-body");
+
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5"><div class="loading-spinner-premium" style="width: 40px; height: 40px; margin: 0 auto 1rem;"></div><p class="text-muted fw-bold">Memuat Analisis AI...</p></td></tr>`;
+
+                try {
+                    await updateKPIs();
+                    await fetchTrendData();
+                    await fetchMLData();
+                    renderTable();
+
+                    const now = new Date();
+                    document.getElementById('last-update').innerHTML = `<i class="fas fa-check-circle me-1 text-success"></i> Update: ${now.toLocaleTimeString()}`;
+
+                } catch (err) {
+                    console.error(err);
+                    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-danger">Error: ${err.message}<br><button class="btn-outline-premium mt-2" onclick="runML()"><i class="fas fa-redo me-1"></i> Coba Lagi</button></td></tr>`;
+                    showNotification('Gagal menganalisis data!', 'error');
+                }
+            }
+
+            let isRefreshing = false;
+            async function refreshData() {
+                if (isRefreshing) return;
+                isRefreshing = true;
+                try {
+                    await runML();
+                    showNotification('Data berhasil di-refresh', 'success');
+                } finally {
+                    isRefreshing = false;
+                }
+            }
+
+            let filterTimeout;
+            function applyFilters() {
+                clearTimeout(filterTimeout);
+                filterTimeout = setTimeout(() => {
+                    dashPage = 1;
+                    renderTable();
+                }, 300);
+            }
+
+            let autoRefreshInterval;
+            function startAutoRefresh() {
+                if (autoRefreshInterval) clearInterval(autoRefreshInterval);
+                autoRefreshInterval = setInterval(() => {
+                    if (currentData.length > 0) refreshData();
+                }, 30000);
+            }
+
+            document.addEventListener('DOMContentLoaded', () => {
+                runML(); // Auto-run on load (which includes updateKPIs and renderTable)
+                startAutoRefresh();
+            });
+
+            // TREND CHART LOGIC
+            let trendChartInstance = null;
+
+            async function fetchTrendData() {
+                try {
+                    const res = await fetch("/dashboard/trend");
+                    const data = await res.json();
+                    renderTrendChart(data);
+                    updateTrendUI(data.summary);
+                } catch (err) {
+                    console.error("Failed to load trend data", err);
+                }
+            }
+
+            function updateTrendUI(summary) {
+                document.getElementById("trend-cases-total").innerText = summary.cases_this_month;
+                document.getElementById("trend-counseling-total").innerText = summary.counseling_this_month;
+
+                const casesPercEl = document.getElementById("trend-cases-perc");
+                const counselPercEl = document.getElementById("trend-counseling-perc");
+
+                // Format percentage with arrow and color
+                if (summary.cases_perc > 0) {
+                    casesPercEl.innerHTML = `↑ +${summary.cases_perc}%`;
+                    casesPercEl.className = "badge bg-danger bg-opacity-10 text-danger";
+                } else {
+                    casesPercEl.innerHTML = `↓ ${summary.cases_perc}%`;
+                    casesPercEl.className = "badge bg-success bg-opacity-10 text-success";
+                }
+
+                if (summary.counseling_perc > 0) {
+                    counselPercEl.innerHTML = `↑ +${summary.counseling_perc}%`;
+                    counselPercEl.className = "badge bg-success bg-opacity-10 text-success";
+                } else {
+                    counselPercEl.innerHTML = `↓ ${summary.counseling_perc}%`;
+                    counselPercEl.className = "badge bg-danger bg-opacity-10 text-danger";
+                }
+
+                const insightBox = document.getElementById("trend-insight-box");
+                const insightText = document.getElementById("trend-insight-text");
+
+                insightText.innerText = summary.insight_text;
+
+                if (summary.insight_type === "positive") {
+                    insightBox.style.borderLeftColor = "#22C55E";
+                    insightBox.style.backgroundColor = "#dcfce7";
+                    insightText.className = "fw-bold text-success";
+                } else if (summary.insight_type === "warning") {
+                    insightBox.style.borderLeftColor = "#EF4444";
+                    insightBox.style.backgroundColor = "#fee2e2";
+                    insightText.className = "fw-bold text-danger";
+                } else {
+                    insightBox.style.borderLeftColor = "#64748B";
+                    insightBox.style.backgroundColor = "#f1f5f9";
+                    insightText.className = "fw-bold text-secondary";
+                }
+            }
+
+            function renderTrendChart(data) {
+                const ctx = document.getElementById('trendChart').getContext('2d');
+
+                if (trendChartInstance) {
+                    trendChartInstance.destroy();
+                }
+
+                trendChartInstance = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: data.labels,
+                        datasets: [
+                            {
+                                label: 'Kasus (Pelanggaran)',
+                                data: data.cases,
+                                borderColor: '#EF4444',
+                                backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                                borderWidth: 2,
+                                tension: 0.4,
+                                fill: true,
+                                pointBackgroundColor: '#EF4444',
+                                pointBorderColor: '#fff',
+                                pointBorderWidth: 2,
+                                pointRadius: 4,
+                                pointHoverRadius: 6
+                            },
+                            {
+                                label: 'Tindakan Konseling',
+                                data: data.counseling,
+                                borderColor: '#22C55E',
+                                backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                                borderWidth: 2,
+                                tension: 0.4,
+                                fill: true,
+                                pointBackgroundColor: '#22C55E',
+                                pointBorderColor: '#fff',
+                                pointBorderWidth: 2,
+                                pointRadius: 4,
+                                pointHoverRadius: 6
+                            }
+                        ]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                position: 'top',
+                                align: 'end',
+                                labels: {
+                                    usePointStyle: true,
+                                    boxWidth: 8,
+                                    font: {
+                                        size: 11,
+                                        family: "'Inter', sans-serif"
+                                    }
+                                }
+                            },
+                            tooltip: {
+                                mode: 'index',
+                                intersect: false,
+                                backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                                titleColor: '#1e293b',
+                                bodyColor: '#334155',
+                                borderColor: '#e2e8f0',
+                                borderWidth: 1,
+                                padding: 10,
+                                bodyFont: {
+                                    size: 13
+                                },
+                                callbacks: {
+                                    title: function (context) {
+                                        return 'Periode: ' + context[0].label;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                grid: {
+                                    display: false,
+                                    drawBorder: false
+                                },
+                                ticks: {
+                                    font: { size: 10 }
+                                }
+                            },
+                            y: {
+                                beginAtZero: true,
+                                grid: {
+                                    color: '#f1f5f9',
+                                    drawBorder: false
+                                },
+                                ticks: {
+                                    font: { size: 10 },
+                                    precision: 0
+                                }
+                            }
+                        },
+                        interaction: {
+                            mode: 'nearest',
+                            axis: 'x',
+                            intersect: false
+                        }
+                    }
+                });
+            }
+        </script>
+
+        {% endblock %}

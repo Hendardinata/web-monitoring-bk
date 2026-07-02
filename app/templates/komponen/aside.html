@@ -1,25 +1,258 @@
-<aside class="sidenav bg-white navbar navbar-vertical navbar-expand-xs border-0 border-radius-xl my-3 fixed-start ms-4" id="sidenav-main">
+<aside class="sidenav bg-white navbar navbar-vertical navbar-expand-xs border-0 border-radius-xl my-3 fixed-start ms-4"
+  id="sidenav-main"
+  style="box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.02); border-radius: 28px; background: rgba(255,255,255,0.98) !important; backdrop-filter: blur(0px); width: 260px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden; height: calc(100vh - 24px); max-height: calc(100vh - 24px); display: flex; flex-direction: column;">
+
+  <style>
+    /* ===== PREMIUM SIDEBAR STYLING ===== */
+    .sidenav {
+      display: flex;
+      flex-direction: column;
+      height: calc(100vh - 24px);
+      max-height: calc(100vh - 24px);
+      overflow: hidden;
+    }
+
+    .sidenav .sidenav-header {
+      flex-shrink: 0;
+      padding: 1.25rem 1rem 0.5rem 1rem;
+    }
+
+    .sidenav .navbar-brand {
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+      color: #0f172a;
+      padding: 0.75rem 0;
+    }
+
+    .sidenav .navbar-brand span {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .sidenav .navbar-brand-img {
+      border-radius: 14px;
+      box-shadow: 0 4px 10px -4px rgba(0, 0, 0, 0.1);
+    }
+
+    /* HR Styling - lebih tipis dan compact */
+    .sidenav hr {
+      margin: 0.35rem 1rem;
+      border: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #e2e8f0, transparent);
+      flex-shrink: 0;
+    }
+
+    /* Container menu dengan flex dan scroll hanya jika diperlukan */
+    .sidenav .collapse {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 0.15rem 0 0.25rem 0;
+      min-height: 0;
+    }
+
+    .sidenav .collapse::-webkit-scrollbar {
+      width: 3px;
+    }
+
+    .sidenav .collapse::-webkit-scrollbar-track {
+      background: transparent;
+    }
+
+    .sidenav .collapse::-webkit-scrollbar-thumb {
+      background: #e2e8f0;
+      border-radius: 4px;
+    }
+
+    .sidenav .collapse::-webkit-scrollbar-thumb:hover {
+      background: #cbd5e1;
+    }
+
+    .sidenav .navbar-nav {
+      padding-bottom: 0.25rem;
+      width: 100%;
+    }
+
+    .sidenav .nav-link {
+      padding: 0.5rem 0.8rem;
+      margin: 0.1rem 0.6rem;
+      border-radius: 14px;
+      font-weight: 600;
+      font-size: 0.82rem;
+      color: #475569;
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 40px;
+    }
+
+    .sidenav .nav-link .icon {
+      width: 32px;
+      height: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      background: rgba(241, 245, 249, 0.8);
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      flex-shrink: 0;
+      margin-right: 0.65rem;
+    }
+
+    .sidenav .nav-link .icon i {
+      font-size: 0.85rem;
+      color: #64748b;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .sidenav .nav-link span:not(.badge) {
+      flex: 1;
+      color: #475569;
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+      font-size: 0.82rem;
+    }
+
+    .sidenav .nav-link .badge {
+      font-size: 0.55rem;
+      font-weight: 700;
+      padding: 0.15rem 0.5rem;
+      border-radius: 40px;
+      background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+      color: white;
+      box-shadow: 0 2px 8px rgba(239, 68, 68, 0.3);
+      min-width: 20px;
+      text-align: center;
+    }
+
+    /* Hover state */
+    .sidenav .nav-link:hover {
+      background: #f8fafc;
+      transform: translateX(3px);
+    }
+
+    .sidenav .nav-link:hover .icon {
+      background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%);
+    }
+
+    .sidenav .nav-link:hover .icon i {
+      color: #4f46e5;
+    }
+
+    .sidenav .nav-link:hover span:not(.badge) {
+      color: #0f172a;
+    }
+
+    /* Active state - premium gradient */
+    .sidenav .nav-link.active {
+      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+      color: white;
+      transform: translateX(0);
+    }
+
+    .sidenav .nav-link.active .icon {
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    .sidenav .nav-link.active .icon i {
+      color: white;
+    }
+
+    .sidenav .nav-link.active span:not(.badge) {
+      color: white;
+    }
+
+    .sidenav .nav-link.active .badge {
+      background: white;
+      color: #4f46e5;
+      box-shadow: none;
+    }
+
+    /* Logout special styling */
+    .sidenav .nav-link:last-child {
+      margin-top: 0.1rem;
+    }
+
+    .sidenav .nav-link:last-child .icon {
+      background: rgba(239, 68, 68, 0.08);
+    }
+
+    .sidenav .nav-link:last-child .icon i {
+      color: #ef4444;
+    }
+
+    .sidenav .nav-link:last-child:hover {
+      background: rgba(239, 68, 68, 0.06);
+    }
+
+    .sidenav .nav-link:last-child:hover .icon {
+      background: rgba(239, 68, 68, 0.15);
+    }
+
+    .sidenav .nav-link:last-child:hover span {
+      color: #dc2626;
+    }
+
+    /* Responsive */
+    @media (max-width: 1200px) {
+      .sidenav {
+        width: 240px !important;
+      }
+    }
+
+    @media (max-width: 992px) {
+      .sidenav .nav-link {
+        padding: 0.45rem 0.7rem;
+        font-size: 0.78rem;
+        min-height: 36px;
+      }
+
+      .sidenav .nav-link .icon {
+        width: 28px;
+        height: 28px;
+      }
+
+      .sidenav .nav-link .icon i {
+        font-size: 0.75rem;
+      }
+    }
+  </style>
+
   <div class="sidenav-header">
-    <i class="fas fa-times p-3 cursor-pointer text-secondary opacity-5 position-absolute end-0 top-0 d-none d-xl-none" id="iconSidenav"></i>
-    <a class="navbar-brand m-0" href="#">
-      <img src="{{ url_for('static', filename='img/smpn 1 kota bima.png') }}" width="26px" height="26px" class="navbar-brand-img h-100">
-      <span class="ms-1 font-weight-bold">BK SMP 1 Kota Bima</span>
+    <i class="fas fa-times p-3 cursor-pointer text-secondary opacity-5 position-absolute end-0 top-0 d-none d-xl-none"
+      id="iconSidenav"></i>
+    <a class="navbar-brand m-0 d-flex align-items-center" href="#">
+      <img src="{{ url_for('static', filename='img/smpn 1 kota bima.png') }}" width="34px" height="34px"
+        class="navbar-brand-img"
+        style="border-radius: 12px; box-shadow: 0 4px 10px -4px rgba(0,0,0,0.1); object-fit: contain; background: white; padding: 2px;">
+      <span class="ms-2 font-weight-bold"
+        style="font-size: 0.82rem; line-height: 1.15; -webkit-text-fill-color: #0f172a; background: none;">
+        BK SMP 1<br><span
+          style="font-size: 0.65rem; font-weight: 500; color: #64748b; -webkit-text-fill-color: #64748b;">Kota
+          Bima</span>
+      </span>
     </a>
   </div>
 
   <hr class="horizontal dark mt-0">
 
-  <div class="collapse navbar-collapse w-auto">
-    <ul class="navbar-nav">
+  <div class="collapse navbar-collapse w-auto"
+    style="flex: 1; overflow-y: auto; overflow-x: hidden; padding: 0.1rem 0 0.2rem 0; min-height: 0;">
+    <ul class="navbar-nav" style="width: 100%; padding-bottom: 0.15rem;">
 
       <!-- DASHBOARD -->
       {% if current_user.has_permission('dashboard') %}
       <li class="nav-item">
-        <a class="nav-link {% if request.endpoint.startswith('dashboard') %}active bg-gradient-info text-white{% endif %}" 
-           href="{{ url_for('dashboard.index') }}">
-          
-          <div class="icon icon-sm me-2 d-flex align-items-center justify-content-center">
-            <i class="fas fa-tv {% if request.endpoint.startswith('dashboard') %}text-white{% else %}text-dark{% endif %}"></i>
+        <a class="nav-link {% if request.endpoint.startswith('dashboard') %}active{% endif %}"
+          href="{{ url_for('dashboard.index') }}">
+
+          <div class="icon">
+            <i class="fas fa-tv"></i>
           </div>
 
           <span>Dashboard</span>
@@ -27,14 +260,14 @@
       </li>
       {% endif %}
 
-      <!-- DATA SISWA (🔥 FIX DI SINI) -->
+      <!-- DATA SISWA -->
       {% if current_user.has_permission('students') %}
       <li class="nav-item">
-        <a class="nav-link {% if request.endpoint.startswith('student') %}active bg-gradient-info text-white{% endif %}" 
-           href="{{ url_for('student.list_page') }}">
-          
-          <div class="icon icon-sm me-2 d-flex align-items-center justify-content-center">
-            <i class="fas fa-users {% if request.endpoint.startswith('student') %}text-white{% else %}text-dark{% endif %}"></i>
+        <a class="nav-link {% if request.endpoint.startswith('student') %}active{% endif %}"
+          href="{{ url_for('student.list_page') }}">
+
+          <div class="icon">
+            <i class="fas fa-users"></i>
           </div>
 
           <span>Data Siswa</span>
@@ -47,14 +280,12 @@
       {% if current_user.has_permission('categories') %}
       <!-- CATEGORY -->
       <li class="nav-item">
-        <a class="nav-link {% if request.endpoint == 'category.page' %}active bg-gradient-info text-white{% endif %}" 
+        <a class="nav-link {% if request.endpoint == 'category.page' %}active{% endif %}"
           href="{{ url_for('category.page') }}">
-          <div class="icon icon-shape icon-sm border-radius-md text-center me-2 d-flex align-items-center justify-content-center">
-            <i class="fas fa-tags text-sm opacity-10 
-              {% if request.endpoint == 'category.page' %}text-white{% else %}text-dark{% endif %}">
-            </i>
+          <div class="icon">
+            <i class="fas fa-tags"></i>
           </div>
-          <span class="nav-link-text ms-1">Kategori</span>
+          <span>Kategori</span>
         </a>
       </li>
       {% endif %}
@@ -62,11 +293,11 @@
       <!-- COUNSELING -->
       {% if current_user.has_permission('counseling') %}
       <li class="nav-item">
-        <a class="nav-link {% if request.endpoint.startswith('counseling') %}active bg-gradient-info text-white{% endif %}" 
-           href="{{ url_for('counseling.page') }}">
-          
-          <div class="icon icon-sm me-2 d-flex align-items-center justify-content-center">
-            <i class="fas fa-user-md {% if request.endpoint.startswith('counseling') %}text-white{% else %}text-dark{% endif %}"></i>
+        <a class="nav-link {% if request.endpoint.startswith('counseling') %}active{% endif %}"
+          href="{{ url_for('counseling.page') }}">
+
+          <div class="icon">
+            <i class="fas fa-user-md"></i>
           </div>
 
           <span>Counseling</span>
@@ -77,11 +308,11 @@
       <!-- CASE -->
       {% if current_user.has_permission('cases') %}
       <li class="nav-item">
-        <a class="nav-link {% if request.endpoint and request.endpoint.startswith('case.') %}active bg-gradient-info text-white{% endif %}" 
-           href="{{ url_for('case.page') }}">
-          
-          <div class="icon icon-sm me-2 d-flex align-items-center justify-content-center">
-            <i class="fas fa-exclamation-circle {% if request.endpoint and request.endpoint.startswith('case.') %}text-white{% else %}text-dark{% endif %}"></i>
+        <a class="nav-link {% if request.endpoint and request.endpoint.startswith('case.') %}active{% endif %}"
+          href="{{ url_for('case.page') }}">
+
+          <div class="icon">
+            <i class="fas fa-exclamation-circle"></i>
           </div>
 
           <span>Cases</span>
@@ -94,43 +325,43 @@
       <!-- MANAJEMEN SURAT -->
       {% if current_user.has_permission('documents') %}
       <li class="nav-item">
-        <a class="nav-link {% if request.endpoint == 'document.management_page' %}active bg-gradient-info text-white{% endif %}" 
+        <a class="nav-link {% if request.endpoint == 'document.management_page' %}active{% endif %}"
           href="{{ url_for('document.management_page') }}">
-          
-          <div class="icon icon-sm me-2 d-flex align-items-center justify-content-center">
-            <i class="fas fa-envelope-open-text {% if request.endpoint == 'document.management_page' %}text-white{% else %}text-dark{% endif %}"></i>
+
+          <div class="icon">
+            <i class="fas fa-envelope-open-text"></i>
           </div>
 
-          <span class="nav-link-text">Manajemen Surat</span>
+          <span>Manajemen Surat</span>
           {% if letter_alert_count and letter_alert_count > 0 %}
-          <span class="badge bg-danger ms-auto rounded-pill">{{ letter_alert_count }}</span>
+          <span class="badge ms-auto">{{ letter_alert_count }}</span>
           {% endif %}
         </a>
       </li>
 
       <!-- DOCUMENTATION -->
       <li class="nav-item">
-        <a class="nav-link {% if request.endpoint == 'document.page' %}active bg-gradient-info text-white{% endif %}" 
+        <a class="nav-link {% if request.endpoint == 'document.page' %}active{% endif %}"
           href="{{ url_for('document.page') }}">
-          
-          <div class="icon icon-sm me-2 d-flex align-items-center justify-content-center">
-            <i class="fas fa-folder-open {% if request.endpoint == 'document.page' %}text-white{% else %}text-dark{% endif %}"></i>
+
+          <div class="icon">
+            <i class="fas fa-folder-open"></i>
           </div>
 
           <span>Documentation</span>
         </a>
       </li>
       {% endif %}
-      
+
       {% if current_user.has_permission('audit') %}
       <hr class="horizontal dark mt-0">
-      
+
       <!-- AUDIT LOG -->
       <li class="nav-item">
-        <a class="nav-link {% if request.endpoint == 'audit.page' %}active bg-gradient-info text-white{% endif %}" 
+        <a class="nav-link {% if request.endpoint == 'audit.page' %}active{% endif %}"
           href="{{ url_for('audit.page') }}">
-          <div class="icon icon-sm me-2 d-flex align-items-center justify-content-center">
-            <i class="fas fa-history {% if request.endpoint == 'audit.page' %}text-white{% else %}text-dark{% endif %}"></i>
+          <div class="icon">
+            <i class="fas fa-history"></i>
           </div>
           <span>Audit Log</span>
         </a>
@@ -140,10 +371,10 @@
       {% if current_user.has_permission('users') %}
       <!-- PENGGUNA & ROLE -->
       <li class="nav-item">
-        <a class="nav-link {% if request.endpoint and request.endpoint.startswith('user.') %}active bg-gradient-info text-white{% endif %}" 
+        <a class="nav-link {% if request.endpoint and request.endpoint.startswith('user.') %}active{% endif %}"
           href="{{ url_for('user.management_page') }}">
-          <div class="icon icon-sm me-2 d-flex align-items-center justify-content-center">
-            <i class="fas fa-users-cog {% if request.endpoint and request.endpoint.startswith('user.') %}text-white{% else %}text-dark{% endif %}"></i>
+          <div class="icon">
+            <i class="fas fa-users-cog"></i>
           </div>
           <span>Pengaturan Pengguna</span>
         </a>
@@ -155,8 +386,8 @@
       <!-- LOGOUT -->
       <li class="nav-item">
         <a class="nav-link" href="{{ url_for('auth.logout') }}">
-          <div class="icon icon-sm me-2 d-flex align-items-center justify-content-center">
-            <i class="fas fa-sign-out-alt text-dark"></i>
+          <div class="icon">
+            <i class="fas fa-sign-out-alt"></i>
           </div>
           <span>Logout</span>
         </a>
