@@ -13,6 +13,77 @@
 
   <main class="main-content position-relative border-radius-lg">
     
+    <!-- Mobile Sidebar Backdrop Overlay -->
+    <div id="mobileSidebarBackdrop" class="position-fixed top-0 start-0 w-100 h-100 d-xl-none" 
+         style="background: rgba(15, 23, 42, 0.4); backdrop-filter: blur(4px); z-index: 1040; opacity: 0; pointer-events: none; transition: opacity 0.3s ease;">
+    </div>
+
+    <!-- Mobile Sidebar Toggle Button (Only visible on small screens) -->
+    <div class="position-absolute top-0 start-0 p-3 d-xl-none" style="z-index: 1030; padding-top: 1.25rem !important; margin-left: 0.5rem;">
+        <div class="d-flex justify-content-center align-items-center cursor-pointer mobile-toggle-btn" 
+             id="mobileSidebarToggle">
+            <i class="fas fa-bars text-primary" style="font-size: 1.2rem;"></i>
+        </div>
+    </div>
+
+    <style>
+      .mobile-toggle-btn {
+        width: 45px; height: 45px;
+        border-radius: 14px;
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05), 0 1px 3px rgba(0,0,0,0.03);
+        border: 1px solid rgba(255, 255, 255, 0.4);
+        transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .mobile-toggle-btn:active {
+        transform: scale(0.92);
+      }
+      body.g-sidenav-pinned #mobileSidebarBackdrop {
+        opacity: 1 !important;
+        pointer-events: auto !important;
+      }
+    </style>
+
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        const mobileToggle = document.getElementById('mobileSidebarToggle');
+        const body = document.body;
+        const sidenav = document.getElementById('sidenav-main');
+        const backdrop = document.getElementById('mobileSidebarBackdrop');
+        
+        if (mobileToggle) {
+          mobileToggle.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            // Toggle Argon's native pinned class
+            if (body.classList.contains('g-sidenav-pinned')) {
+              body.classList.remove('g-sidenav-pinned');
+            } else {
+              body.classList.add('g-sidenav-pinned');
+              // Ensure iconSidenav is visible on mobile
+              const iconSidenav = document.getElementById('iconSidenav');
+              if(iconSidenav) iconSidenav.classList.remove('d-none');
+            }
+          });
+          
+          // Click away listener for mobile (now catching clicks on the backdrop)
+          document.addEventListener('click', function(e) {
+            if (window.innerWidth < 1200) {
+              if (body.classList.contains('g-sidenav-pinned')) {
+                // If clicked outside the sidebar AND not on the toggle button
+                if (!sidenav.contains(e.target) && !mobileToggle.contains(e.target)) {
+                  body.classList.remove('g-sidenav-pinned');
+                }
+              }
+            }
+          });
+        }
+      });
+    </script>
+
     {% block content %}{% endblock %}
 
   </main>

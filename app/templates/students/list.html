@@ -683,6 +683,9 @@
 
                     <select id="filter-class" class="filter-select-premium" style="height: 44px; min-width: 150px;">
                         <option value="all">Semua Kelas</option>
+                        {% for c in classes %}
+                        <option value="{{ c.name }}">{{ c.name }}</option>
+                        {% endfor %}
                     </select>
 
                     <select id="filter-risk" class="filter-select-premium" style="height: 44px; min-width: 160px;">
@@ -1202,35 +1205,11 @@
             .then(data => {
                 allStudents = data
                 stuPage = 1
-                populateClassFilter(data)
                 renderTable(data)
             })
             .catch(err => console.error(err))
     }
 
-    function populateClassFilter(data) {
-        const classFilter = document.getElementById("filter-class")
-        // Simpan pilihan yang sedang aktif (jika ada)
-        const currentValue = classFilter.value;
-
-        classFilter.innerHTML = '<option value="all">Semua Kelas</option>'
-
-        // Ekstrak data kelas yang unik
-        const uniqueClasses = [...new Set(data.map(s => s.class).filter(c => c && c.trim() !== ''))]
-        uniqueClasses.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }))
-
-        uniqueClasses.forEach(c => {
-            const opt = document.createElement("option")
-            opt.value = c
-            opt.textContent = c
-            classFilter.appendChild(opt)
-        })
-
-        // Kembalikan ke pilihan sebelumnya jika masih ada di list
-        if (currentValue !== "all" && uniqueClasses.includes(currentValue)) {
-            classFilter.value = currentValue;
-        }
-    }
 
     loadStudents()
 

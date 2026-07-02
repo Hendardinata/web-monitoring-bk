@@ -1,15 +1,57 @@
 <aside class="sidenav bg-white navbar navbar-vertical navbar-expand-xs border-0 border-radius-xl my-3 fixed-start ms-4"
   id="sidenav-main"
-  style="box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.02); border-radius: 28px; background: rgba(255,255,255,0.98) !important; backdrop-filter: blur(0px); width: 260px; transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); overflow: hidden; height: calc(100vh - 24px); max-height: calc(100vh - 24px); display: flex; flex-direction: column;">
+  style="box-shadow: 0 20px 35px -12px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.02); border-radius: 28px; background: rgba(255,255,255,0.98) !important; backdrop-filter: blur(0px); z-index: 1050;">
 
   <style>
     /* ===== PREMIUM SIDEBAR STYLING ===== */
     .sidenav {
       display: flex;
       flex-direction: column;
-      height: calc(100vh - 24px);
-      max-height: calc(100vh - 24px);
+      height: calc(100vh - 24px) !important;
+      max-height: calc(100vh - 24px) !important;
       overflow: hidden;
+      width: 260px; /* Custom width for premium look */
+    }
+
+    /* Override for when sidebar is collapsed/hidden by Argon */
+    @media (min-width: 1200px) {
+      .sidenav {
+        transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+      }
+      
+      body.sidebar-mini .sidenav {
+        width: 105px !important;
+      }
+      
+      body.sidebar-mini .sidenav .navbar-brand span:not(.navbar-brand-img),
+      body.sidebar-mini .sidenav .nav-link span,
+      body.sidebar-mini .sidenav .nav-link .badge {
+        display: none !important;
+      }
+      
+      body.sidebar-mini .sidenav .navbar-brand {
+        justify-content: center !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+      
+      body.sidebar-mini .sidenav .nav-link {
+        justify-content: center !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+      }
+      
+      body.sidebar-mini .sidenav .nav-link .icon {
+        margin-right: 0 !important;
+      }
+      
+      body.sidebar-mini .main-content {
+        margin-left: 105px !important;
+      }
+
+      .main-content {
+        transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+      }
     }
 
     .sidenav .sidenav-header {
@@ -223,9 +265,23 @@
     }
   </style>
 
-  <div class="sidenav-header">
+  <div class="sidenav-header position-relative">
     <i class="fas fa-times p-3 cursor-pointer text-secondary opacity-5 position-absolute end-0 top-0 d-none d-xl-none"
       id="iconSidenav"></i>
+      
+    <!-- Custom Desktop Toggle -->
+    <div class="position-absolute end-0 top-50 translate-middle-y me-3 d-none d-xl-flex align-items-center justify-content-center cursor-pointer" 
+         id="desktopSidebarToggle" style="width: 28px; height: 28px; background: rgba(79,70,229,0.1); border-radius: 8px; color: #4f46e5; z-index: 10; transition: all 0.3s ease;">
+        <i class="fas fa-chevron-left" style="font-size: 0.8rem; transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);" id="desktopToggleIcon"></i>
+    </div>
+
+    <style>
+      #desktopSidebarToggle:hover {
+        background: rgba(79,70,229,0.2) !important;
+        transform: scale(1.05);
+      }
+    </style>
+
     <a class="navbar-brand m-0 d-flex align-items-center" href="#">
       <img src="{{ url_for('static', filename='img/smpn 1 kota bima.png') }}" width="34px" height="34px"
         class="navbar-brand-img"
@@ -286,6 +342,19 @@
             <i class="fas fa-tags"></i>
           </div>
           <span>Kategori</span>
+        </a>
+      </li>
+      {% endif %}
+
+      <!-- CLASSES -->
+      {% if current_user.has_permission('classes') %}
+      <li class="nav-item">
+        <a class="nav-link {% if request.endpoint == 'class.management_page' %}active{% endif %}"
+          href="{{ url_for('class.management_page') }}">
+          <div class="icon">
+            <i class="fas fa-chalkboard"></i>
+          </div>
+          <span>Master Kelas</span>
         </a>
       </li>
       {% endif %}
@@ -395,4 +464,36 @@
 
     </ul>
   </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const desktopToggle = document.getElementById('desktopSidebarToggle');
+      const toggleIcon = document.getElementById('desktopToggleIcon');
+      const body = document.body;
+
+      // Load persisted state
+      const isMini = localStorage.getItem('sidebar-mini') === 'true';
+      if (isMini && window.innerWidth >= 1200) {
+        body.classList.add('sidebar-mini');
+        if (toggleIcon) toggleIcon.style.transform = 'rotate(180deg)';
+      }
+
+      if (desktopToggle) {
+        desktopToggle.addEventListener('click', function(e) {
+          e.preventDefault();
+          body.classList.toggle('sidebar-mini');
+          
+          const currentMiniState = body.classList.contains('sidebar-mini');
+          localStorage.setItem('sidebar-mini', currentMiniState);
+          
+          if (currentMiniState) {
+            toggleIcon.style.transform = 'rotate(180deg)';
+          } else {
+            toggleIcon.style.transform = 'rotate(0deg)';
+          }
+        });
+      }
+    });
+  </script>
+
 </aside>

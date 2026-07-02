@@ -1,76 +1,422 @@
 {% extends "layout.html" %}
 
 {% block content %}
-<div class="container-fluid py-4">
-    <!-- Header Section -->
-    <div class="header-premium mb-4 fade-in-up">
-        <div class="row align-items-center">
-            <div class="col-lg-6 col-md-12 mb-3 mb-lg-0">
-                <nav aria-label="breadcrumb">
-                    <ol class="breadcrumb bg-transparent mb-0 pb-0 pt-1 px-0 me-sm-6 me-5">
-                        <li class="breadcrumb-item text-sm"><a class="opacity-5 text-dark" href="{{ url_for('dashboard.index') }}">Pages</a></li>
-                        <li class="breadcrumb-item text-sm text-dark active" aria-current="page">Master Kelas</li>
-                    </ol>
-                </nav>
-                <h2 class="font-weight-bolder mb-0 mt-2 text-dark">Manajemen Master Kelas</h2>
-                <p class="text-sm text-muted mt-2">Kelola daftar kelas dan rombel secara dinamis.</p>
+<!-- PREMIUM DESIGN - Master Kelas (Selaras dengan Halaman Lain) -->
+<style>
+    /* Premium Color System */
+    :root {
+        --primary: #4f46e5;
+        --primary-dark: #4338ca;
+        --primary-light: #818cf8;
+        --secondary: #64748b;
+        --success: #10b981;
+        --warning: #f59e0b;
+        --danger: #ef4444;
+        --info: #3b82f6;
+        --gradient-primary: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        --gradient-success: linear-gradient(135deg, #10b981 0%, #059669 100%);
+        --gradient-warning: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        --gradient-danger: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        --gradient-info: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+        --glass-white: rgba(255, 255, 255, 0.98);
+        --card-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.02);
+        --card-hover: 0 25px 40px -12px rgba(0, 0, 0, 0.15);
+        --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    body {
+        background: linear-gradient(135deg, #f5f7fa 0%, #f0f2f5 100%);
+    }
+
+    /* Modern Card Base */
+    .card-premium {
+        background: var(--glass-white);
+        backdrop-filter: blur(0px);
+        border-radius: 32px;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        box-shadow: var(--card-shadow);
+        transition: var(--transition-smooth);
+        overflow: hidden;
+    }
+
+    .card-premium:hover {
+        box-shadow: var(--card-hover);
+    }
+
+    /* Header Premium */
+    .header-premium {
+        background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+        border-radius: 32px;
+        padding: 2rem 2rem;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .header-premium::before {
+        content: '';
+        position: absolute;
+        top: -30%;
+        right: -10%;
+        width: 300px;
+        height: 300px;
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    .header-premium::after {
+        content: '';
+        position: absolute;
+        bottom: -20%;
+        left: -5%;
+        width: 200px;
+        height: 200px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 50%;
+        pointer-events: none;
+    }
+
+    /* Stats Badge */
+    .stats-badge {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        border-radius: 40px;
+        padding: 0.3rem 1rem;
+        color: white;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+
+    /* Icon Circle */
+    .icon-circle {
+        width: 48px;
+        height: 48px;
+        background: linear-gradient(135deg, rgba(79, 70, 229, 0.1) 0%, rgba(124, 58, 237, 0.1) 100%);
+        border-radius: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Button Premium */
+    .btn-premium-primary {
+        background: white;
+        color: #4f46e5;
+        border: none;
+        border-radius: 60px;
+        padding: 0.75rem 1.8rem;
+        font-weight: 700;
+        font-size: 0.9rem;
+        transition: var(--transition-smooth);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        cursor: pointer;
+    }
+
+    .btn-premium-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        background: white;
+        color: #4338ca;
+    }
+
+    /* Table Premium */
+    .table-premium {
+        border-collapse: separate;
+        border-spacing: 0 10px;
+        margin: 0;
+        width: 100%;
+    }
+
+    .table-premium tbody tr {
+        background: white;
+        border-radius: 24px;
+        transition: var(--transition-smooth);
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+        position: relative;
+    }
+
+    .table-premium tbody tr:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 16px 24px -12px rgba(79, 70, 229, 0.12);
+        background: #ffffff;
+    }
+
+    .table-premium td {
+        vertical-align: middle;
+        padding: 0.9rem 0.75rem;
+        border-top: none;
+        background: inherit;
+    }
+
+    .table-premium th {
+        font-size: 0.7rem;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        font-weight: 700;
+        color: #5b6e8c;
+        background: transparent;
+        padding: 0.8rem 0.75rem;
+        border: none;
+    }
+
+    /* Badge Grade */
+    .badge-grade {
+        padding: 5px 14px;
+        border-radius: 40px;
+        font-weight: 700;
+        font-size: 0.7rem;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .badge-grade-10 {
+        background: linear-gradient(135deg, #dbeafe 0%, #bfdbfe 100%);
+        color: #1e40af;
+    }
+
+    .badge-grade-11 {
+        background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);
+        color: #065f46;
+    }
+
+    .badge-grade-12 {
+        background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);
+        color: #92400e;
+    }
+
+    .badge-grade-default {
+        background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+        color: #475569;
+    }
+
+    /* Badge Section */
+    .badge-section {
+        padding: 5px 14px;
+        border-radius: 40px;
+        font-weight: 600;
+        font-size: 0.7rem;
+        background: #f8fafc;
+        color: #1e293b;
+        border: 1px solid #e2e8f0;
+    }
+
+    /* ===== ACTION BUTTONS PREMIUM (SAMA DENGAN HALAMAN LAIN) ===== */
+    .btn-outline-edit {
+        border: 1px solid #e2e8f0;
+        background: white;
+        border-radius: 40px;
+        padding: 0.4rem 1.1rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+        transition: var(--transition-smooth);
+        color: #f59e0b;
+        cursor: pointer;
+    }
+
+    .btn-outline-edit:hover {
+        background: #fef3c7;
+        border-color: #f59e0b;
+        transform: scale(0.95);
+        color: #d97706;
+    }
+
+    .btn-outline-delete {
+        border: 1px solid #e2e8f0;
+        background: white;
+        border-radius: 40px;
+        padding: 0.4rem 1.1rem;
+        font-size: 0.7rem;
+        font-weight: 600;
+        transition: var(--transition-smooth);
+        color: #ef4444;
+        cursor: pointer;
+    }
+
+    .btn-outline-delete:hover {
+        background: #fee2e2;
+        border-color: #ef4444;
+        transform: scale(0.95);
+        color: #dc2626;
+    }
+
+    /* Modal Premium */
+    .modal-premium .modal-content {
+        border-radius: 40px;
+        border: none;
+        box-shadow: 0 40px 60px -20px rgba(0, 0, 0, 0.3);
+    }
+
+    .input-premium {
+        border-radius: 20px;
+        border: 2px solid #e2e8f0;
+        padding: 0.8rem 1rem;
+        transition: var(--transition-smooth);
+        font-size: 0.9rem;
+        width: 100%;
+    }
+
+    .input-premium:focus {
+        border-color: #4f46e5;
+        box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        outline: none;
+    }
+
+    .select-premium-modal {
+        border-radius: 20px;
+        border: 2px solid #e2e8f0;
+        padding: 0.8rem 1rem;
+        transition: var(--transition-smooth);
+        font-size: 0.9rem;
+        width: 100%;
+        appearance: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 1rem center;
+        padding-right: 2.5rem;
+    }
+
+    .select-premium-modal:focus {
+        border-color: #4f46e5;
+        box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+        outline: none;
+    }
+
+    /* Empty State Premium */
+    .empty-premium {
+        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+        border-radius: 48px;
+        padding: 3rem;
+        text-align: center;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .fade-in-up {
+        animation: fadeInUp 0.5s ease-out;
+    }
+</style>
+
+<div class="container-fluid py-4 px-3 px-lg-5">
+
+    <!-- HEADER PREMIUM -->
+    <div class="header-premium mb-5 fade-in-up">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center">
+            <div class="text-white mb-3 mb-md-0">
+                <div class="d-flex align-items-center gap-3 mb-2">
+                    <i class="fas fa-chalkboard-teacher fa-2x"></i>
+                    <div>
+                        <h2 class="fw-bold mb-0" style="letter-spacing: -0.02em;">Master Kelas</h2>
+                        <p class="text-white-50 mb-0 small">Kelola daftar kelas dan rombel secara dinamis</p>
+                    </div>
+                </div>
             </div>
-            <div class="col-lg-6 col-md-12 text-lg-end text-start">
-                <button class="btn btn-primary bg-gradient-primary me-2 mb-0" data-bs-toggle="modal" data-bs-target="#addClassModal">
-                    <i class="fas fa-plus me-2"></i> Tambah Kelas
-                </button>
+            <button class="btn-premium-primary" data-bs-toggle="modal" data-bs-target="#addClassModal">
+                <i class="fas fa-plus-circle me-2"></i>Tambah Kelas
+            </button>
+        </div>
+        <div class="row mt-4 g-3">
+            <div class="col-auto">
+                <div class="stats-badge">
+                    <i class="fas fa-school me-1"></i> Total Kelas: <span id="stat-total">{{ classes|length }}</span>
+                </div>
+            </div>
+            <div class="col-auto">
+                <div class="stats-badge">
+                    <i class="fas fa-layer-group me-1"></i> Tingkat: <span id="stat-grades">0</span>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- TABS -->
+    <!-- TABLE CARD PREMIUM -->
     <div class="card-premium fade-in-up" style="animation-delay: 0.1s;">
-        <div class="card-header pb-0 p-3 bg-transparent">
-            <h6 class="mb-0 fw-bold"><i class="fas fa-school me-1"></i> Daftar Kelas</h6>
+        <div class="px-4 pt-4 pb-2">
+            <div class="d-flex align-items-center gap-2">
+                <div class="icon-circle">
+                    <i class="fas fa-list-ul text-primary" style="font-size: 1.3rem;"></i>
+                </div>
+                <div>
+                    <h5 class="fw-bold mb-0">Daftar Kelas</h5>
+                    <p class="text-muted small mb-0">Semua kelas dan rombel yang terdaftar dalam sistem</p>
+                </div>
+            </div>
         </div>
-        
-        <div class="card-body p-0">
-            <div class="table-responsive p-0">
-                <table class="table table-premium align-items-center mb-0">
+        <div class="card-body px-0 pt-2 pb-4">
+            <div class="table-responsive px-3">
+                <table class="table-premium align-items-center mb-0">
                     <thead>
                         <tr>
-                            <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-4">Nama Kelas</th>
-                            <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Tingkat (Grade)</th>
-                            <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Rombel (Section)</th>
-                            <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Aksi</th>
+                            <th class="ps-4">Nama Kelas</th>
+                            <th>Tingkat</th>
+                            <th>Rombel</th>
+                            <th class="text-center pe-4">Aksi</th>
                         </tr>
                     </thead>
                     <tbody>
                         {% for c in classes %}
                         <tr>
-                            <td class="ps-4">
-                                <div class="d-flex px-2 py-1 align-items-center">
-                                    <div class="icon-circle bg-gradient-success text-white me-3" style="width:40px; height:40px;">
+                            <td class="ps-4" style="border-radius: 24px 0 0 24px;">
+                                <div class="d-flex align-items-center gap-3">
+                                    <div class="icon-circle"
+                                        style="width: 44px; height: 44px; background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 100%); border-radius: 18px; display: flex; align-items: center; justify-content: center; color: #4f46e5;">
                                         <i class="fas fa-chalkboard"></i>
                                     </div>
-                                    <div class="d-flex flex-column justify-content-center">
-                                        <h6 class="mb-0 text-sm fw-bold">{{ c.name }}</h6>
+                                    <div>
+                                        <h6 class="mb-0 fw-semibold">{{ c.name }}</h6>
                                     </div>
                                 </div>
                             </td>
                             <td>
-                                <span class="badge badge-sm bg-gradient-info">{{ c.grade }}</span>
+                                {% set grade_class = 'badge-grade-default' %}
+                                {% if c.grade == '10' %}
+                                {% set grade_class = 'badge-grade-10' %}
+                                {% elif c.grade == '11' %}
+                                {% set grade_class = 'badge-grade-11' %}
+                                {% elif c.grade == '12' %}
+                                {% set grade_class = 'badge-grade-12' %}
+                                {% endif %}
+                                <span class="badge-grade {{ grade_class }}">
+                                    <i class="fas fa-arrow-up me-1"></i> Kelas {{ c.grade }}
+                                </span>
                             </td>
                             <td>
-                                <span class="text-secondary text-xs font-weight-bold">{{ c.section }}</span>
+                                <span class="badge-section">
+                                    <i class="fas fa-users me-1"></i> {{ c.section }}
+                                </span>
                             </td>
-                            <td class="align-middle text-center">
-                                <button onclick="editClass('{{ c._id }}', '{{ c.grade }}', '{{ c.section }}')" class="btn btn-link text-warning text-gradient px-3 mb-0" data-bs-toggle="tooltip" title="Edit Kelas">
-                                    <i class="fas fa-edit me-2"></i> Edit
-                                </button>
-                                <button onclick="deleteClass('{{ c._id }}')" class="btn btn-link text-danger text-gradient px-3 mb-0" data-bs-toggle="tooltip" title="Hapus Kelas">
-                                    <i class="fas fa-trash-alt me-2"></i> Hapus
-                                </button>
+                            <td class="text-center pe-4" style="border-radius: 0 24px 24px 0;">
+                                <div class="d-flex gap-2 justify-content-center">
+                                    <button onclick="editClass('{{ c._id }}', '{{ c.grade }}', '{{ c.section }}')"
+                                        class="btn-outline-edit">
+                                        <i class="fas fa-edit me-1"></i> Edit
+                                    </button>
+                                    <button onclick="deleteClass('{{ c._id }}')" class="btn-outline-delete">
+                                        <i class="fas fa-trash me-1"></i> Hapus
+                                    </button>
+                                </div>
                             </td>
                         </tr>
                         {% else %}
                         <tr>
-                            <td colspan="4" class="text-center py-4 text-muted">Belum ada kelas.</td>
+                            <td colspan="4" class="text-center py-5">
+                                <div class="empty-premium d-inline-block px-5 py-4">
+                                    <i class="fas fa-school fa-3x text-muted opacity-25 mb-3"></i>
+                                    <h6 class="fw-semibold mb-1">Belum Ada Kelas</h6>
+                                    <p class="text-muted small mb-0">Klik "Tambah Kelas" untuk membuat kelas baru</p>
+                                </div>
+                            </td>
                         </tr>
                         {% endfor %}
                     </tbody>
@@ -80,68 +426,92 @@
     </div>
 </div>
 
-<!-- Modal Tambah Kelas -->
+<!-- MODAL ADD CLASS PREMIUM -->
 <div class="modal fade" id="addClassModal" tabindex="-1" aria-labelledby="addClassModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header border-bottom-0 pb-0">
-                <h5 class="modal-title fw-bold" id="addClassModalLabel">Tambah Kelas Baru</h5>
+        <div class="modal-content modal-premium">
+            <div class="modal-header border-0 pt-4 px-4">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="icon-circle">
+                        <i class="fas fa-plus-circle text-primary"></i>
+                    </div>
+                    <h5 class="modal-title fw-bold" id="addClassModalLabel">Tambah Kelas Baru</h5>
+                </div>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body">
+            <div class="modal-body px-4 pb-3">
                 <form id="addClassForm">
                     <div class="mb-3">
-                        <label class="form-label text-sm fw-bold text-dark">Tingkat (Grade)</label>
-                        <select class="form-select px-3 py-2" id="newClassGrade" required>
+                        <label class="form-label fw-semibold small text-secondary">Tingkat (Grade) <span
+                                class="text-danger">*</span></label>
+                        <select class="form-control select-premium-modal" id="newClassGrade" required>
                             <option value="">Pilih Tingkat...</option>
                             {% for g in grades %}
-                            <option value="{{ g.name }}">{{ g.name }}</option>
+                            <option value="{{ g.name }}">Kelas {{ g.name }}</option>
                             {% endfor %}
                         </select>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label text-sm fw-bold text-dark">Rombel (Section)</label>
-                        <input type="text" class="form-control px-3 py-2" id="newClassSection" required placeholder="Contoh: A, B, atau Tahfidz">
-                    </div>
-                    <div class="text-end">
-                        <button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Batal</button>
-                        <button type="submit" class="btn btn-primary bg-gradient-primary">Simpan Kelas</button>
+                        <label class="form-label fw-semibold small text-secondary">Rombel (Section) <span
+                                class="text-danger">*</span></label>
+                        <input type="text" class="form-control input-premium" id="newClassSection" required
+                            placeholder="Contoh: A, B, atau Tahfidz">
+                        <small class="text-muted text-small">* Nama rombel akan digabung dengan tingkat menjadi nama
+                            kelas</small>
                     </div>
                 </form>
+            </div>
+            <div class="modal-footer border-0 pb-4 px-4 gap-2">
+                <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
+                <button type="submit" form="addClassForm" class="btn btn-premium-primary px-4" id="submitAddBtn">
+                    <i class="fas fa-save me-2"></i>Simpan Kelas
+                </button>
             </div>
         </div>
     </div>
 </div>
 
-<!-- Modal Edit Kelas -->
+<!-- MODAL EDIT CLASS PREMIUM -->
 <div class="modal fade" id="editClassModal" tabindex="-1" aria-labelledby="editClassModalLabel" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content">
-            <div class="modal-header border-bottom-0 pb-0">
-                <h5 class="modal-title fw-bold" id="editClassModalLabel">Edit Kelas</h5>
+        <div class="modal-content modal-premium">
+            <div class="modal-header border-0 pt-4 px-4">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="icon-circle">
+                        <i class="fas fa-edit text-primary"></i>
+                    </div>
+                    <h5 class="modal-title fw-bold" id="editClassModalLabel">Edit Kelas</h5>
+                </div>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
             </div>
-            <div class="modal-body">
+            <div class="modal-body px-4 pb-3">
                 <form id="editClassForm">
                     <input type="hidden" id="editClassId">
                     <div class="mb-3">
-                        <label class="form-label text-sm fw-bold text-dark">Tingkat (Grade)</label>
-                        <select class="form-select px-3 py-2" id="editClassGrade" required>
+                        <label class="form-label fw-semibold small text-secondary">Tingkat (Grade) <span
+                                class="text-danger">*</span></label>
+                        <select class="form-control select-premium-modal" id="editClassGrade" required>
                             <option value="">Pilih Tingkat...</option>
                             {% for g in grades %}
-                            <option value="{{ g.name }}">{{ g.name }}</option>
+                            <option value="{{ g.name }}">Kelas {{ g.name }}</option>
                             {% endfor %}
                         </select>
                     </div>
                     <div class="mb-3">
-                        <label class="form-label text-sm fw-bold text-dark">Rombel (Section)</label>
-                        <input type="text" class="form-control px-3 py-2" id="editClassSection" required placeholder="Contoh: A, B, atau Tahfidz">
-                    </div>
-                    <div class="text-end">
-                        <button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Batal</button>
-                        <button type="submit" class="btn btn-primary bg-gradient-primary">Simpan Perubahan</button>
+                        <label class="form-label fw-semibold small text-secondary">Rombel (Section) <span
+                                class="text-danger">*</span></label>
+                        <input type="text" class="form-control input-premium" id="editClassSection" required
+                            placeholder="Contoh: A, B, atau Tahfidz">
+                        <small class="text-muted text-small">* Nama rombel akan digabung dengan tingkat menjadi nama
+                            kelas</small>
                     </div>
                 </form>
+            </div>
+            <div class="modal-footer border-0 pb-4 px-4 gap-2">
+                <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
+                <button type="submit" form="editClassForm" class="btn btn-premium-primary px-4" id="submitEditBtn">
+                    <i class="fas fa-save me-2"></i>Simpan Perubahan
+                </button>
             </div>
         </div>
     </div>
@@ -152,12 +522,43 @@
 {% block scripts %}
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
-    // Handle Add Class
+    // ========== HITUNG STATS ==========
+    function updateStats() {
+        const classes = document.querySelectorAll('.table-premium tbody tr');
+        const totalSpan = document.getElementById('stat-total');
+        const gradesSpan = document.getElementById('stat-grades');
+
+        if (totalSpan) {
+            totalSpan.innerText = classes.length;
+        }
+
+        if (gradesSpan) {
+            const grades = new Set();
+            document.querySelectorAll('.badge-grade').forEach(el => {
+                const text = el.textContent.trim();
+                const match = text.match(/\d+/);
+                if (match) grades.add(match[0]);
+            });
+            gradesSpan.innerText = grades.size;
+        }
+    }
+
+    // ========== HANDLE ADD CLASS ==========
     document.getElementById('addClassForm').addEventListener('submit', async (e) => {
         e.preventDefault();
+        const btn = document.getElementById('submitAddBtn');
         const grade = document.getElementById('newClassGrade').value;
-        const section = document.getElementById('newClassSection').value;
-        
+        const section = document.getElementById('newClassSection').value.trim();
+
+        if (!grade || !section) {
+            Swal.fire('Peringatan', 'Semua field harus diisi', 'warning');
+            return;
+        }
+
+        const originalText = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Menyimpan...';
+
         try {
             const res = await fetch('{{ url_for("class.add_class_route") }}', {
                 method: 'POST',
@@ -178,26 +579,39 @@
             }
         } catch (err) {
             Swal.fire('Error', 'Terjadi kesalahan sistem', 'error');
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = originalText;
         }
     });
 
-    // Handle Edit Class Show Modal
+    // ========== HANDLE EDIT CLASS SHOW ==========
     function editClass(id, grade, section) {
         document.getElementById('editClassId').value = id;
         document.getElementById('editClassGrade').value = grade;
         document.getElementById('editClassSection').value = section;
-        
+
         var editModal = new bootstrap.Modal(document.getElementById('editClassModal'));
         editModal.show();
     }
 
-    // Handle Edit Class Submit
+    // ========== HANDLE EDIT CLASS SUBMIT ==========
     document.getElementById('editClassForm').addEventListener('submit', async (e) => {
         e.preventDefault();
+        const btn = document.getElementById('submitEditBtn');
         const id = document.getElementById('editClassId').value;
         const grade = document.getElementById('editClassGrade').value;
-        const section = document.getElementById('editClassSection').value;
-        
+        const section = document.getElementById('editClassSection').value.trim();
+
+        if (!grade || !section) {
+            Swal.fire('Peringatan', 'Semua field harus diisi', 'warning');
+            return;
+        }
+
+        const originalText = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Menyimpan...';
+
         try {
             const res = await fetch(`{{ url_for("class.management_page") }}edit/${id}`, {
                 method: 'PUT',
@@ -218,19 +632,23 @@
             }
         } catch (err) {
             Swal.fire('Error', 'Terjadi kesalahan sistem', 'error');
+        } finally {
+            btn.disabled = false;
+            btn.innerHTML = originalText;
         }
     });
 
-    // Handle Delete Class
+    // ========== HANDLE DELETE CLASS ==========
     async function deleteClass(id) {
         const result = await Swal.fire({
-            title: 'Hapus kelas?',
+            title: 'Hapus Kelas?',
             text: "Data yang terhapus tidak dapat dikembalikan.",
             icon: 'warning',
             showCancelButton: true,
             confirmButtonColor: '#ef4444',
             cancelButtonColor: '#94a3b8',
-            confirmButtonText: 'Ya, hapus!'
+            confirmButtonText: 'Ya, hapus!',
+            cancelButtonText: 'Batal'
         });
 
         if (result.isConfirmed) {
@@ -255,5 +673,10 @@
             }
         }
     }
+
+    // ========== INIT ==========
+    document.addEventListener('DOMContentLoaded', () => {
+        updateStats();
+    });
 </script>
 {% endblock %}
