@@ -1,6 +1,6 @@
 from flask import Blueprint, request, jsonify, render_template
 from app.services.student_service import create_student, get_all_students, get_student_by_id, delete_student, update_student, get_student_detail
-from app.utils.auth import admin_required, role_required, guru_bk_or_admin_required
+from app.utils.auth import permission_required
 from flask_login import login_required, current_user
 from app.services.audit_service import log_action
 
@@ -8,7 +8,7 @@ student_bp = Blueprint("student", __name__, url_prefix="/students")
 
 @student_bp.route("/", methods=["POST"])
 @login_required
-@guru_bk_or_admin_required
+@permission_required('students')
 def create():
     data = request.json
     result, status = create_student(data)
@@ -41,7 +41,7 @@ def get_one(id):
 
 @student_bp.route("/<id>", methods=["DELETE"])
 @login_required
-@admin_required
+@permission_required('students')
 def delete(id):
     res = delete_student(id)
     log_action(current_user.id, "delete", "student", id)
@@ -49,7 +49,7 @@ def delete(id):
 
 @student_bp.route("/<id>", methods=["PUT"])
 @login_required
-@guru_bk_or_admin_required
+@permission_required('students')
 def update(id):
     data = request.json
     result, status = update_student(id, data)
@@ -60,7 +60,10 @@ def update(id):
 @student_bp.route("/list")
 @login_required
 def list_page():
-    return render_template("students/list.html")
+    from app.utils.db import get_db
+    db = get_db()
+    classes = list(db.classes.find().sort([("grade", 1), ("section", 1)]))
+    return render_template("students/list.html", classes=classes)
 
 @student_bp.route("/detail/<id>")
 @login_required

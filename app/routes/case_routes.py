@@ -2,7 +2,7 @@ from flask import Blueprint, request, jsonify, render_template
 from app.services.case_service import create_case, get_cases
 from flask_login import login_required, current_user
 from app.services.audit_service import log_action
-from app.utils.auth import guru_bk_or_admin_required
+from app.utils.auth import permission_required
 
 case_bp = Blueprint("case", __name__, url_prefix="/cases")
 
@@ -21,7 +21,7 @@ def page():
 # =====================
 @case_bp.route("/", methods=["POST"])
 @login_required
-@guru_bk_or_admin_required
+@permission_required('cases')
 def create():
     data = request.json
     result = create_case(data)

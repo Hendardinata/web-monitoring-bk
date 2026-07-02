@@ -2,7 +2,7 @@ from flask import Blueprint, request, jsonify, render_template
 from app.services.counseling_service import create_counseling, get_counseling, complete_counseling, cancel_counseling
 from flask_login import login_required, current_user
 from app.services.audit_service import log_action
-from app.utils.auth import guru_bk_or_admin_required
+from app.utils.auth import permission_required
 
 counseling_bp = Blueprint("counseling", __name__, url_prefix="/counseling")
 
@@ -19,7 +19,7 @@ def get_all():
 
 @counseling_bp.route("/", methods=["POST"])
 @login_required
-@guru_bk_or_admin_required
+@permission_required('counseling')
 def create():
     data = request.json
     result = create_counseling(data)
@@ -34,7 +34,7 @@ def create():
 
 @counseling_bp.route("/complete/<id>", methods=["POST"])
 @login_required
-@guru_bk_or_admin_required
+@permission_required('counseling')
 def complete(id):
     result = complete_counseling(id)
     if isinstance(result, tuple):
@@ -45,7 +45,7 @@ def complete(id):
 
 @counseling_bp.route("/cancel/<id>", methods=["POST"])
 @login_required
-@guru_bk_or_admin_required
+@permission_required('counseling')
 def cancel(id):
     result = cancel_counseling(id)
     if isinstance(result, tuple):

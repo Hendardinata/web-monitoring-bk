@@ -23,9 +23,11 @@ def run_ml():
 @dashboard_bp.route("/kpi")
 @login_required
 def kpi():
-    return jsonify(get_dashboard_kpi())
+    from flask_login import current_user
+    return jsonify(get_dashboard_kpi(current_user))
 
 @dashboard_bp.route("/trend")
 @login_required
 def trend():
-    return jsonify(get_dashboard_trend())
+    from flask_login import current_user
+    return jsonify(get_dashboard_trend(current_user))

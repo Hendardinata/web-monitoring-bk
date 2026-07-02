@@ -61,6 +61,12 @@ def create_app():
     from app.routes.notification_routes import notification_bp
     app.register_blueprint(notification_bp)
     
+    from app.routes.user_routes import user_bp
+    app.register_blueprint(user_bp)
+    
+    from app.routes.class_routes import class_bp
+    app.register_blueprint(class_bp)
+    
     from flask import request
     from flask_login import current_user
 

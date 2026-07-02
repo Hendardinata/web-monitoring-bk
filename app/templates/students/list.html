@@ -682,7 +682,12 @@
                     </div>
                     <div class="col-md-6">
                         <label class="form-label fw-semibold small text-secondary">Kelas</label>
-                        <input type="text" id="class" class="form-control input-premium" placeholder="XII IPA 1">
+                        <select id="class" class="form-select input-premium" required>
+                            <option value="">Pilih Kelas...</option>
+                            {% for c in classes %}
+                            <option value="{{ c.name }}">{{ c.name }}</option>
+                            {% endfor %}
+                        </select>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label fw-semibold small text-secondary">Email Siswa</label>
@@ -734,7 +739,12 @@
                     </div>
                     <div class="col-md-6">
                         <label class="form-label fw-semibold small text-secondary">Kelas</label>
-                        <input type="text" id="edit_class" class="form-control input-premium" placeholder="XII IPA 1">
+                        <select id="edit_class" class="form-select input-premium" required>
+                            <option value="">Pilih Kelas...</option>
+                            {% for c in classes %}
+                            <option value="{{ c.name }}">{{ c.name }}</option>
+                            {% endfor %}
+                        </select>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label fw-semibold small text-secondary">Email Siswa</label>

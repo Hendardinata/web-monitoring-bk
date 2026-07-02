@@ -127,6 +127,19 @@
       </li>
       {% endif %}
 
+      {% if current_user.role == 'admin' %}
+      <!-- PENGGUNA & ROLE -->
+      <li class="nav-item">
+        <a class="nav-link {% if request.endpoint and request.endpoint.startswith('user.') %}active bg-gradient-info text-white{% endif %}" 
+          href="{{ url_for('user.management_page') }}">
+          <div class="icon icon-sm me-2 d-flex align-items-center justify-content-center">
+            <i class="fas fa-users-cog {% if request.endpoint and request.endpoint.startswith('user.') %}text-white{% else %}text-dark{% endif %}"></i>
+          </div>
+          <span>Pengaturan Pengguna</span>
+        </a>
+      </li>
+      {% endif %}
+
       <hr class="horizontal dark mt-0">
 
       <!-- LOGOUT -->

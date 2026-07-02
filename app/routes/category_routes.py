@@ -1,7 +1,7 @@
 from flask import Blueprint, request, jsonify, render_template
 from app.services.category_service import *
 from app.utils.db import get_db
-from app.utils.auth import admin_required, guru_bk_or_admin_required
+from app.utils.auth import permission_required
 from flask_login import login_required, current_user
 from app.services.audit_service import log_action
 
@@ -47,7 +47,7 @@ def pending():
 # ======================
 @category_bp.route("/add", methods=["POST"])
 @login_required
-@guru_bk_or_admin_required
+@permission_required('categories')
 def add():
     data = request.json
     name = data.get("name")
@@ -69,7 +69,7 @@ def add():
 # ======================
 @category_bp.route("/approve/<id>", methods=["POST"])
 @login_required
-@admin_required
+@permission_required('categories')
 def approve(id):
     res = approve_category(id)
     log_action(current_user.id, "approve", "category", id)
@@ -81,7 +81,7 @@ def approve(id):
 # ======================
 @category_bp.route("/reject/<id>", methods=["POST"])
 @login_required
-@admin_required
+@permission_required('categories')
 def reject(id):
     res = reject_category(id)
     log_action(current_user.id, "reject", "category", id)

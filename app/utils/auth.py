@@ -1,32 +1,35 @@
 from functools import wraps
-from flask import jsonify
+from flask import jsonify, redirect, url_for, request
 from flask_login import current_user
+from app.utils.db import get_db
 
-def admin_required(f):
-    @wraps(f)
-    def decorated(*args, **kwargs):
-        if not hasattr(current_user, 'role') or current_user.role != 'admin':
-            return jsonify({"error": "Unauthorized"}), 403
-        return f(*args, **kwargs)
-    return decorated
-
-def role_required(roles):
-    """
-    roles: list of allowed roles. e.g. ['admin', 'kepala_sekolah']
-    """
+def permission_required(permission_name):
     def decorator(f):
         @wraps(f)
         def decorated(*args, **kwargs):
-            if not hasattr(current_user, 'role') or current_user.role not in roles:
-                return jsonify({"error": "Unauthorized"}), 403
+            if not current_user.is_authenticated:
+                if request.is_json:
+                    return jsonify({"error": "Unauthorized"}), 401
+                return redirect(url_for('auth.login'))
+                
+            if not hasattr(current_user, 'role') or not current_user.role:
+                if request.is_json:
+                    return jsonify({"error": "Unauthorized"}), 403
+                return redirect(url_for('dashboard.index'))
+                
+            db = get_db()
+            perm_doc = db.permissions.find_one({"role": current_user.role})
+            
+            if not perm_doc or 'menus' not in perm_doc:
+                if request.is_json:
+                    return jsonify({"error": "Unauthorized"}), 403
+                return redirect(url_for('dashboard.index'))
+                
+            if permission_name not in perm_doc['menus']:
+                if request.is_json:
+                    return jsonify({"error": f"Requires {permission_name} permission"}), 403
+                return redirect(url_for('dashboard.index'))
+                
             return f(*args, **kwargs)
         return decorated
     return decorator
-
-def guru_bk_or_admin_required(f):
-    @wraps(f)
-    def decorated(*args, **kwargs):
-        if not hasattr(current_user, 'role') or current_user.role not in ['admin', 'guru_bk']:
-            return jsonify({"error": "Unauthorized"}), 403
-        return f(*args, **kwargs)
-    return decorated

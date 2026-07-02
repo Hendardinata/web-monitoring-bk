@@ -78,7 +78,7 @@ def get_cases(user=None):
     db = get_db()
 
     query = {}
-    if user and user.role == "guru_bk" and hasattr(user, "assignments") and user.assignments:
+    if user and hasattr(user, "assignments") and user.assignments:
         students = list(db.students.find({"class": {"$in": user.assignments}}, {"_id": 1}))
         student_ids = [s["_id"] for s in students]
         query["student_id"] = {"$in": student_ids}

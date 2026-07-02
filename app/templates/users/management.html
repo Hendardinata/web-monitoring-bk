@@ -1,0 +1,548 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Header Section -->
+    <div class="header-premium mb-4 fade-in-up">
+        <div class="row align-items-center">
+            <div class="col-lg-6 col-md-12 mb-3 mb-lg-0">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb bg-transparent mb-0 pb-0 pt-1 px-0 me-sm-6 me-5">
+                        <li class="breadcrumb-item text-sm"><a class="opacity-5 text-dark" href="{{ url_for('dashboard.index') }}">Pages</a></li>
+                        <li class="breadcrumb-item text-sm text-dark active" aria-current="page">Pengaturan Pengguna</li>
+                    </ol>
+                </nav>
+                <h2 class="font-weight-bolder mb-0 mt-2 text-dark">Manajemen Pengguna & Role</h2>
+                <p class="text-sm text-muted mt-2">Kelola daftar pengguna dan hak akses (role) dinamis secara fleksibel.</p>
+            </div>
+            <div class="col-lg-6 col-md-12 text-lg-end text-start">
+                <button class="btn btn-primary bg-gradient-primary me-2 mb-0" data-bs-toggle="modal" data-bs-target="#addUserModal">
+                    <i class="fas fa-user-plus me-2"></i> Tambah Pengguna
+                </button>
+                <button class="btn btn-outline-primary mb-0" data-bs-toggle="modal" data-bs-target="#addRoleModal">
+                    <i class="fas fa-shield-alt me-2"></i> Tambah Role
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="card-premium fade-in-up" style="animation-delay: 0.1s;">
+        <div class="card-header pb-0 p-3 bg-transparent">
+            <ul class="nav nav-tabs nav-tabs-premium" id="userManagementTabs" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active fw-bold" id="users-tab" data-bs-toggle="tab" data-bs-target="#users" type="button" role="tab" aria-controls="users" aria-selected="true">
+                        <i class="fas fa-users me-1"></i> Daftar Pengguna
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link fw-bold" id="roles-tab" data-bs-toggle="tab" data-bs-target="#roles" type="button" role="tab" aria-controls="roles" aria-selected="false">
+                        <i class="fas fa-user-tag me-1"></i> Manajemen Role
+                    </button>
+                </li>
+            </ul>
+        </div>
+        
+        <div class="card-body p-0">
+            <div class="tab-content" id="userManagementTabContent">
+                
+                <!-- PENGGUNA TAB -->
+                <div class="tab-pane fade show active" id="users" role="tabpanel" aria-labelledby="users-tab">
+                    <div class="table-responsive p-0">
+                        <table class="table table-premium align-items-center mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-4">Pengguna</th>
+                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Role / Peran</th>
+                                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Dibuat Pada</th>
+                                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for u in users %}
+                                <tr>
+                                    <td class="ps-4">
+                                        <div class="d-flex px-2 py-1 align-items-center">
+                                            <div class="icon-circle bg-gradient-info text-white me-3" style="width:40px; height:40px;">
+                                                <i class="fas fa-user"></i>
+                                            </div>
+                                            <div class="d-flex flex-column justify-content-center">
+                                                <h6 class="mb-0 text-sm fw-bold">{{ u.username }}</h6>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        {% if u.role == 'admin' %}
+                                            <span class="badge badge-sm bg-gradient-danger">{{ u.role_name }}</span>
+                                        {% elif u.role == 'kepala_sekolah' %}
+                                            <span class="badge badge-sm bg-gradient-warning">{{ u.role_name }}</span>
+                                        {% else %}
+                                            <span class="badge badge-sm bg-gradient-success">{{ u.role_name }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td class="align-middle text-center">
+                                        <span class="text-secondary text-xs font-weight-bold">{{ u.created_at.strftime('%d %b %Y') if u.created_at else '-' }}</span>
+                                    </td>
+                                    <td class="align-middle text-center">
+                                        <button onclick='editUser("{{ u._id }}", "{{ u.role }}", {{ u.assignments | tojson | forceescape | safe }})' class="btn btn-link text-warning text-gradient px-3 mb-0" data-bs-toggle="tooltip" title="Edit Pengguna">
+                                            <i class="fas fa-edit me-2"></i> Edit
+                                        </button>
+                                        {% if u.role != 'admin' or users|selectattr('role', 'equalto', 'admin')|list|length > 1 %}
+                                        <button onclick="deleteUser('{{ u._id }}')" class="btn btn-link text-danger text-gradient px-3 mb-0" data-bs-toggle="tooltip" title="Hapus Pengguna">
+                                            <i class="fas fa-trash-alt me-2"></i> Hapus
+                                        </button>
+                                        {% else %}
+                                        <span class="text-xs text-muted">Admin Utama</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% else %}
+                                <tr>
+                                    <td colspan="4" class="text-center py-4 text-muted">Belum ada pengguna.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ROLE TAB -->
+                <div class="tab-pane fade" id="roles" role="tabpanel" aria-labelledby="roles-tab">
+                    <div class="table-responsive p-0">
+                        <table class="table table-premium align-items-center mb-0">
+                            <thead>
+                                <tr>
+                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-4">Nama Role</th>
+                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Kode Unik</th>
+                                    <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Deskripsi</th>
+                                    <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for r in roles %}
+                                <tr>
+                                    <td class="ps-4">
+                                        <div class="d-flex px-2 py-1 align-items-center">
+                                            <div class="icon-circle bg-light text-dark me-3" style="width:36px; height:36px; box-shadow:none; border:1px solid #e2e8f0;">
+                                                <i class="fas fa-shield-alt"></i>
+                                            </div>
+                                            <h6 class="mb-0 text-sm fw-bold">{{ r.name }}</h6>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <span class="text-xs font-weight-bold text-secondary">{{ r.code }}</span>
+                                    </td>
+                                    <td>
+                                        <p class="text-xs text-secondary mb-0" style="max-width: 300px; white-space: normal;">{{ r.description }}</p>
+                                    </td>
+                                    <td class="align-middle text-center">
+                                        {% if r.code not in ['admin', 'guru_bk', 'kepala_sekolah'] %}
+                                        <button onclick="deleteRole('{{ r._id }}')" class="btn btn-link text-danger text-gradient px-3 mb-0" data-bs-toggle="tooltip" title="Hapus Role">
+                                            <i class="fas fa-trash-alt me-2"></i> Hapus
+                                        </button>
+                                        {% else %}
+                                        <span class="badge badge-sm bg-light text-dark border">Bawaan Sistem</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% else %}
+                                <tr>
+                                    <td colspan="4" class="text-center py-4 text-muted">Belum ada role.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Tambah Pengguna -->
+<div class="modal fade" id="addUserModal" tabindex="-1" aria-labelledby="addUserModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-bottom-0 pb-0">
+                <h5 class="modal-title fw-bold" id="addUserModalLabel">Tambah Pengguna Baru</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addUserForm">
+                    <div class="mb-3">
+                        <label class="form-label text-sm fw-bold text-dark">Username</label>
+                        <input type="text" class="form-control px-3 py-2" id="newUsername" required placeholder="Masukkan username">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-sm fw-bold text-dark">Password</label>
+                        <input type="password" class="form-control px-3 py-2" id="newPassword" required placeholder="Masukkan password">
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label text-sm fw-bold text-dark">Role / Hak Akses</label>
+                        <select class="form-select px-3 py-2" id="newUserRole" required onchange="toggleAssignmentField()">
+                            <option value="">Pilih Role...</option>
+                            {% for r in roles %}
+                            <option value="{{ r.code }}">{{ r.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-4 d-none" id="assignmentFieldGroup">
+                        <label class="form-label text-sm fw-bold text-dark">Penempatan Kelas <small class="text-muted">(opsional)</small></label>
+                        <div class="row">
+                            {% for c in classes %}
+                            <div class="col-4 mb-2">
+                                <div class="form-check">
+                                    <input class="form-check-input assign-checkbox" type="checkbox" value="{{ c.name }}" id="check_add_{{ c.name }}">
+                                    <label class="form-check-label" for="check_add_{{ c.name }}">{{ c.name }}</label>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="text-end">
+                        <button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary bg-gradient-primary">Simpan Pengguna</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Edit Pengguna -->
+<div class="modal fade" id="editUserModal" tabindex="-1" aria-labelledby="editUserModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-bottom-0 pb-0">
+                <h5 class="modal-title fw-bold" id="editUserModalLabel">Edit Pengguna</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editUserForm">
+                    <input type="hidden" id="editUserId">
+                    <div class="mb-4">
+                        <label class="form-label text-sm fw-bold text-dark">Role / Hak Akses</label>
+                        <select class="form-select px-3 py-2" id="editUserRole" required onchange="toggleEditAssignmentField()">
+                            <option value="">Pilih Role...</option>
+                            {% for r in roles %}
+                            <option value="{{ r.code }}">{{ r.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-4 d-none" id="editAssignmentFieldGroup">
+                        <label class="form-label text-sm fw-bold text-dark">Penempatan Kelas <small class="text-muted">(opsional)</small></label>
+                        <div class="row">
+                            {% for c in classes %}
+                            <div class="col-4 mb-2">
+                                <div class="form-check">
+                                    <input class="form-check-input edit-assign-checkbox" type="checkbox" value="{{ c.name }}" id="check_edit_{{ c.name }}">
+                                    <label class="form-check-label" for="check_edit_{{ c.name }}">{{ c.name }}</label>
+                                </div>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                    <div class="text-end">
+                        <button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary bg-gradient-primary">Simpan Perubahan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Tambah Role -->
+<div class="modal fade" id="addRoleModal" tabindex="-1" aria-labelledby="addRoleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-bottom-0 pb-0">
+                <h5 class="modal-title fw-bold" id="addRoleModalLabel">Tambah Role Kustom</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addRoleForm">
+                    <div class="mb-3">
+                        <label class="form-label text-sm fw-bold text-dark">Nama Role</label>
+                        <input type="text" class="form-control px-3 py-2" id="newRoleName" required placeholder="Contoh: Guru Wali Kelas">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-sm fw-bold text-dark">Kode Unik <small class="text-muted">(Tanpa spasi)</small></label>
+                        <input type="text" class="form-control px-3 py-2" id="newRoleCode" required placeholder="Contoh: guru_wali_kelas">
+                        <small class="text-muted" style="font-size: 0.7rem;">Digunakan oleh sistem untuk identifikasi (hanya huruf kecil dan underscore).</small>
+                    </div>
+                    <div class="mb-4">
+                        <label class="form-label text-sm fw-bold text-dark">Deskripsi</label>
+                        <textarea class="form-control px-3 py-2" id="newRoleDesc" rows="3" placeholder="Jelaskan peran ini..."></textarea>
+                    </div>
+                    <div class="text-end">
+                        <button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary bg-gradient-primary">Simpan Role</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .nav-tabs-premium {
+        border-bottom: 2px solid #f1f5f9;
+        gap: 1rem;
+        padding-left: 1.5rem;
+    }
+    .nav-tabs-premium .nav-link {
+        border: none;
+        color: #64748b;
+        padding: 0.75rem 1rem;
+        border-bottom: 2px solid transparent;
+        transition: all 0.2s ease;
+        background: transparent;
+        margin-bottom: -2px;
+    }
+    .nav-tabs-premium .nav-link:hover {
+        color: #3b82f6;
+        border-color: #cbd5e1;
+    }
+    .nav-tabs-premium .nav-link.active {
+        color: #3b82f6;
+        border-bottom: 2px solid #3b82f6;
+        background: transparent;
+    }
+</style>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    function toggleAssignmentField() {
+        const roleSelect = document.getElementById('newUserRole');
+        const assignmentGroup = document.getElementById('assignmentFieldGroup');
+        if (roleSelect.value === 'guru_bk') {
+            assignmentGroup.classList.remove('d-none');
+        } else {
+            assignmentGroup.classList.add('d-none');
+            // Uncheck all
+            document.querySelectorAll('.assign-checkbox').forEach(cb => cb.checked = false);
+        }
+    }
+
+    function toggleEditAssignmentField() {
+        const roleSelect = document.getElementById('editUserRole');
+        const assignmentGroup = document.getElementById('editAssignmentFieldGroup');
+        if (roleSelect.value === 'guru_bk') {
+            assignmentGroup.classList.remove('d-none');
+        } else {
+            assignmentGroup.classList.add('d-none');
+            // Uncheck all
+            document.querySelectorAll('.edit-assign-checkbox').forEach(cb => cb.checked = false);
+        }
+    }
+
+    // Handle Add User
+    document.getElementById('addUserForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const username = document.getElementById('newUsername').value;
+        const password = document.getElementById('newPassword').value;
+        const role_code = document.getElementById('newUserRole').value;
+        
+        let assignments = [];
+        document.querySelectorAll('.assign-checkbox:checked').forEach(cb => {
+            assignments.push(cb.value);
+        });
+
+        try {
+            const res = await fetch('{{ url_for("user.add_user_route") }}', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username, password, role_code, assignments })
+            });
+            const data = await res.json();
+            if (data.success) {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Berhasil',
+                    text: data.message,
+                    timer: 1500,
+                    showConfirmButton: false
+                }).then(() => location.reload());
+            } else {
+                Swal.fire('Gagal', data.message, 'error');
+            }
+        } catch (err) {
+            Swal.fire('Error', 'Terjadi kesalahan sistem', 'error');
+        }
+    });
+
+    // Handle Edit User Show Modal
+    function editUser(id, role, assignments) {
+        document.getElementById('editUserId').value = id;
+        document.getElementById('editUserRole').value = role;
+        
+        toggleEditAssignmentField();
+        
+        // Reset checkboxes
+        document.querySelectorAll('.edit-assign-checkbox').forEach(cb => cb.checked = false);
+        
+        // Check assigned ones
+        if(assignments && assignments.length > 0) {
+            assignments.forEach(a => {
+                const cb = document.getElementById('check_edit_' + a);
+                if(cb) cb.checked = true;
+            });
+        }
+        
+        var editModal = new bootstrap.Modal(document.getElementById('editUserModal'));
+        editModal.show();
+    }
+
+    // Handle Edit User Form Submit
+    document.getElementById('editUserForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('editUserId').value;
+        const role_code = document.getElementById('editUserRole').value;
+        
+        let assignments = [];
+        document.querySelectorAll('.edit-assign-checkbox:checked').forEach(cb => {
+            assignments.push(cb.value);
+        });
+
+        try {
+            const res = await fetch(`{{ url_for("user.management_page") }}edit/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ role_code, assignments })
+            });
+            const data = await res.json();
+            if (data.success) {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Berhasil',
+                    text: data.message,
+                    timer: 1500,
+                    showConfirmButton: false
+                }).then(() => location.reload());
+            } else {
+                Swal.fire('Gagal', data.message, 'error');
+            }
+        } catch (err) {
+            Swal.fire('Error', 'Terjadi kesalahan sistem', 'error');
+        }
+    });
+
+    // Handle Delete User
+    async function deleteUser(id) {
+        const result = await Swal.fire({
+            title: 'Hapus pengguna?',
+            text: "Pengguna tidak akan bisa login lagi.",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#ef4444',
+            cancelButtonColor: '#94a3b8',
+            confirmButtonText: 'Ya, hapus!'
+        });
+
+        if (result.isConfirmed) {
+            try {
+                const res = await fetch(`{{ url_for('user.management_page') }}delete/${id}`, {
+                    method: 'DELETE'
+                });
+                const data = await res.json();
+                if (data.success) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Berhasil',
+                        text: data.message,
+                        timer: 1500,
+                        showConfirmButton: false
+                    }).then(() => location.reload());
+                } else {
+                    Swal.fire('Gagal', data.message, 'error');
+                }
+            } catch (err) {
+                Swal.fire('Error', 'Terjadi kesalahan sistem', 'error');
+            }
+        }
+    }
+
+    // Handle Add Role
+    // Format Role Code as user types
+    document.getElementById('newRoleName').addEventListener('input', function(e) {
+        const codeInput = document.getElementById('newRoleCode');
+        if(!codeInput.value || codeInput.dataset.auto === 'true') {
+            codeInput.value = e.target.value.toLowerCase().replace(/[^a-z0-9]/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
+            codeInput.dataset.auto = 'true';
+        }
+    });
+    document.getElementById('newRoleCode').addEventListener('input', function() {
+        this.dataset.auto = 'false';
+        this.value = this.value.toLowerCase().replace(/[^a-z0-9_]/g, '');
+    });
+
+    document.getElementById('addRoleForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const name = document.getElementById('newRoleName').value;
+        const code = document.getElementById('newRoleCode').value;
+        const description = document.getElementById('newRoleDesc').value;
+
+        try {
+            const res = await fetch('{{ url_for("user.add_role_route") }}', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name, code, description })
+            });
+            const data = await res.json();
+            if (data.success) {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Berhasil',
+                    text: data.message,
+                    timer: 1500,
+                    showConfirmButton: false
+                }).then(() => location.reload());
+            } else {
+                Swal.fire('Gagal', data.message, 'error');
+            }
+        } catch (err) {
+            Swal.fire('Error', 'Terjadi kesalahan sistem', 'error');
+        }
+    });
+
+    // Handle Delete Role
+    async function deleteRole(id) {
+        const result = await Swal.fire({
+            title: 'Hapus role ini?',
+            text: "Pastikan tidak ada pengguna yang sedang menggunakan role ini.",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#ef4444',
+            cancelButtonColor: '#94a3b8',
+            confirmButtonText: 'Ya, hapus!'
+        });
+
+        if (result.isConfirmed) {
+            try {
+                const res = await fetch(`{{ url_for('user.management_page') }}roles/delete/${id}`, {
+                    method: 'DELETE'
+                });
+                const data = await res.json();
+                if (data.success) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Berhasil',
+                        text: data.message,
+                        timer: 1500,
+                        showConfirmButton: false
+                    }).then(() => location.reload());
+                } else {
+                    Swal.fire('Gagal', data.message, 'error');
+                }
+            } catch (err) {
+                Swal.fire('Error', 'Terjadi kesalahan sistem', 'error');
+            }
+        }
+    }
+</script>
+{% endblock %}

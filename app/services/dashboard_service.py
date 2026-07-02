@@ -10,9 +10,9 @@ def get_today_stats(user):
     today = datetime.utcnow().replace(hour=0, minute=0, second=0, microsecond=0)
     tomorrow = today + timedelta(days=1)
     
-    # Base filter for Guru BK
+    # Base filter for User with Assignments
     student_query = {}
-    if user.role == "guru_bk" and hasattr(user, "assignments") and user.assignments:
+    if hasattr(user, "assignments") and user.assignments:
         student_query["class"] = {"$in": user.assignments}
         
     students = list(db.students.find(student_query, {"_id": 1}))
@@ -21,7 +21,7 @@ def get_today_stats(user):
     case_query = {"date": {"$gte": today, "$lt": tomorrow}}
     counseling_query = {"date": {"$gte": today, "$lt": tomorrow}}
     
-    if user.role == "guru_bk":
+    if hasattr(user, "assignments") and user.assignments:
         case_query["student_id"] = {"$in": student_ids}
         counseling_query["student_id"] = {"$in": student_ids}
 
@@ -32,7 +32,7 @@ def get_today_stats(user):
     doc_query = {"created_at": {"$gte": today, "$lt": tomorrow}}
     deadline_query = {"status": "Menunggu Konfirmasi"} # Or specific deadline check for today
     
-    if user.role == "guru_bk":
+    if hasattr(user, "assignments") and user.assignments:
         all_cases = list(db.cases.find({"student_id": {"$in": student_ids}}, {"_id": 1}))
         case_ids = [c["_id"] for c in all_cases]
         doc_query["case_id"] = {"$in": case_ids}
@@ -65,20 +65,25 @@ def get_summary():
     }
 
 
-def get_dashboard_kpi():
+def get_dashboard_kpi(user=None):
     db = get_db()
-    total = db.students.count_documents({})
-    aman = db.students.count_documents({"risk_level": "Aman"})
-    perhatian = db.students.count_documents({"risk_level": "Perhatian"})
-    tinggi = db.students.count_documents({"risk_level": "Risiko Tinggi"})
+    
+    query = {}
+    if user and hasattr(user, "assignments") and user.assignments:
+        query["class"] = {"$in": user.assignments}
+        
+    total = db.students.count_documents(query)
+    aman = db.students.count_documents({**query, "risk_level": "Aman"})
+    perhatian = db.students.count_documents({**query, "risk_level": "Perhatian"})
+    tinggi = db.students.count_documents({**query, "risk_level": "Risiko Tinggi"})
 
     # ML Insight counts
-    ml_anomali = db.students.count_documents({"ml_anomaly": True})
-    ml_normal = db.students.count_documents({"ml_anomaly": {"$ne": True}})
+    ml_anomali = db.students.count_documents({**query, "ml_anomaly": True})
+    ml_normal = db.students.count_documents({**query, "ml_anomaly": {"$ne": True}})
 
     # Konflik = ml_risk berbeda dengan risk_level (dan ml_risk tidak None)
     pipeline = [
-        {"$match": {"ml_risk": {"$exists": True, "$ne": None}}},
+        {"$match": {**query, "ml_risk": {"$exists": True, "$ne": None}}},
         {"$project": {"is_konflik": {"$ne": ["$ml_risk", "$risk_level"]}}},
         {"$match": {"is_konflik": True}},
         {"$count": "total"}
@@ -109,9 +114,14 @@ def get_full_dashboard():
         "summary": get_summary()
     }
 
-def get_dashboard_trend():
+def get_dashboard_trend(user=None):
     db = get_db()
     
+    student_ids = None
+    if user and hasattr(user, "assignments") and user.assignments:
+        students = list(db.students.find({"class": {"$in": user.assignments}}, {"_id": 1}))
+        student_ids = [s["_id"] for s in students]
+
     # Get last 6 months
     now = datetime.utcnow()
     labels = []
@@ -135,10 +145,16 @@ def get_dashboard_trend():
         month_label = calendar.month_abbr[target_month.month] + f" '{str(target_month.year)[2:]}"
         labels.append(month_label)
         
-        c_cases = db.cases.count_documents({"date": {"$gte": start_date, "$lt": end_date}})
+        case_query = {"date": {"$gte": start_date, "$lt": end_date}}
+        counseling_query = {"date": {"$gte": start_date, "$lt": end_date}}
+        if student_ids is not None:
+            case_query["student_id"] = {"$in": student_ids}
+            counseling_query["student_id"] = {"$in": student_ids}
+            
+        c_cases = db.cases.count_documents(case_query)
         cases_data.append(c_cases)
         
-        c_counseling = db.counselings.count_documents({"date": {"$gte": start_date, "$lt": end_date}})
+        c_counseling = db.counselings.count_documents(counseling_query)
         counseling_data.append(c_counseling)
         
         if i == 0:

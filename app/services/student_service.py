@@ -26,7 +26,7 @@ def get_all_students(user=None):
     db = get_db()
 
     query = {}
-    if user and user.role == "guru_bk" and hasattr(user, "assignments") and user.assignments:
+    if user and hasattr(user, "assignments") and user.assignments:
         query["class"] = {"$in": user.assignments}
 
     students = list(db.students.find(query))

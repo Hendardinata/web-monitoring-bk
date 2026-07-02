@@ -1,0 +1,259 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container-fluid py-4">
+    <!-- Header Section -->
+    <div class="header-premium mb-4 fade-in-up">
+        <div class="row align-items-center">
+            <div class="col-lg-6 col-md-12 mb-3 mb-lg-0">
+                <nav aria-label="breadcrumb">
+                    <ol class="breadcrumb bg-transparent mb-0 pb-0 pt-1 px-0 me-sm-6 me-5">
+                        <li class="breadcrumb-item text-sm"><a class="opacity-5 text-dark" href="{{ url_for('dashboard.index') }}">Pages</a></li>
+                        <li class="breadcrumb-item text-sm text-dark active" aria-current="page">Master Kelas</li>
+                    </ol>
+                </nav>
+                <h2 class="font-weight-bolder mb-0 mt-2 text-dark">Manajemen Master Kelas</h2>
+                <p class="text-sm text-muted mt-2">Kelola daftar kelas dan rombel secara dinamis.</p>
+            </div>
+            <div class="col-lg-6 col-md-12 text-lg-end text-start">
+                <button class="btn btn-primary bg-gradient-primary me-2 mb-0" data-bs-toggle="modal" data-bs-target="#addClassModal">
+                    <i class="fas fa-plus me-2"></i> Tambah Kelas
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TABS -->
+    <div class="card-premium fade-in-up" style="animation-delay: 0.1s;">
+        <div class="card-header pb-0 p-3 bg-transparent">
+            <h6 class="mb-0 fw-bold"><i class="fas fa-school me-1"></i> Daftar Kelas</h6>
+        </div>
+        
+        <div class="card-body p-0">
+            <div class="table-responsive p-0">
+                <table class="table table-premium align-items-center mb-0">
+                    <thead>
+                        <tr>
+                            <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-4">Nama Kelas</th>
+                            <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Tingkat (Grade)</th>
+                            <th class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Rombel (Section)</th>
+                            <th class="text-center text-uppercase text-secondary text-xxs font-weight-bolder opacity-7">Aksi</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for c in classes %}
+                        <tr>
+                            <td class="ps-4">
+                                <div class="d-flex px-2 py-1 align-items-center">
+                                    <div class="icon-circle bg-gradient-success text-white me-3" style="width:40px; height:40px;">
+                                        <i class="fas fa-chalkboard"></i>
+                                    </div>
+                                    <div class="d-flex flex-column justify-content-center">
+                                        <h6 class="mb-0 text-sm fw-bold">{{ c.name }}</h6>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <span class="badge badge-sm bg-gradient-info">{{ c.grade }}</span>
+                            </td>
+                            <td>
+                                <span class="text-secondary text-xs font-weight-bold">{{ c.section }}</span>
+                            </td>
+                            <td class="align-middle text-center">
+                                <button onclick="editClass('{{ c._id }}', '{{ c.grade }}', '{{ c.section }}')" class="btn btn-link text-warning text-gradient px-3 mb-0" data-bs-toggle="tooltip" title="Edit Kelas">
+                                    <i class="fas fa-edit me-2"></i> Edit
+                                </button>
+                                <button onclick="deleteClass('{{ c._id }}')" class="btn btn-link text-danger text-gradient px-3 mb-0" data-bs-toggle="tooltip" title="Hapus Kelas">
+                                    <i class="fas fa-trash-alt me-2"></i> Hapus
+                                </button>
+                            </td>
+                        </tr>
+                        {% else %}
+                        <tr>
+                            <td colspan="4" class="text-center py-4 text-muted">Belum ada kelas.</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Tambah Kelas -->
+<div class="modal fade" id="addClassModal" tabindex="-1" aria-labelledby="addClassModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-bottom-0 pb-0">
+                <h5 class="modal-title fw-bold" id="addClassModalLabel">Tambah Kelas Baru</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="addClassForm">
+                    <div class="mb-3">
+                        <label class="form-label text-sm fw-bold text-dark">Tingkat (Grade)</label>
+                        <select class="form-select px-3 py-2" id="newClassGrade" required>
+                            <option value="">Pilih Tingkat...</option>
+                            {% for g in grades %}
+                            <option value="{{ g.name }}">{{ g.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-sm fw-bold text-dark">Rombel (Section)</label>
+                        <input type="text" class="form-control px-3 py-2" id="newClassSection" required placeholder="Contoh: A, B, atau Tahfidz">
+                    </div>
+                    <div class="text-end">
+                        <button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary bg-gradient-primary">Simpan Kelas</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Modal Edit Kelas -->
+<div class="modal fade" id="editClassModal" tabindex="-1" aria-labelledby="editClassModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header border-bottom-0 pb-0">
+                <h5 class="modal-title fw-bold" id="editClassModalLabel">Edit Kelas</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <form id="editClassForm">
+                    <input type="hidden" id="editClassId">
+                    <div class="mb-3">
+                        <label class="form-label text-sm fw-bold text-dark">Tingkat (Grade)</label>
+                        <select class="form-select px-3 py-2" id="editClassGrade" required>
+                            <option value="">Pilih Tingkat...</option>
+                            {% for g in grades %}
+                            <option value="{{ g.name }}">{{ g.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label text-sm fw-bold text-dark">Rombel (Section)</label>
+                        <input type="text" class="form-control px-3 py-2" id="editClassSection" required placeholder="Contoh: A, B, atau Tahfidz">
+                    </div>
+                    <div class="text-end">
+                        <button type="button" class="btn btn-light me-2" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-primary bg-gradient-primary">Simpan Perubahan</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    // Handle Add Class
+    document.getElementById('addClassForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const grade = document.getElementById('newClassGrade').value;
+        const section = document.getElementById('newClassSection').value;
+        
+        try {
+            const res = await fetch('{{ url_for("class.add_class_route") }}', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ grade, section })
+            });
+            const data = await res.json();
+            if (data.success) {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Berhasil',
+                    text: data.message,
+                    timer: 1500,
+                    showConfirmButton: false
+                }).then(() => location.reload());
+            } else {
+                Swal.fire('Gagal', data.message, 'error');
+            }
+        } catch (err) {
+            Swal.fire('Error', 'Terjadi kesalahan sistem', 'error');
+        }
+    });
+
+    // Handle Edit Class Show Modal
+    function editClass(id, grade, section) {
+        document.getElementById('editClassId').value = id;
+        document.getElementById('editClassGrade').value = grade;
+        document.getElementById('editClassSection').value = section;
+        
+        var editModal = new bootstrap.Modal(document.getElementById('editClassModal'));
+        editModal.show();
+    }
+
+    // Handle Edit Class Submit
+    document.getElementById('editClassForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const id = document.getElementById('editClassId').value;
+        const grade = document.getElementById('editClassGrade').value;
+        const section = document.getElementById('editClassSection').value;
+        
+        try {
+            const res = await fetch(`{{ url_for("class.management_page") }}edit/${id}`, {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ grade, section })
+            });
+            const data = await res.json();
+            if (data.success) {
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Berhasil',
+                    text: data.message,
+                    timer: 1500,
+                    showConfirmButton: false
+                }).then(() => location.reload());
+            } else {
+                Swal.fire('Gagal', data.message, 'error');
+            }
+        } catch (err) {
+            Swal.fire('Error', 'Terjadi kesalahan sistem', 'error');
+        }
+    });
+
+    // Handle Delete Class
+    async function deleteClass(id) {
+        const result = await Swal.fire({
+            title: 'Hapus kelas?',
+            text: "Data yang terhapus tidak dapat dikembalikan.",
+            icon: 'warning',
+            showCancelButton: true,
+            confirmButtonColor: '#ef4444',
+            cancelButtonColor: '#94a3b8',
+            confirmButtonText: 'Ya, hapus!'
+        });
+
+        if (result.isConfirmed) {
+            try {
+                const res = await fetch(`{{ url_for('class.management_page') }}delete/${id}`, {
+                    method: 'DELETE'
+                });
+                const data = await res.json();
+                if (data.success) {
+                    Swal.fire({
+                        icon: 'success',
+                        title: 'Berhasil',
+                        text: data.message,
+                        timer: 1500,
+                        showConfirmButton: false
+                    }).then(() => location.reload());
+                } else {
+                    Swal.fire('Gagal', data.message, 'error');
+                }
+            } catch (err) {
+                Swal.fire('Error', 'Terjadi kesalahan sistem', 'error');
+            }
+        }
+    }
+</script>
+{% endblock %}
