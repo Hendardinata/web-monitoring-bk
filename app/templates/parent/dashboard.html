@@ -2,19 +2,14 @@
 
 {% block content %}
 <style>
-    /* Premium Color System */
     :root {
-        --primary: #1d4ed8;
-        --primary-dark: #1e3a8a;
-        --primary-light: #818cf8;
+        --primary: #2563eb;
+        --primary-dark: #1e40af;
         --secondary: #64748b;
-        --success: #10b981;
-        --warning: #f59e0b;
-        --danger: #ef4444;
-        --gradient-primary: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
-        --glass-white: rgba(255, 255, 255, 0.98);
-        --card-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.02);
-        --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        --card-shadow: 0 10px 40px -10px rgba(0,0,0,0.08);
+        --glass-bg: rgba(255, 255, 255, 0.85);
+        --glass-border: rgba(255, 255, 255, 0.4);
+        --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
     body {
@@ -22,96 +17,143 @@
     }
 
     .header-premium {
-        background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
-        border-radius: 32px;
-        padding: 2.5rem 2rem;
+        background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        border-radius: 24px;
+        padding: 2.5rem;
         position: relative;
         overflow: hidden;
-        color: white;
+        box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.3);
+        margin-bottom: 2rem;
     }
-
+    
     .header-premium::before {
         content: '';
         position: absolute;
-        top: -30%;
-        right: -10%;
-        width: 300px;
-        height: 300px;
-        background: rgba(255, 255, 255, 0.1);
-        border-radius: 50%;
-        pointer-events: none;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+        animation: rotateBg 20s linear infinite;
+    }
+    
+    @keyframes rotateBg {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
     }
 
     .card-premium {
-        background: var(--glass-white);
+        background: #ffffff;
         border-radius: 24px;
-        border: 1px solid rgba(255, 255, 255, 0.5);
+        border: none;
         box-shadow: var(--card-shadow);
         transition: var(--transition-smooth);
+        height: 100%;
         overflow: hidden;
     }
-
-    .btn-premium-primary {
-        background: var(--gradient-primary);
-        color: white;
-        border: none;
-        border-radius: 60px;
-        padding: 0.7rem 1.6rem;
-        font-weight: 700;
-        font-size: 0.85rem;
-        transition: var(--transition-smooth);
-        box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+    
+    .card-premium:hover {
+        box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .card-header-premium {
+        padding: 1.5rem;
+        border-bottom: 1px solid #f1f5f9;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        background: rgba(248, 250, 252, 0.5);
     }
 
-    .btn-premium-primary:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 8px 20px rgba(79, 70, 229, 0.3);
-        color: white;
+    .list-item {
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid #f1f5f9;
+        transition: background 0.2s ease;
+    }
+    
+    .list-item:hover {
+        background: #f8fafc;
+    }
+
+    .list-item:last-child {
+        border-bottom: none;
     }
 
     .icon-circle {
-        width: 48px;
-        height: 48px;
-        background: linear-gradient(135deg, rgba(79, 70, 229, 0.1) 0%, rgba(124, 58, 237, 0.1) 100%);
-        border-radius: 24px;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
         display: flex;
         align-items: center;
         justify-content: center;
+        font-size: 1rem;
         flex-shrink: 0;
-        color: var(--primary);
     }
 
-    .empty-premium {
-        background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
-        border-radius: 32px;
-        padding: 3rem;
+    .icon-docs { background: #e0e7ff; color: #4338ca; }
+    .icon-cases { background: #fce7f3; color: #be185d; }
+
+    .empty-state {
         text-align: center;
+        padding: 4rem 2rem;
+    }
+    
+    .empty-icon {
+        width: 80px;
+        height: 80px;
+        background: #f1f5f9;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        color: #94a3b8;
+        margin-bottom: 1.5rem;
+        position: relative;
+    }
+    
+    .empty-icon::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        border: 2px solid #e2e8f0;
+        animation: pulse 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(1); opacity: 1; }
+        100% { transform: scale(1.5); opacity: 0; }
     }
 </style>
 
 <div class="container-fluid py-4 px-3 px-lg-5">
     {% if not student %}
-    <div class="empty-premium shadow-sm mt-5">
-        <i class="fas fa-user-slash fa-3x text-muted opacity-50 mb-3"></i>
+    <div class="card-premium p-5 text-center mt-4">
+        <div class="empty-icon mx-auto mb-4" style="background: #fee2e2; color: #ef4444;">
+            <i class="fas fa-user-slash"></i>
+        </div>
         <h4 class="fw-bold">Akun Belum Terhubung</h4>
         <p class="text-muted">Akun Anda belum terhubung dengan data siswa. Silakan hubungi Guru BK.</p>
     </div>
     {% else %}
     
-    <div class="header-premium mb-4">
-        <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center">
-            <div>
-                <h2 class="fw-bold mb-1 text-white">Portal Orang Tua</h2>
-                <p class="mb-0 opacity-75">Pantau perkembangan dan kedisiplinan putra/putri Anda</p>
+    <!-- Header -->
+    <div class="header-premium fade-in-up">
+        <div class="position-relative z-1 d-flex flex-column flex-md-row justify-content-between align-items-md-center">
+            <div class="text-white mb-3 mb-md-0">
+                <h2 class="fw-bold mb-2 text-white" style="letter-spacing: -0.02em;">Portal Orang Tua</h2>
+                <p class="mb-0 text-white-50 small">Pantau perkembangan dan kedisiplinan putra/putri Anda</p>
             </div>
-            <div class="mt-3 mt-md-0 d-flex align-items-center gap-3 bg-white bg-opacity-10 rounded-pill px-4 py-2">
+            <div class="d-flex align-items-center gap-3 bg-white rounded-pill px-4 py-2 shadow-sm" style="border: 1px solid rgba(255,255,255,0.8);">
                 <div>
-                    <h5 class="mb-0 text-white fw-bold">{{ student.name }}</h5>
-                    <p class="mb-0 text-white-50 small">NIS: {{ student.nis }} | Kelas: {{ student.class }}</p>
+                    <h5 class="mb-0 fw-bold text-primary">{{ student.name }}</h5>
+                    <p class="mb-0 text-secondary small">NIS: {{ student.nis }} | Kelas: {{ student.class }}</p>
                 </div>
-                <div class="ms-3 ps-3 border-start border-white border-opacity-25 text-center">
-                    <h3 class="mb-0 fw-bold">{{ student.total_points or 0 }}</h3>
-                    <p class="mb-0 small text-white-50">Poin</p>
+                <div class="ms-3 ps-3 border-start border-secondary border-opacity-25 text-center">
+                    <h3 class="mb-0 fw-bold text-primary">{{ student.total_points or 0 }}</h3>
+                    <p class="mb-0 small text-secondary">Poin</p>
                 </div>
             </div>
         </div>
@@ -120,17 +162,20 @@
     <div class="row g-4">
         <!-- Dokumen / Surat Menunggu Konfirmasi -->
         <div class="col-12 col-xl-8">
-            <div class="card card-premium h-100">
-                <div class="card-header bg-transparent border-bottom px-4 pt-4 pb-3">
-                    <h5 class="mb-0 fw-bold"><i class="fas fa-envelope-open-text text-primary me-2"></i>Surat & Pemberitahuan</h5>
+            <div class="card-premium">
+                <div class="card-header-premium">
+                    <div class="icon-circle icon-docs">
+                        <i class="fas fa-envelope-open-text"></i>
+                    </div>
+                    <h5 class="fw-bold mb-0">Surat & Pemberitahuan</h5>
                 </div>
-                <div class="card-body p-4">
+                <div class="p-0">
                     {% if documents %}
-                        <div class="d-flex flex-column gap-3">
+                        <div class="list-container">
                         {% for doc in documents %}
-                            <div class="p-3 border rounded-4 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3" style="background: {% if doc.status == 'Menunggu Konfirmasi' %}#fffbeb{% else %}#f8fafc{% endif %}; border-color: {% if doc.status == 'Menunggu Konfirmasi' %}#fde68a{% else %}#e2e8f0{% endif %} !important;">
+                            <div class="list-item d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3 {% if doc.status == 'Menunggu Konfirmasi' %}bg-warning-subtle{% endif %}">
                                 <div class="d-flex gap-3 align-items-center">
-                                    <div class="icon-circle" style="background: white;">
+                                    <div class="icon-circle" style="background: white; border: 1px solid #e2e8f0; width: 48px; height: 48px;">
                                         <i class="fas fa-file-pdf text-danger fs-5"></i>
                                     </div>
                                     <div>
@@ -145,18 +190,19 @@
                                         <i class="fas fa-check me-1"></i> Konfirmasi Terima
                                     </button>
                                     {% else %}
-                                    <span class="badge bg-success rounded-pill px-3 py-2"><i class="fas fa-check-circle me-1"></i> Terkonfirmasi</span>
+                                    <span class="badge bg-success-subtle text-success rounded-pill px-3 py-2"><i class="fas fa-check-circle me-1"></i> Terkonfirmasi</span>
                                     {% endif %}
                                 </div>
                             </div>
                         {% endfor %}
                         </div>
                     {% else %}
-                        <div class="text-center py-4">
-                            <div class="icon-circle mx-auto mb-3" style="width: 60px; height: 60px; background: #f1f5f9; color: #94a3b8;">
-                                <i class="fas fa-envelope-open fs-3"></i>
+                        <div class="empty-state">
+                            <div class="empty-icon">
+                                <i class="fas fa-envelope-open text-primary opacity-50"></i>
                             </div>
-                            <p class="text-muted mb-0">Tidak ada surat / pemberitahuan saat ini.</p>
+                            <h5 class="fw-bold text-dark">Tidak Ada Surat</h5>
+                            <p class="text-muted small mb-0">Tidak ada surat atau pemberitahuan baru dari sekolah saat ini.</p>
                         </div>
                     {% endif %}
                 </div>
@@ -165,34 +211,36 @@
 
         <!-- Riwayat Kasus -->
         <div class="col-12 col-xl-4">
-            <div class="card card-premium h-100">
-                <div class="card-header bg-transparent border-bottom px-4 pt-4 pb-3">
-                    <h5 class="mb-0 fw-bold"><i class="fas fa-clipboard-list text-primary me-2"></i>Catatan Terakhir</h5>
+            <div class="card-premium">
+                <div class="card-header-premium">
+                    <div class="icon-circle icon-cases">
+                        <i class="fas fa-clipboard-list"></i>
+                    </div>
+                    <h5 class="fw-bold mb-0">Catatan Terakhir</h5>
                 </div>
-                <div class="card-body p-4">
+                <div class="p-0">
                     {% if cases %}
-                        <div class="timeline timeline-one-side">
+                        <div class="list-container">
                             {% for c in cases %}
-                            <div class="timeline-block mb-3">
-                                <span class="timeline-step">
-                                    <i class="fas fa-exclamation-circle text-warning"></i>
-                                </span>
-                                <div class="timeline-content">
-                                    <h6 class="text-dark text-sm font-weight-bold mb-0">{{ c.category_name }}</h6>
-                                    <p class="text-secondary font-weight-bold text-xs mt-1 mb-0">{{ c.date.strftime('%d %b %Y') if c.date else '-' }}</p>
-                                    <p class="text-sm mt-1 mb-0">{{ c.description }}</p>
-                                    <span class="badge bg-danger mt-2">+{{ c.point }} Poin</span>
+                            <div class="list-item">
+                                <div class="d-flex justify-content-between align-items-start mb-2">
+                                    <h6 class="text-dark fw-bold mb-0">{{ c.category_name }}</h6>
+                                    <span class="badge bg-danger-subtle text-danger rounded-pill px-2 py-1"><i class="fas fa-plus text-xs me-1"></i>{{ c.point }} Poin</span>
+                                </div>
+                                <p class="small text-muted mb-2"><i class="fas fa-align-left me-1"></i>{{ c.description }}</p>
+                                <div class="small text-muted fw-semibold">
+                                    <i class="fas fa-calendar-alt me-1"></i>{{ c.date.strftime('%d %b %Y') if c.date else '-' }}
                                 </div>
                             </div>
                             {% endfor %}
                         </div>
                     {% else %}
-                        <div class="text-center py-4">
-                            <div class="icon-circle mx-auto mb-3" style="width: 60px; height: 60px; background: #f1f5f9; color: #10b981;">
-                                <i class="fas fa-check-circle fs-3"></i>
+                        <div class="empty-state" style="padding: 3rem 1.5rem;">
+                            <div class="empty-icon" style="width: 60px; height: 60px; font-size: 1.8rem;">
+                                <i class="fas fa-shield-alt text-success opacity-75"></i>
                             </div>
-                            <h6 class="fw-bold">Luar Biasa!</h6>
-                            <p class="text-muted mb-0 small">Belum ada catatan pelanggaran.</p>
+                            <h5 class="fw-bold text-dark">Luar Biasa!</h5>
+                            <p class="text-muted small mb-0">Putra/putri Anda belum memiliki catatan pelanggaran.</p>
                         </div>
                     {% endif %}
                 </div>

@@ -7,6 +7,13 @@ def student_schema(data):
         "class": data.get("class"),
 
         # ======================
+        # 🔥 DATA PRIBADI
+        # ======================
+        "tempat_lahir": data.get("tempat_lahir", ""),
+        "tanggal_lahir": data.get("tanggal_lahir", ""),
+        "alamat": data.get("alamat", ""),
+
+        # ======================
         # 🔥 KONTAK
         # ======================
         "email": data.get("email", ""),

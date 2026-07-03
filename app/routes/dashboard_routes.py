@@ -14,6 +14,19 @@ def dashboard_page():
     reminders = get_reminders(current_user)
     return render_template("dashboard/index.html", today_stats=today_stats, reminders=reminders)
 
+@dashboard_bp.route("/siswa", endpoint="siswa_dashboard")
+@login_required
+def siswa_dashboard():
+    from flask_login import current_user
+    from app.services.student_service import get_student_detail
+    from flask import redirect, url_for
+    
+    if current_user.role != "siswa":
+        return redirect(url_for("dashboard.index"))
+        
+    student_data = get_student_detail(current_user.student_id)
+    return render_template("dashboard/siswa.html", data=student_data)
+
 
 @dashboard_bp.route("/run-ml")
 @login_required

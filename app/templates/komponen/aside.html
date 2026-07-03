@@ -290,6 +290,21 @@
       </li>
       {% endif %}
 
+      <!-- PORTAL SISWA -->
+      {% if current_user.role == 'siswa' %}
+      <li class="nav-item">
+        <a class="nav-link {% if request.endpoint == 'dashboard.siswa_dashboard' %}active{% endif %}"
+          href="{{ url_for('dashboard.siswa_dashboard') }}">
+
+          <div class="icon">
+            <i class="fas fa-user-graduate"></i>
+          </div>
+
+          <span>Dasbor Siswa</span>
+        </a>
+      </li>
+      {% endif %}
+
       <!-- DASHBOARD -->
       {% if current_user.has_permission('dashboard') %}
       <li class="nav-item">

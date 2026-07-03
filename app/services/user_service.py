@@ -3,7 +3,7 @@ from werkzeug.security import generate_password_hash
 from bson import ObjectId
 from datetime import datetime
 
-BUILT_IN_ROLES = ['admin', 'guru_bk', 'kepala_sekolah']
+BUILT_IN_ROLES = ['admin', 'guru_bk', 'kepala_sekolah', 'siswa', 'orang_tua']
 
 MENU_PERMISSIONS = [
     {"code": "dashboard", "label": "Dashboard"},
@@ -23,7 +23,9 @@ def seed_default_roles():
     default_roles = [
         {"name": "Admin", "code": "admin", "description": "Administrator sistem dengan akses penuh"},
         {"name": "Guru BK", "code": "guru_bk", "description": "Guru Bimbingan dan Konseling"},
-        {"name": "Kepala Sekolah", "code": "kepala_sekolah", "description": "Kepala Sekolah (Read-Only)"}
+        {"name": "Kepala Sekolah", "code": "kepala_sekolah", "description": "Kepala Sekolah (Read-Only)"},
+        {"name": "Siswa", "code": "siswa", "description": "Akun Siswa"},
+        {"name": "Orang Tua", "code": "orang_tua", "description": "Akun Orang Tua"}
     ]
     
     for role in default_roles:

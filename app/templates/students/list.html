@@ -786,6 +786,18 @@
                             placeholder="Contoh: Muhammad Rizky">
                     </div>
                     <div class="col-md-6">
+                        <label class="form-label fw-semibold small text-secondary">Tempat Lahir</label>
+                        <input type="text" id="tempat_lahir" class="form-control input-premium" placeholder="Contoh: Bandung">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold small text-secondary">Tanggal Lahir <span class="text-danger">*</span></label>
+                        <input type="date" id="tanggal_lahir" class="form-control input-premium" required>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-semibold small text-secondary">Alamat</label>
+                        <textarea id="alamat" class="form-control input-premium" rows="2" placeholder="Alamat lengkap"></textarea>
+                    </div>
+                    <div class="col-md-6">
                         <label class="form-label fw-semibold small text-secondary">Kelas</label>
                         <select id="class" class="form-select input-premium" required>
                             <option value="">Pilih Kelas...</option>
@@ -848,6 +860,18 @@
                                 class="text-danger">*</span></label>
                         <input type="text" id="edit_name" class="form-control input-premium"
                             placeholder="Contoh: Muhammad Rizky">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold small text-secondary">Tempat Lahir</label>
+                        <input type="text" id="edit_tempat_lahir" class="form-control input-premium" placeholder="Contoh: Bandung">
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold small text-secondary">Tanggal Lahir <span class="text-danger">*</span></label>
+                        <input type="date" id="edit_tanggal_lahir" class="form-control input-premium" required>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-semibold small text-secondary">Alamat</label>
+                        <textarea id="edit_alamat" class="form-control input-premium" rows="2" placeholder="Alamat lengkap"></textarea>
                     </div>
                     <div class="col-md-6">
                         <label class="form-label fw-semibold small text-secondary">Kelas</label>
@@ -1334,6 +1358,9 @@
         const data = {
             nis: nis,
             name: name,
+            tempat_lahir: document.getElementById("tempat_lahir").value,
+            tanggal_lahir: document.getElementById("tanggal_lahir").value,
+            alamat: document.getElementById("alamat").value,
             class: document.getElementById("class").value,
             email: document.getElementById("email").value,
             parent_email: document.getElementById("parent_email").value,
@@ -1378,6 +1405,9 @@
         document.getElementById("edit_student_id").value = student._id
         document.getElementById("edit_nis").value = student.nis || ''
         document.getElementById("edit_name").value = student.name || ''
+        document.getElementById("edit_tempat_lahir").value = student.tempat_lahir || ''
+        document.getElementById("edit_tanggal_lahir").value = student.tanggal_lahir || ''
+        document.getElementById("edit_alamat").value = student.alamat || ''
         document.getElementById("edit_class").value = student.class || ''
         document.getElementById("edit_email").value = student.email || ''
         document.getElementById("edit_parent_email").value = student.parent_email || ''
@@ -1408,6 +1438,9 @@
         const data = {
             nis: nis,
             name: name,
+            tempat_lahir: document.getElementById("edit_tempat_lahir").value,
+            tanggal_lahir: document.getElementById("edit_tanggal_lahir").value,
+            alamat: document.getElementById("edit_alamat").value,
             class: document.getElementById("edit_class").value,
             email: document.getElementById("edit_email").value,
             parent_email: document.getElementById("edit_parent_email").value,

@@ -18,9 +18,21 @@ def create_student(data):
     student = student_schema(data)
     result = db.students.insert_one(student)
     
-    # Auto-generate parent account
+    # Generate default password from tanggal_lahir (Format: DDMMYYYY)
+    tanggal_lahir = data.get("tanggal_lahir", "")
+    parts = tanggal_lahir.split("-")
+    if len(parts) == 3:
+        default_password = f"{parts[2]}{parts[1]}{parts[0]}"
+    else:
+        default_password = "password"
+        
     nis = data.get("nis")
-    add_user(f"ortu_{nis}", f"ortu{nis}", "orang_tua", student_id=str(result.inserted_id))
+    
+    # Auto-generate student account
+    add_user(nis, default_password, "siswa", student_id=str(result.inserted_id))
+    
+    # Auto-generate parent account
+    add_user(f"ortu_{nis}", default_password, "orang_tua", student_id=str(result.inserted_id))
 
     return {
         "message": "Student created",
@@ -97,6 +109,9 @@ def update_student(student_id, data):
         "nis": data.get("nis"),
         "name": data.get("name"),
         "class": data.get("class"),
+        "tempat_lahir": data.get("tempat_lahir"),
+        "tanggal_lahir": data.get("tanggal_lahir"),
+        "alamat": data.get("alamat"),
         "email": data.get("email"),
         "parent_email": data.get("parent_email"),
         "parent_contact": data.get("parent_contact")

@@ -1,0 +1,280 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<style>
+    :root {
+        --primary: #2563eb;
+        --primary-dark: #1e40af;
+        --secondary: #64748b;
+        --card-shadow: 0 10px 40px -10px rgba(0,0,0,0.08);
+        --glass-bg: rgba(255, 255, 255, 0.85);
+        --glass-border: rgba(255, 255, 255, 0.4);
+        --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+
+    body {
+        background: transparent !important;
+    }
+
+    .header-premium {
+        background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+        border-radius: 24px;
+        padding: 2.5rem;
+        position: relative;
+        overflow: hidden;
+        box-shadow: 0 20px 25px -5px rgba(59, 130, 246, 0.3);
+        margin-bottom: 2rem;
+    }
+    
+    .header-premium::before {
+        content: '';
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+        animation: rotateBg 20s linear infinite;
+    }
+    
+    @keyframes rotateBg {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+    }
+
+    .stat-card {
+        background: var(--glass-bg);
+        backdrop-filter: blur(10px);
+        border: 1px solid var(--glass-border);
+        border-radius: 20px;
+        padding: 1.5rem;
+        box-shadow: var(--card-shadow);
+        transition: var(--transition-smooth);
+        display: flex;
+        align-items: center;
+        gap: 1.25rem;
+    }
+    
+    .stat-card:hover {
+        transform: translateY(-5px) scale(1.02);
+        box-shadow: 0 25px 30px -10px rgba(0,0,0,0.1);
+    }
+    
+    .stat-icon {
+        width: 60px;
+        height: 60px;
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        flex-shrink: 0;
+    }
+
+    .stat-icon.red { background: #fee2e2; color: #dc2626; }
+    .stat-icon.green { background: #d1fae5; color: #059669; }
+    .stat-icon.blue { background: #dbeafe; color: #2563eb; }
+
+    .card-premium {
+        background: #ffffff;
+        border-radius: 24px;
+        border: none;
+        box-shadow: var(--card-shadow);
+        transition: var(--transition-smooth);
+        height: 100%;
+        overflow: hidden;
+    }
+    
+    .card-premium:hover {
+        box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .card-header-premium {
+        padding: 1.5rem;
+        border-bottom: 1px solid #f1f5f9;
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        background: rgba(248, 250, 252, 0.5);
+    }
+
+    .list-item {
+        padding: 1.25rem 1.5rem;
+        border-bottom: 1px solid #f1f5f9;
+        transition: background 0.2s ease;
+    }
+    
+    .list-item:hover {
+        background: #f8fafc;
+    }
+
+    .list-item:last-child {
+        border-bottom: none;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 4rem 2rem;
+    }
+    
+    .empty-icon {
+        width: 80px;
+        height: 80px;
+        background: #f1f5f9;
+        border-radius: 50%;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 2.5rem;
+        color: #94a3b8;
+        margin-bottom: 1.5rem;
+        position: relative;
+    }
+    
+    .empty-icon::after {
+        content: '';
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        border: 2px solid #e2e8f0;
+        animation: pulse 2s infinite cubic-bezier(0.4, 0, 0.6, 1);
+    }
+    
+    @keyframes pulse {
+        0% { transform: scale(1); opacity: 1; }
+        100% { transform: scale(1.5); opacity: 0; }
+    }
+</style>
+
+<div class="container-fluid py-4 px-3 px-lg-5">
+    <!-- Header -->
+    <div class="header-premium fade-in-up">
+        <div class="position-relative z-1 text-white">
+            <h2 class="fw-bold mb-2 text-white" style="letter-spacing: -0.02em;">Halo, {{ data.student.name }}!</h2>
+            <p class="mb-0 text-white-50 small">NIS: {{ data.student.nis }} <span class="mx-2">•</span> Kelas: {{ data.student.class }}</p>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-icon red">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div>
+                    <p class="text-muted small fw-semibold mb-1">Total Kasus</p>
+                    <h3 class="fw-bold mb-0">{{ data.cases|length }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-icon blue">
+                    <i class="fas fa-comments"></i>
+                </div>
+                <div>
+                    <p class="text-muted small fw-semibold mb-1">Jadwal Konseling</p>
+                    <h3 class="fw-bold mb-0">{{ data.counseling|length }}</h3>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="stat-card">
+                <div class="stat-icon green">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div>
+                    <p class="text-muted small fw-semibold mb-1">Poin Pelanggaran</p>
+                    <h3 class="fw-bold mb-0">{{ data.student.points|default(0) }}</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <!-- Riwayat Kasus -->
+        <div class="col-md-6">
+            <div class="card-premium">
+                <div class="card-header-premium">
+                    <div class="icon-circle icon-cases" style="width: 40px; height: 40px; font-size: 1rem;">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h5 class="fw-bold mb-0">Riwayat Kasus Tersimpan</h5>
+                </div>
+                
+                {% if data.cases and data.cases|length > 0 %}
+                    <div class="list-container">
+                        {% for c in data.cases %}
+                        <div class="list-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="fw-semibold mb-1 text-dark">{{ c.category_name }}</h6>
+                                <p class="text-muted small mb-0"><i class="fas fa-align-left me-1"></i>{{ c.description }}</p>
+                            </div>
+                            <div class="text-end">
+                                <span class="badge bg-danger-subtle text-danger rounded-pill px-3">{{ c.points }} Poin</span>
+                                <div class="small text-muted mt-1">{{ c.date[:10] }}</div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            <i class="fas fa-shield-alt text-success opacity-75"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark">Bersih dari Kasus</h5>
+                        <p class="text-muted small mb-0">Luar biasa! Kamu belum memiliki catatan kasus atau pelanggaran apapun. Pertahankan prestasimu!</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Riwayat Konseling -->
+        <div class="col-md-6">
+            <div class="card-premium">
+                <div class="card-header-premium">
+                    <div class="icon-circle icon-counseling" style="width: 40px; height: 40px; font-size: 1rem;">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <h5 class="fw-bold mb-0">Jadwal & Riwayat Konseling</h5>
+                </div>
+
+                {% if data.counseling and data.counseling|length > 0 %}
+                    <div class="list-container">
+                        {% for c in data.counseling %}
+                        <div class="list-item d-flex justify-content-between align-items-center">
+                            <div>
+                                <h6 class="fw-semibold mb-1 text-dark">{{ c.topic }}</h6>
+                                <p class="text-muted small mb-0">
+                                    <i class="fas fa-clock me-1"></i>{{ c.date[:10] }}
+                                </p>
+                            </div>
+                            <div>
+                                {% if c.status == 'Selesai' %}
+                                <span class="badge bg-success-subtle text-success rounded-pill px-3"><i class="fas fa-check-circle me-1"></i>Selesai</span>
+                                {% elif c.status == 'Dijadwalkan' %}
+                                <span class="badge bg-primary-subtle text-primary rounded-pill px-3"><i class="fas fa-calendar-alt me-1"></i>Dijadwalkan</span>
+                                {% else %}
+                                <span class="badge bg-secondary-subtle text-secondary rounded-pill px-3">{{ c.status }}</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                {% else %}
+                    <div class="empty-state">
+                        <div class="empty-icon">
+                            <i class="fas fa-comments text-primary opacity-50"></i>
+                        </div>
+                        <h5 class="fw-bold text-dark">Belum Ada Konseling</h5>
+                        <p class="text-muted small mb-0">Tidak ada jadwal bimbingan atau konseling saat ini. Jangan ragu untuk menghubungi Guru BK jika butuh bantuan!</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
