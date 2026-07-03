@@ -141,7 +141,7 @@ def request_counseling_by_student(student_id_str, data):
 # ======================
 # APPROVE (TERIMA PENGAJUAN)
 # ======================
-def approve_counseling(counseling_id):
+def approve_counseling(counseling_id, data=None):
     db = get_db()
     
     counseling = db.counselings.find_one({
@@ -154,9 +154,41 @@ def approve_counseling(counseling_id):
     if counseling.get("status") != "Menunggu Konfirmasi":
         return {"error": "Hanya pengajuan yang menunggu konfirmasi yang bisa diterima"}, 400
 
+    update_fields = {"status": "ongoing"}
+    
+    if data:
+        if data.get("type"):
+            update_fields["type"] = data["type"]
+            
+        if data.get("type") == "case" and data.get("case_id"):
+            update_fields["case_id"] = ObjectId(data["case_id"])
+        elif data.get("type") == "general":
+            update_fields["case_id"] = None
+            
+        if data.get("date"):
+            try:
+                update_fields["date"] = datetime.fromisoformat(data["date"])
+            except Exception as e:
+                return {"error": "Format tanggal sesi tidak valid"}, 400
+                
+        if data.get("deadline"):
+            try:
+                update_fields["deadline"] = datetime.fromisoformat(data["deadline"])
+            except Exception as e:
+                return {"error": "Format deadline tidak valid"}, 400
+                
+        if data.get("points") is not None and str(data.get("points")).strip() != "":
+            update_fields["points"] = int(data["points"])
+            
+        if data.get("notes"):
+            update_fields["notes"] = data["notes"]
+            
+        if data.get("follow_up"):
+            update_fields["follow_up"] = data["follow_up"]
+
     db.counselings.update_one(
         {"_id": ObjectId(counseling_id)},
-        {"$set": {"status": "ongoing"}}
+        {"$set": update_fields}
     )
 
     return {"message": "Pengajuan konseling berhasil diterima dan dijadwalkan"}

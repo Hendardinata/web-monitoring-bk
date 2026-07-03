@@ -49,7 +49,8 @@ def complete(id):
 @login_required
 @permission_required('counseling')
 def approve(id):
-    result = approve_counseling(id)
+    data = request.json if request.is_json else None
+    result = approve_counseling(id, data)
     if isinstance(result, tuple):
         return jsonify(result[0]), result[1]
         

@@ -411,6 +411,29 @@
             margin: 0 1px;
         }
     }
+
+    /* Tabs Premium */
+    .tabs-premium {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+    }
+    .tabs-premium .nav-link {
+        color: #1e3a8a !important; /* Biru tua */
+        background: white !important;
+        border: 1px solid #e2e8f0;
+    }
+    .tabs-premium .nav-link:hover {
+        color: #1d4ed8 !important;
+        background: #f8fafc !important;
+    }
+    .tabs-premium .nav-link.active {
+        color: white !important;
+        background: var(--gradient-primary) !important;
+        border-color: transparent;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
 </style>
 
 <div class="container-fluid py-4 px-3 px-lg-5">
@@ -457,8 +480,25 @@
         </div>
     </div>
 
+    <!-- TABS PREMIUM -->
+    <ul class="nav nav-pills mb-3 gap-2 fade-in-up tabs-premium" id="counseling-tabs" role="tablist" style="animation-delay: 0.08s;">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active rounded-pill px-4 fw-semibold" id="tab-history" data-bs-toggle="pill" data-tab-value="history" type="button" role="tab" style="transition: all 0.3s;">
+                <i class="fas fa-calendar-alt me-2"></i>Jadwal & Riwayat
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link rounded-pill px-4 fw-semibold position-relative" id="tab-pending" data-bs-toggle="pill" data-tab-value="pending" type="button" role="tab" style="transition: all 0.3s;">
+                <i class="fas fa-inbox me-2"></i>Pengajuan Masuk
+                <span id="badge-pending-tab" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none">
+                    0
+                </span>
+            </button>
+        </li>
+    </ul>
+
     <!-- FILTER SECTION PREMIUM -->
-    <div class="card-premium mb-4 fade-in-up" style="animation-delay: 0.05s;">
+    <div class="card-premium mb-4 fade-in-up" id="filter-section" style="animation-delay: 0.05s;">
         <div class="px-4 py-3">
             <div class="d-flex flex-column flex-lg-row gap-3 align-items-lg-center">
                 <div class="d-flex align-items-center gap-2">
@@ -471,7 +511,6 @@
                     </select>
                     <select id="filter-status" class="form-control select-premium">
                         <option value="">Semua Status</option>
-                        <option value="Menunggu Konfirmasi">Menunggu Konfirmasi</option>
                         <option value="ongoing">Ongoing</option>
                         <option value="completed">Selesai</option>
                         <option value="canceled">Dibatalkan</option>
@@ -583,6 +622,85 @@
     </div>
 </div>
 
+<!-- MODAL APPROVE COUNSELING PREMIUM -->
+<div class="modal fade" id="modalApprove" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content modal-premium">
+            <div class="modal-header border-0 pt-4 px-4">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="icon-circle">
+                        <i class="fas fa-check-circle text-primary"></i>
+                    </div>
+                    <h5 class="modal-title fw-bold">Terima Pengajuan Konseling</h5>
+                </div>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body px-4 pb-3">
+                <input type="hidden" id="approve_id">
+                
+                <div class="alert alert-info rounded-4 border-0 mb-4" style="background: #eff6ff;">
+                    <div class="d-flex gap-3">
+                        <i class="fas fa-info-circle text-primary mt-1"></i>
+                        <div>
+                            <h6 class="fw-bold text-primary mb-1" id="approve_student_name">Siswa</h6>
+                            <p class="mb-0 small text-secondary" id="approve_topic_notes"></p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold small text-secondary">Tipe Konseling <span class="text-danger">*</span></label>
+                        <select id="approve_type" class="form-control select-premium-modal" onchange="handleApproveTypeChange()">
+                            <option value="case">Dengan Kasus</option>
+                            <option value="general" selected>Tanpa Kasus (Umum)</option>
+                        </select>
+                    </div>
+                    <div class="col-md-6" id="approve_case_container" style="display: none;">
+                        <label class="form-label fw-semibold small text-secondary">Pilih Kasus</label>
+                        <select id="approve_case_id" class="form-control select-premium-modal" onchange="handleApproveCaseChange()">
+                            <option value="">-- Pilih Kasus --</option>
+                        </select>
+                        <small class="text-muted text-small">Hanya kasus yang masih aktif (open/ongoing)</small>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold small text-secondary">Jadwal Sesi Konseling <span class="text-danger">*</span></label>
+                        <input type="datetime-local" id="approve_schedule_date" class="form-control input-premium">
+                        <small class="text-muted text-small">Tentukan waktu sesi dilangsungkan</small>
+                    </div>
+                    <div class="col-md-6">
+                        <label class="form-label fw-semibold small text-secondary">Batas Waktu (Deadline)</label>
+                        <input type="date" id="approve_deadline" class="form-control input-premium" min="{{ today }}">
+                        <small class="text-muted text-small">Sesi dibatalkan jika melewati batas ini</small>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-semibold small text-secondary">Pengurangan Poin</label>
+                        <input type="number" id="approve_points" class="form-control input-premium"
+                            placeholder="Masukkan jumlah poin" oninput="handleApprovePointInput()">
+                        <small id="approve_point_info" class="text-muted text-small">* Akan divalidasi otomatis. Konseling Umum max 1/4 total poin siswa.</small>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-semibold small text-secondary">Catatan Konseling</label>
+                        <textarea id="approve_notes" class="form-control input-premium" rows="2"
+                            placeholder="Catatan tambahan untuk sesi konseling ini..."></textarea>
+                    </div>
+                    <div class="col-12">
+                        <label class="form-label fw-semibold small text-secondary">Tindak Lanjut</label>
+                        <textarea id="approve_follow_up" class="form-control input-premium" rows="2"
+                            placeholder="Rencana tindak lanjut setelah konseling..."></textarea>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer border-0 pb-4 px-4 gap-2">
+                <button class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
+                <button class="btn btn-premium-primary px-4" onclick="submitApprove()" id="submitApproveBtn">
+                    <i class="fas fa-check me-2"></i>Terima & Jadwalkan
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
 <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <script>
     // ========== SEMUA FUNGSI ASLI DIJAGA ==========
@@ -642,9 +760,8 @@
             .then(res => res.json())
             .then(data => {
                 rawData = data
-                filteredData = data
                 updateStats(data)
-                renderData()
+                filterData()
             })
     }
 
@@ -835,21 +952,62 @@
     }
 
     // =====================
-    // 🔥 FILTER
+    // 🔥 FILTER & TABS
     // =====================
+    let currentTab = 'history';
+    
     document.getElementById("filter-student").addEventListener("change", filterData)
     document.getElementById("filter-status").addEventListener("change", filterData)
+
+    document.querySelectorAll('#counseling-tabs button[data-bs-toggle="pill"]').forEach(tab => {
+        tab.addEventListener('shown.bs.tab', function (event) {
+            currentTab = event.target.getAttribute('data-tab-value');
+            
+            const filterStatus = document.getElementById("filter-status");
+            if (currentTab === 'pending') {
+                filterStatus.style.display = 'none';
+            } else {
+                filterStatus.style.display = 'block';
+            }
+            
+            filterData();
+        });
+    });
 
     function filterData() {
         const studentId = document.getElementById("filter-student").value
         const status = document.getElementById("filter-status").value
+        
         filteredData = rawData.filter(c => {
             const matchStudent = studentId ? c.student_id === studentId : true
-            const matchStatus = status ? c.status === status : true
-            return matchStudent && matchStatus
+            
+            let matchTabAndStatus = true;
+            if (currentTab === 'pending') {
+                matchTabAndStatus = c.status === "Menunggu Konfirmasi";
+            } else {
+                if (c.status === "Menunggu Konfirmasi") {
+                    matchTabAndStatus = false;
+                } else {
+                    matchTabAndStatus = status ? c.status === status : true;
+                }
+            }
+            
+            return matchStudent && matchTabAndStatus
         })
         currentPage = 1
         renderData()
+        
+        // Update badge for pending tab
+        const pendingCount = rawData.filter(c => c.status === "Menunggu Konfirmasi").length;
+        const badge = document.getElementById("badge-pending-tab");
+        if (badge) {
+            if (pendingCount > 0) {
+                badge.innerText = pendingCount;
+                badge.classList.remove('d-none');
+            } else {
+                badge.classList.add('d-none');
+            }
+        }
     }
 
     // =====================
@@ -1045,36 +1203,165 @@
     // =====================
     // 🔥 APPROVE (TERIMA PENGAJUAN)
     // =====================
+    let approveMaxPoint = 0;
+    let approveStudentId = null;
+    
     function approve(id) {
-        Swal.fire({
-            title: 'Terima Pengajuan?',
-            text: "Pengajuan dari siswa ini akan dimasukkan ke jadwal 'Ongoing'.",
-            icon: 'question',
-            showCancelButton: true,
-            confirmButtonColor: '#3b82f6',
-            cancelButtonColor: '#64748b',
-            confirmButtonText: 'Ya, Terima'
-        }).then((result) => {
-            if (result.isConfirmed) {
-                fetch(`/counseling/approve/${id}`, { method: 'POST' })
+        const item = rawData.find(c => c._id === id);
+        if (!item) return;
+        
+        approveStudentId = item.student_id;
+        document.getElementById('approve_id').value = id;
+        document.getElementById('approve_student_name').innerText = item.student_name || 'Siswa';
+        document.getElementById('approve_topic_notes').innerText = `Topik: ${item.topic || '-'} | Catatan: ${item.notes || '-'}`;
+        
+        // Reset and pre-fill form
+        document.getElementById('approve_type').value = 'general';
+        document.getElementById('approve_case_container').style.display = 'none';
+        
+        // Pre-fill schedule with student's request date (if any)
+        if (item.date) {
+            // Cut seconds and Z if any
+            let dateStr = item.date.slice(0, 16); 
+            document.getElementById('approve_schedule_date').value = dateStr;
+        } else {
+            document.getElementById('approve_schedule_date').value = '';
+        }
+        
+        document.getElementById('approve_deadline').value = '';
+        document.getElementById('approve_points').value = '';
+        document.getElementById('approve_notes').value = item.notes || '';
+        document.getElementById('approve_follow_up').value = item.follow_up || '';
+        
+        // Load Cases for this student
+        fetch("/cases/")
+            .then(res => res.json())
+            .then(data => {
+                const select = document.getElementById("approve_case_id")
+                select.innerHTML = "<option value=''>-- Pilih Kasus --</option>"
+                const filtered = data.filter(c => c.student_id === item.student_id && (c.status === "open" || c.status === "ongoing"))
+                filtered.forEach(c => {
+                    const max = Math.floor(c.points / 2)
+                    select.innerHTML += `<option value="${c._id}" data-max="${max}">${c.category_name || c.custom_category || 'Kasus'} (max poin: ${max})</option>`
+                })
+            })
+            
+        // Fetch general max point for student
+        fetch(`/students/${item.student_id}`)
+            .then(res => res.json())
+            .then(s => {
+                approveMaxPoint = Math.floor((s.total_points || 0) / 4);
+                const input = document.getElementById("approve_points");
+                input.max = approveMaxPoint;
+                input.placeholder = `Max: ${approveMaxPoint} poin`;
+                
+                const modal = new bootstrap.Modal(document.getElementById('modalApprove'));
+                modal.show();
+            });
+    }
+    
+    function handleApproveTypeChange() {
+        const type = document.getElementById("approve_type").value
+        const caseContainer = document.getElementById("approve_case_container")
+        if (type === "general") {
+            caseContainer.style.display = "none"
+            if (approveStudentId) {
+                fetch(`/students/${approveStudentId}`)
                     .then(res => res.json())
-                    .then(res => {
-                        if (res.error) {
-                            Swal.fire('Gagal', res.error, 'error')
-                        } else {
-                            Swal.fire({
-                                icon: 'success',
-                                title: 'Diterima!',
-                                text: res.message,
-                                timer: 1500,
-                                showConfirmButton: false
-                            })
-                            loadData()
-                        }
+                    .then(s => {
+                        approveMaxPoint = Math.floor((s.total_points || 0) / 4)
+                        const input = document.getElementById("approve_points")
+                        input.value = ""
+                        input.max = approveMaxPoint
+                        input.placeholder = `Max: ${approveMaxPoint} poin`
                     })
-                    .catch(err => Swal.fire('Error', 'Terjadi kesalahan sistem', 'error'))
+            }
+        } else {
+            caseContainer.style.display = "block"
+            approveMaxPoint = 0
+            const input = document.getElementById("approve_points")
+            input.value = ""
+            input.max = 0
+            input.placeholder = `Max: 0 poin`
+        }
+    }
+    
+    function handleApproveCaseChange() {
+        const select = document.getElementById("approve_case_id")
+        const selected = select.options[select.selectedIndex]
+        if (!selected.value) return;
+        const max = parseInt(selected.getAttribute("data-max")) || 0
+        approveMaxPoint = max
+        const input = document.getElementById("approve_points")
+        input.value = ""
+        input.max = max
+        input.placeholder = `Max: ${max} poin`
+    }
+    
+    function handleApprovePointInput() {
+        const input = document.getElementById("approve_points")
+        let value = parseInt(input.value)
+        if (isNaN(value)) return
+        if (value > approveMaxPoint) input.value = approveMaxPoint
+        if (value < 0) input.value = 0
+    }
+    
+    function submitApprove() {
+        const id = document.getElementById('approve_id').value;
+        const btn = document.getElementById('submitApproveBtn');
+        const type = document.getElementById('approve_type').value;
+        const caseId = document.getElementById('approve_case_id').value;
+        const scheduleDate = document.getElementById('approve_schedule_date').value;
+        const deadline = document.getElementById('approve_deadline').value;
+        const points = document.getElementById('approve_points').value;
+        const notes = document.getElementById('approve_notes').value;
+        const followUp = document.getElementById('approve_follow_up').value;
+        
+        if (type === "case" && !caseId) return Swal.fire('Peringatan', 'Pilih kasus yang akan ditangani', 'warning');
+        if (!scheduleDate) return Swal.fire('Peringatan', 'Harap isi Jadwal Sesi Konseling', 'warning');
+        
+        const originalText = btn.innerHTML;
+        btn.disabled = true;
+        btn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Menyimpan...';
+        
+        const data = {
+            type: type,
+            case_id: type === "case" ? caseId : null,
+            date: scheduleDate,
+            deadline: deadline,
+            points: points,
+            notes: notes,
+            follow_up: followUp
+        };
+        
+        fetch(`/counseling/approve/${id}`, { 
+            method: 'POST',
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        })
+        .then(res => res.json())
+        .then(res => {
+            if (res.error) {
+                Swal.fire('Gagal', res.error, 'error');
+            } else {
+                const modal = bootstrap.Modal.getInstance(document.getElementById('modalApprove'));
+                if (modal) modal.hide();
+                
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Diterima!',
+                    text: res.message,
+                    timer: 1500,
+                    showConfirmButton: false
+                });
+                loadData();
             }
         })
+        .catch(err => Swal.fire('Error', 'Terjadi kesalahan sistem', 'error'))
+        .finally(() => {
+            btn.disabled = false;
+            btn.innerHTML = originalText;
+        });
     }
 </script>
 {% endblock %}
