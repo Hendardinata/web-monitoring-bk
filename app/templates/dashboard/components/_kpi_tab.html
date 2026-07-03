@@ -1,0 +1,257 @@
+<!-- Row 1: Total Siswa -->
+<div class="row mb-3 g-3">
+    <div class="col-12">
+        <div class="kpi-group-label text-dark"><i class="fas fa-database me-1"></i> Ringkasan</div>
+    </div>
+    <div class="col-md-2 col-sm-6">
+        <div class="kpi-premium h-100">
+            <div class="kpi-icon-premium"
+                style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);">
+                <i class="fas fa-users fa-lg text-primary"></i>
+            </div>
+            <h6 class="text-muted mb-1 small">Total Siswa</h6>
+            <h3 id="kpi-total" class="mb-0 fw-bold fs-1">-</h3>
+            <small class="text-muted">Terdaftar aktif</small>
+        </div>
+    </div>
+    <!-- TREND CHART CONTAINER -->
+    <div class="col-md-10 col-sm-12">
+        <div class="kpi-premium h-100 p-3">
+            <div class="row h-100">
+                <div class="col-md-3 d-flex flex-column justify-content-center border-end">
+                    <h6 class="fw-bold text-dark mb-3">Tren Penanganan Siswa</h6>
+                    <div class="mb-3">
+                        <small class="text-muted d-block">Kasus Bulan Ini</small>
+                        <div class="d-flex align-items-center gap-2">
+                            <h4 class="fw-bold mb-0 text-danger" id="trend-cases-total">-</h4>
+                            <span class="badge" id="trend-cases-perc" style="font-size: 0.7rem;"></span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <small class="text-muted d-block">Konseling Bulan Ini</small>
+                        <div class="d-flex align-items-center gap-2">
+                            <h4 class="fw-bold mb-0 text-success" id="trend-counseling-total">-</h4>
+                            <span class="badge" id="trend-counseling-perc" style="font-size: 0.7rem;"></span>
+                        </div>
+                    </div>
+                    <div class="mt-auto p-2 rounded" id="trend-insight-box"
+                        style="background: #f8fafc; border-left: 3px solid #cbd5e1;">
+                        <small class="fw-bold" id="trend-insight-text">Memuat insight tren...</small>
+                    </div>
+                </div>
+                <div class="col-md-9" style="position: relative; min-height: 200px;">
+                    <canvas id="trendChart"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Row 2: Risk Level Group -->
+<div class="row mb-3 g-3">
+    <div class="col-12">
+        <div class="kpi-group-label text-dark"><i class="fas fa-shield-alt me-1"></i> Risk Level — Tingkat Risiko Siswa
+        </div>
+    </div>
+    <div class="col-md-4 col-sm-6">
+        <div class="kpi-premium">
+            <div class="kpi-icon-premium"
+                style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);">
+                <i class="fas fa-shield-alt fa-lg text-success"></i>
+            </div>
+            <h6 class="text-muted mb-1 small">Aman</h6>
+            <h3 id="kpi-aman" class="mb-0 fw-bold fs-1 text-success">-</h3>
+            <small class="text-muted">Status aman / rendah</small>
+        </div>
+    </div>
+    <div class="col-md-4 col-sm-6">
+        <div class="kpi-premium">
+            <div class="kpi-icon-premium"
+                style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);">
+                <i class="fas fa-exclamation-triangle fa-lg text-warning"></i>
+            </div>
+            <h6 class="text-muted mb-1 small">Perhatian</h6>
+            <h3 id="kpi-perhatian" class="mb-0 fw-bold fs-1 text-warning">-</h3>
+            <small class="text-muted">Perlu monitoring</small>
+        </div>
+    </div>
+    <div class="col-md-4 col-sm-6">
+        <div class="kpi-premium">
+            <div class="kpi-icon-premium"
+                style="background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);">
+                <i class="fas fa-exclamation-circle fa-lg text-danger"></i>
+            </div>
+            <h6 class="text-muted mb-1 small">Risiko Tinggi</h6>
+            <h3 id="kpi-tinggi" class="mb-0 fw-bold fs-1 text-danger">-</h3>
+            <small class="text-muted">Butuh intervensi</small>
+        </div>
+    </div>
+</div>
+
+<script>
+    // TREND CHART LOGIC
+    let trendChartInstance = null;
+
+    async function fetchTrendData() {
+        try {
+            const res = await fetch("/dashboard/trend");
+            const data = await res.json();
+            renderTrendChart(data);
+            updateTrendUI(data.summary);
+        } catch (err) {
+            console.error("Failed to load trend data", err);
+        }
+    }
+
+    function updateTrendUI(summary) {
+        document.getElementById("trend-cases-total").innerText = summary.cases_this_month;
+        document.getElementById("trend-counseling-total").innerText = summary.counseling_this_month;
+
+        const casesPercEl = document.getElementById("trend-cases-perc");
+        const counselPercEl = document.getElementById("trend-counseling-perc");
+
+        // Format percentage with arrow and color
+        if (summary.cases_perc > 0) {
+            casesPercEl.innerHTML = `↑ +${summary.cases_perc}%`;
+            casesPercEl.className = "badge bg-danger bg-opacity-10 text-danger";
+        } else {
+            casesPercEl.innerHTML = `↓ ${summary.cases_perc}%`;
+            casesPercEl.className = "badge bg-success bg-opacity-10 text-success";
+        }
+
+        if (summary.counseling_perc > 0) {
+            counselPercEl.innerHTML = `↑ +${summary.counseling_perc}%`;
+            counselPercEl.className = "badge bg-success bg-opacity-10 text-success";
+        } else {
+            counselPercEl.innerHTML = `↓ ${summary.counseling_perc}%`;
+            counselPercEl.className = "badge bg-danger bg-opacity-10 text-danger";
+        }
+
+        const insightBox = document.getElementById("trend-insight-box");
+        const insightText = document.getElementById("trend-insight-text");
+
+        insightText.innerText = summary.insight_text;
+
+        if (summary.insight_type === "positive") {
+            insightBox.style.borderLeftColor = "#22C55E";
+            insightBox.style.backgroundColor = "#dcfce7";
+            insightText.className = "fw-bold text-success";
+        } else if (summary.insight_type === "warning") {
+            insightBox.style.borderLeftColor = "#EF4444";
+            insightBox.style.backgroundColor = "#fee2e2";
+            insightText.className = "fw-bold text-danger";
+        } else {
+            insightBox.style.borderLeftColor = "#64748B";
+            insightBox.style.backgroundColor = "#f1f5f9";
+            insightText.className = "fw-bold text-secondary";
+        }
+    }
+
+    function renderTrendChart(data) {
+        const ctx = document.getElementById('trendChart').getContext('2d');
+
+        if (trendChartInstance) {
+            trendChartInstance.destroy();
+        }
+
+        trendChartInstance = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: data.labels,
+                datasets: [
+                    {
+                        label: 'Kasus (Pelanggaran)',
+                        data: data.cases,
+                        borderColor: '#EF4444',
+                        backgroundColor: 'rgba(239, 68, 68, 0.1)',
+                        borderWidth: 2,
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: '#EF4444',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        pointHoverRadius: 6
+                    },
+                    {
+                        label: 'Tindakan Konseling',
+                        data: data.counseling,
+                        borderColor: '#22C55E',
+                        backgroundColor: 'rgba(34, 197, 94, 0.1)',
+                        borderWidth: 2,
+                        tension: 0.4,
+                        fill: true,
+                        pointBackgroundColor: '#22C55E',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 4,
+                        pointHoverRadius: 6
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        align: 'end',
+                        labels: {
+                            usePointStyle: true,
+                            boxWidth: 8,
+                            font: {
+                                size: 11,
+                                family: "'Inter', sans-serif"
+                            }
+                        }
+                    },
+                    tooltip: {
+                        mode: 'index',
+                        intersect: false,
+                        backgroundColor: 'rgba(255, 255, 255, 0.9)',
+                        titleColor: '#1e293b',
+                        bodyColor: '#334155',
+                        borderColor: '#e2e8f0',
+                        borderWidth: 1,
+                        padding: 10,
+                        bodyFont: {
+                            size: 13
+                        },
+                        callbacks: {
+                            title: function (context) {
+                                return 'Periode: ' + context[0].label;
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        grid: {
+                            display: false,
+                            drawBorder: false
+                        },
+                        ticks: {
+                            font: { size: 10 }
+                        }
+                    },
+                    y: {
+                        beginAtZero: true,
+                        grid: {
+                            color: '#f1f5f9',
+                            drawBorder: false
+                        },
+                        ticks: {
+                            font: { size: 10 },
+                            precision: 0
+                        }
+                    }
+                },
+                interaction: {
+                    mode: 'nearest',
+                    axis: 'x',
+                    intersect: false
+                }
+            }
+        });
+    }
+</script>

@@ -18,33 +18,33 @@
       .sidenav {
         transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
       }
-      
+
       body.sidebar-mini .sidenav {
         width: 105px !important;
       }
-      
+
       body.sidebar-mini .sidenav .navbar-brand span:not(.navbar-brand-img),
       body.sidebar-mini .sidenav .nav-link span,
       body.sidebar-mini .sidenav .nav-link .badge {
         display: none !important;
       }
-      
+
       body.sidebar-mini .sidenav .navbar-brand {
         justify-content: center !important;
         padding-left: 0 !important;
         padding-right: 0 !important;
       }
-      
+
       body.sidebar-mini .sidenav .nav-link {
         justify-content: center !important;
         padding-left: 0 !important;
         padding-right: 0 !important;
       }
-      
+
       body.sidebar-mini .sidenav .nav-link .icon {
         margin-right: 0 !important;
       }
-      
+
       body.sidebar-mini .main-content {
         margin-left: 105px !important;
       }
@@ -268,7 +268,7 @@
   <div class="sidenav-header position-relative">
     <i class="fas fa-times p-3 cursor-pointer text-secondary opacity-5 position-absolute end-0 top-0 d-none d-xl-none"
       id="iconSidenav"></i>
-      
+
     <!-- Custom Desktop Toggle -->
     <div class="position-absolute end-0 top-50 translate-middle-y me-3 d-none d-xl-flex align-items-center justify-content-center cursor-pointer" 
          id="desktopSidebarToggle" style="width: 28px; height: 28px; background: rgba(79,70,229,0.1); border-radius: 8px; color: #4f46e5; z-index: 10; transition: all 0.3s ease;">
@@ -494,7 +494,7 @@
   </div>
 
   <script>
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
       const desktopToggle = document.getElementById('desktopSidebarToggle');
       const toggleIcon = document.getElementById('desktopToggleIcon');
       const body = document.body;
@@ -507,13 +507,13 @@
       }
 
       if (desktopToggle) {
-        desktopToggle.addEventListener('click', function(e) {
+        desktopToggle.addEventListener('click', function (e) {
           e.preventDefault();
           body.classList.toggle('sidebar-mini');
-          
+
           const currentMiniState = body.classList.contains('sidebar-mini');
           localStorage.setItem('sidebar-mini', currentMiniState);
-          
+
           if (currentMiniState) {
             toggleIcon.style.transform = 'rotate(180deg)';
           } else {

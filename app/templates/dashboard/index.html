@@ -27,7 +27,7 @@
     }
 
     body {
-        background: linear-gradient(135deg, #f5f7fa 0%, #f0f2f5 100%);
+        background: transparent !important;
     }
 
     /* Modern Card Base */
@@ -476,28 +476,7 @@
             </div>
         </div>
 
-        <!-- REMINDERS -->
-        {% if reminders %}
-        <div class="row mb-4 g-3">
-            <div class="col-12">
-                <div class="kpi-group-label text-dark"><i class="fas fa-bell text-warning me-1"></i> Pengingat (Reminders)</div>
-            </div>
-            {% for r in reminders %}
-            <div class="col-md-4 col-xl-3">
-                <div class="kpi-premium border-start border-4 border-{{ r.type_class }}">
-                    <div class="d-flex justify-content-between align-items-center mb-2">
-                        <div class="icon-circle bg-light text-{{ r.type_class }}" style="width: 32px; height: 32px;">
-                            <i class="fas {{ r.icon }} fa-sm"></i>
-                        </div>
-                        <span class="badge bg-{{ r.type_class }} rounded-pill" style="font-size: 0.65rem;">{{ r.time_text }}</span>
-                    </div>
-                    <h6 class="text-dark mb-1 fw-bold text-truncate" style="font-size: 0.85rem;" title="{{ r.title }}">{{ r.title }}</h6>
-                    <small class="text-muted" style="font-size: 0.7rem;">{{ r.date.strftime('%d %b %Y') if r.date else '-' }}</small>
-                </div>
-            </div>
-            {% endfor %}
-        </div>
-        {% endif %}
+
 
         <!-- TODAY STATS -->
         {% if today_stats %}
@@ -548,218 +527,38 @@
         </div>
         {% endif %}
 
-        <!-- KPI CARDS PREMIUM - Dipisah: Risk Level & ML Insight -->
-        <!-- Row 1: Total Siswa -->
-        <div class="row mb-3 g-3">
-            <div class="col-12">
-                <div class="kpi-group-label"><i class="fas fa-database me-1"></i> Ringkasan</div>
-            </div>
-            <div class="col-md-2 col-sm-6">
-                <div class="kpi-premium">
-                    <div class="kpi-icon-premium"
-                        style="background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);">
-                        <i class="fas fa-users fa-lg text-primary"></i>
-                    </div>
-                    <h6 class="text-muted mb-1 small">Total Siswa</h6>
-                    <h3 id="kpi-total" class="mb-0 fw-bold fs-1">-</h3>
-                    <small class="text-muted">Terdaftar aktif</small>
-                </div>
-            </div>
-            <!-- TREND CHART CONTAINER -->
-            <div class="col-md-10 col-sm-12">
-                <div class="kpi-premium h-100 p-3">
-                    <div class="row h-100">
-                        <div class="col-md-3 d-flex flex-column justify-content-center border-end">
-                            <h6 class="fw-bold text-dark mb-3">Tren Penanganan Siswa</h6>
-                            <div class="mb-3">
-                                <small class="text-muted d-block">Kasus Bulan Ini</small>
-                                <div class="d-flex align-items-center gap-2">
-                                    <h4 class="fw-bold mb-0 text-danger" id="trend-cases-total">-</h4>
-                                    <span class="badge" id="trend-cases-perc" style="font-size: 0.7rem;"></span>
-                                </div>
-                            </div>
-                            <div class="mb-3">
-                                <small class="text-muted d-block">Konseling Bulan Ini</small>
-                                <div class="d-flex align-items-center gap-2">
-                                    <h4 class="fw-bold mb-0 text-success" id="trend-counseling-total">-</h4>
-                                    <span class="badge" id="trend-counseling-perc" style="font-size: 0.7rem;"></span>
-                                </div>
-                            </div>
-                            <div class="mt-auto p-2 rounded" id="trend-insight-box"
-                                style="background: #f8fafc; border-left: 3px solid #cbd5e1;">
-                                <small class="fw-bold" id="trend-insight-text">Memuat insight tren...</small>
-                            </div>
-                        </div>
-                        <div class="col-md-9" style="position: relative; min-height: 200px;">
-                            <canvas id="trendChart"></canvas>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-        <!-- Row 2: Risk Level Group -->
-        <div class="row mb-3 g-3">
-            <div class="col-12">
-                <div class="kpi-group-label"><i class="fas fa-shield-alt me-1"></i> Risk Level — Tingkat Risiko Siswa
-                </div>
-            </div>
-            <div class="col-md-4 col-sm-6">
-                <div class="kpi-premium">
-                    <div class="kpi-icon-premium"
-                        style="background: linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%);">
-                        <i class="fas fa-shield-alt fa-lg text-success"></i>
-                    </div>
-                    <h6 class="text-muted mb-1 small">Aman</h6>
-                    <h3 id="kpi-aman" class="mb-0 fw-bold fs-1 text-success">-</h3>
-                    <small class="text-muted">Status aman / rendah</small>
-                </div>
-            </div>
-            <div class="col-md-4 col-sm-6">
-                <div class="kpi-premium">
-                    <div class="kpi-icon-premium"
-                        style="background: linear-gradient(135deg, #fef3c7 0%, #fde68a 100%);">
-                        <i class="fas fa-exclamation-triangle fa-lg text-warning"></i>
-                    </div>
-                    <h6 class="text-muted mb-1 small">Perhatian</h6>
-                    <h3 id="kpi-perhatian" class="mb-0 fw-bold fs-1 text-warning">-</h3>
-                    <small class="text-muted">Perlu monitoring</small>
-                </div>
-            </div>
-            <div class="col-md-4 col-sm-6">
-                <div class="kpi-premium">
-                    <div class="kpi-icon-premium"
-                        style="background: linear-gradient(135deg, #fee2e2 0%, #fecaca 100%);">
-                        <i class="fas fa-exclamation-circle fa-lg text-danger"></i>
-                    </div>
-                    <h6 class="text-muted mb-1 small">Risiko Tinggi</h6>
-                    <h3 id="kpi-tinggi" class="mb-0 fw-bold fs-1 text-danger">-</h3>
-                    <small class="text-muted">Butuh intervensi</small>
-                </div>
-            </div>
-        </div>
-        <!-- Row 3: ML Insight Group -->
-        <div class="row mb-4 g-3">
-            <div class="col-12">
-                <div class="kpi-group-label"><i class="fas fa-robot me-1"></i> ML Insight — Hasil Analisis AI</div>
-            </div>
-            <div class="col-md-4 col-sm-6">
-                <div class="kpi-premium">
-                    <div class="kpi-icon-premium" style="background: #E8F5E9;">
-                        <i class="fas fa-check-circle fa-lg" style="color: #2E7D32;"></i>
-                    </div>
-                    <h6 class="text-muted mb-1 small">Normal</h6>
-                    <h3 id="kpi-ml-normal" class="mb-0 fw-bold fs-1" style="color: #2E7D32;">-</h3>
-                    <small class="text-muted">Pola perilaku wajar</small>
-                </div>
-            </div>
-            <div class="col-md-4 col-sm-6">
-                <div class="kpi-premium">
-                    <div class="kpi-icon-premium" style="background: #FFF3E0;">
-                        <i class="fas fa-exchange-alt fa-lg" style="color: #E65100;"></i>
-                    </div>
-                    <h6 class="text-muted mb-1 small">Konflik</h6>
-                    <h3 id="kpi-ml-konflik" class="mb-0 fw-bold fs-1" style="color: #E65100;">-</h3>
-                    <small class="text-muted">ML ≠ Risk Level</small>
-                </div>
-            </div>
-            <div class="col-md-4 col-sm-6">
-                <div class="kpi-premium">
-                    <div class="kpi-icon-premium" style="background: #F3E5F5;">
-                        <i class="fas fa-robot fa-lg" style="color: #6A1B9A;"></i>
-                    </div>
-                    <h6 class="text-muted mb-1 small">Anomali</h6>
-                    <h3 id="kpi-ml-anomali" class="mb-0 fw-bold fs-1" style="color: #6A1B9A;">-</h3>
-                    <small class="text-muted">Pola tidak wajar terdeteksi</small>
-                </div>
-            </div>
-        </div>
+        <!-- TAB NAVIGATION -->
+        <style>
+            .nav-pills .nav-link.active {
+                background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+                color: white !important;
+            }
+            .nav-pills .nav-link {
+                color: #64748b;
+                background: white;
+                border: 1px solid #e2e8f0;
+            }
+            .nav-pills .nav-link:hover:not(.active) {
+                background: #f8fafc;
+                color: #4f46e5;
+            }
+        </style>
+        <ul class="nav nav-pills mb-4" id="dashboardTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active fw-bold px-4 rounded-pill shadow-sm me-2" id="kpi-tab" data-bs-toggle="pill" data-bs-target="#kpi" type="button" role="tab" aria-controls="kpi" aria-selected="true" style="transition: all 0.3s ease;"><i class="fas fa-chart-pie me-2"></i>Ringkasan KPI</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link fw-bold px-4 rounded-pill shadow-sm" id="ai-tab" data-bs-toggle="pill" data-bs-target="#ai" type="button" role="tab" aria-controls="ai" aria-selected="false" style="transition: all 0.3s ease;"><i class="fas fa-robot me-2"></i>AI Analytics</button>
+            </li>
+        </ul>
 
-        <!-- TABLE SECTION PREMIUM -->
-        <div class="card-premium fade-in-up" style="animation-delay: 0.1s;">
-            <div class="px-4 pt-4 pb-2">
-                <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
-                    <div class="d-flex align-items-center gap-2">
-                        <div class="icon-circle">
-                            <i class="fas fa-chart-simple text-primary" style="font-size: 1.1rem;"></i>
-                        </div>
-                        <div>
-                            <h5 class="fw-bold mb-0">Prioritas Penanganan Siswa</h5>
-                            <p class="text-muted small mb-0">AI Decision System · Machine Learning Behavior Tracking</p>
-                        </div>
-                    </div>
-                    <div class="d-flex gap-2">
-                        <button class="btn-outline-premium" onclick="exportData()">
-                            <i class="fas fa-download me-1"></i> Export
-                        </button>
-                        <button class="btn-outline-premium" onclick="refreshData()">
-                            <i class="fas fa-sync-alt me-1"></i> Refresh
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Filter Section -->
-                <div class="row g-2 mt-3 px-3">
-                    <div class="col-md-3">
-                        <div class="input-group">
-                            <span class="input-group-text bg-white border-end-0"><i
-                                    class="fas fa-search text-muted"></i></span>
-                            <input type="text" id="searchInput" class="form-control border-start-0 ps-0"
-                                placeholder="Cari nama atau kelas..." onkeyup="applyFilters()">
-                        </div>
-                    </div>
-                    <div class="col-md-3">
-                        <select id="riskFilter" class="form-select" onchange="applyFilters()">
-                            <option value="">Semua Risk Level</option>
-                            <option value="Aman">Aman</option>
-                            <option value="Perhatian">Perhatian</option>
-                            <option value="Risiko Tinggi">Risiko Tinggi</option>
-                        </select>
-                    </div>
-                    <div class="col-md-3">
-                        <select id="mlInsightFilter" class="form-select" onchange="applyFilters()">
-                            <option value="">Semua ML Insight</option>
-                            <option value="normal">Normal</option>
-                            <option value="konflik">Konflik</option>
-                            <option value="anomali">Anomali</option>
-                        </select>
-                    </div>
-                    <div class="col-md-3">
-                        <select id="sortFilter" class="form-select" onchange="applyFilters()">
-                            <option value="points_desc">Poin (Tertinggi)</option>
-                            <option value="points_asc">Poin (Terendah)</option>
-                            <option value="name_asc">Nama (A-Z)</option>
-                        </select>
-                    </div>
-                </div>
+        <div class="tab-content" id="dashboardTabsContent">
+            <div class="tab-pane fade show active" id="kpi" role="tabpanel" aria-labelledby="kpi-tab">
+                {% include "dashboard/components/_kpi_tab.html" %}
             </div>
-
-            <div class="card-body px-0 pt-2 pb-4">
-                <div class="table-responsive px-3">
-                    <table class="table-premium">
-                        <thead>
-                            <tr>
-                                <th class="ps-4">Siswa</th>
-                                <th>Kelas</th>
-                                <th class="text-center">Poin</th>
-                                <th class="text-center">Risk Level</th>
-                                <th class="text-center">ML Insight</th>
-                                <th class="text-center pe-4">Rekomendasi</th>
-                            </tr>
-                        </thead>
-                        <tbody id="ml-table-body">
-                            <tr>
-                                <td colspan="7" class="text-center py-5">
-                                    <div class="loading-spinner-premium"
-                                        style="width: 40px; height: 40px; margin: 0 auto 1rem;"></div>
-                                    <p class="text-muted">Klik "Jalankan Analisis ML" untuk memulai</p>
-                                </td>
-                            </tr>
-                        </tbody>
-                    </table>
-                </div>
+            <div class="tab-pane fade" id="ai" role="tabpanel" aria-labelledby="ai-tab">
+                {% include "dashboard/components/_ai_tab.html" %}
             </div>
-            <!-- PAGINATION CONTAINER -->
-            <div id="dash-pagination-container" class="mt-3 d-flex justify-content-center pb-2"></div>
         </div>
 
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
@@ -776,25 +575,7 @@
             // ========== ML ANALYTICS FUNCTIONS ==========
 
             // ========== OTHER FUNCTIONS ==========
-            let currentData = [];
-            let dashFilteredData = [];
-            let dashPage = 1;
-            const dashItemsPerPage = 10;
-
-            function getRiskBadgeClass(risk) {
-                if (risk === "Aman") return "badge-aman";
-                if (risk === "Perhatian") return "badge-perhatian";
-                if (risk === "Risiko Tinggi") return "badge-risiko";
-                if (risk === "Kasus Khusus") return "badge-kasus-khusus";
-                return "badge-aman";
-            }
-
-            function getRiskIcon(risk) {
-                if (risk === "Aman") return "fa-shield-alt";
-                if (risk === "Perhatian") return "fa-exclamation-triangle";
-                if (risk === "Risiko Tinggi") return "fa-skull-crosswalk";
-                return "fa-question-circle";
-            }
+            // Variabel dan fungsi dasar AI sudah dipindahkan ke _ai_tab.html
 
             function showNotification(message, type) {
                 const notification = document.createElement('div');
@@ -894,296 +675,7 @@
                 });
             }
 
-            async function fetchMLData() {
-                const res = await fetch("/dashboard/run-ml");
-                if (!res.ok) throw new Error('Failed to fetch data');
-                const data = await res.json();
-                currentData = data;
-                return data;
-            }
-
-            function renderTable() {
-                const tbody = document.getElementById("ml-table-body");
-                try {
-                    const data = currentData;
-                    if (!data || data.length === 0) {
-                        tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-muted">Tidak ada data siswa</td></tr>`;
-                        renderDashPagination(0, 1);
-                        return;
-                    }
-                    tbody.innerHTML = '';
-                    const searchQuery = document.getElementById("searchInput")?.value.toLowerCase() || "";
-                    const riskFilter = document.getElementById("riskFilter")?.value || "";
-                    const mlInsightFilter = document.getElementById("mlInsightFilter")?.value || "";
-                    const sortFilter = document.getElementById("sortFilter")?.value || "points_desc";
-
-                    dashFilteredData = data.filter(s => {
-                        const matchSearch = (s.name || '').toLowerCase().includes(searchQuery) || (s.class || '').toLowerCase().includes(searchQuery);
-                        const matchRisk = riskFilter ? s.risk_level === riskFilter : true;
-
-                        // ML Insight filter: normal / konflik / anomali
-                        let matchML = true;
-                        if (mlInsightFilter === 'anomali') {
-                            matchML = s.anomaly === true;
-                        } else if (mlInsightFilter === 'konflik') {
-                            matchML = (s.ml_risk && s.ml_risk !== s.risk_level);
-                        } else if (mlInsightFilter === 'normal') {
-                            matchML = s.anomaly !== true && (!s.ml_risk || s.ml_risk === s.risk_level);
-                        }
-
-                        return matchSearch && matchRisk && matchML;
-                    });
-
-                    dashFilteredData.sort((a, b) => {
-                        if (sortFilter === 'points_desc') return (b.points || 0) - (a.points || 0);
-                        if (sortFilter === 'points_asc') return (a.points || 0) - (b.points || 0);
-                        if (sortFilter === 'name_asc') return (a.name || '').localeCompare(b.name || '');
-                        return 0;
-                    });
-
-                    if (dashFilteredData.length === 0) {
-                        tbody.innerHTML = `<tr><td colspan="6" class="text-center py-5 text-muted">Tidak ada data siswa yang sesuai filter</td></tr>`;
-                        renderDashPagination(0, 1);
-                        return;
-                    }
-
-                    // Pagination slice
-                    const totalPages = Math.ceil(dashFilteredData.length / dashItemsPerPage);
-                    if (dashPage > totalPages) dashPage = totalPages;
-                    if (dashPage < 1) dashPage = 1;
-                    const start = (dashPage - 1) * dashItemsPerPage;
-                    const paginatedData = dashFilteredData.slice(start, start + dashItemsPerPage);
-
-                    paginatedData.forEach((s, index) => {
-                        const riskBadgeClass = getRiskBadgeClass(s.risk_level);
-                        const riskIcon = getRiskIcon(s.risk_level);
-
-                        // ML Insight logic
-                        const isAnomaly = s.anomaly === true;
-                        const isKonflik = s.ml_risk && s.ml_risk !== s.risk_level;
-                        let mlInsightBadge = '';
-                        if (isAnomaly && isKonflik) {
-                            mlInsightBadge = `
-                            <span class="badge-premium badge-ml-anomali mb-1 d-inline-flex"><i class="fas fa-robot me-1"></i>Anomali</span>
-                            <div><span class="badge-premium badge-ml-konflik"><i class="fas fa-exchange-alt me-1"></i>Konflik</span></div>`;
-                        } else if (isAnomaly) {
-                            mlInsightBadge = `<span class="badge-premium badge-ml-anomali"><i class="fas fa-robot me-1"></i>Anomali</span>`;
-                        } else if (isKonflik) {
-                            mlInsightBadge = `<span class="badge-premium badge-ml-konflik"><i class="fas fa-exchange-alt me-1"></i>Konflik<small class="ms-1 opacity-75">(${s.ml_risk})</small></span>`;
-                        } else {
-                            mlInsightBadge = `<span class="badge-premium badge-ml-normal"><i class="fas fa-check-circle me-1"></i>Normal</span>`;
-                        }
-
-                        // Row highlight
-                        let rowStyle = '';
-                        if (s.risk_level === 'Risiko Tinggi') {
-                            rowStyle = 'background-color: rgba(239, 68, 68, 0.05);';
-                        } else if (s.risk_level === 'Perhatian') {
-                            rowStyle = 'background-color: rgba(245, 158, 11, 0.05);';
-                        } else if (s.risk_level === 'Kasus Khusus') {
-                            rowStyle = 'background-color: rgba(69, 90, 100, 0.04);';
-                        }
-
-                        const recCount = (s.recommendations || []).length;
-                        let recContent = '<span class="text-muted">-</span>';
-
-                        if (recCount > 0) {
-                            const recListItems = s.recommendations.map(r => {
-                                if (!r) return '';
-                                let badgeColor = '#3b82f6'; // info
-                                let badgeBg = '#eff6ff';
-                                if (r.priority === 'danger') { badgeColor = '#ef4444'; badgeBg = '#fef2f2'; }
-                                else if (r.priority === 'warning') { badgeColor = '#f59e0b'; badgeBg = '#fffbeb'; }
-                                else if (r.priority === 'success') { badgeColor = '#10b981'; badgeBg = '#ecfdf5'; }
-
-                                return `
-                    <div class="mb-2 p-2 border rounded-3 text-start hover-effect" style="background: ${badgeBg}; border-color: rgba(0,0,0,0.05) !important; transition: all 0.2s ease;">
-                        <div class="d-flex align-items-center gap-2 mb-1">
-                            <div class="icon-circle" style="width: 24px; height: 24px; background: white; color: ${badgeColor}; box-shadow: 0 2px 4px rgba(0,0,0,0.05);">
-                                <i class="fas ${escapeHtml(r.icon)}" style="font-size: 0.65rem;"></i>
-                            </div>
-                            <span class="fw-bold" style="font-size: 0.75rem; color: ${badgeColor};">${escapeHtml(r.title)}</span>
-                        </div>
-                        <p class="mb-1 text-muted" style="font-size: 0.65rem; line-height: 1.3;">${escapeHtml(r.desc)}</p>
-                        <a href="${escapeHtml(r.action_url)}" class="btn btn-sm m-0 py-1 px-2" style="font-size: 0.6rem; font-weight: 600; color: ${badgeColor}; background: white; border: 1px solid ${badgeColor};">Aksi &rarr;</a>
-                    </div>
-                    `;
-                            }).join('');
-
-                            const collapseId = `rekom-collapse-${index}`;
-
-                            recContent = `
-                        <div class="rekom-accordion">
-                            <button class="btn btn-sm w-100 d-flex justify-content-between align-items-center bg-white shadow-sm" 
-                                    style="border-radius: 16px; padding: 0.5rem 0.75rem; border: 1px solid #e2e8f0; transition: all 0.3s ease;" 
-                                    type="button" data-bs-toggle="collapse" data-bs-target="#${collapseId}" aria-expanded="false" aria-controls="${collapseId}"
-                                    onclick="this.querySelector('.chevron-icon').classList.toggle('fa-chevron-up'); this.querySelector('.chevron-icon').classList.toggle('fa-chevron-down');"
-                                    onmouseover="this.style.boxShadow='0 4px 12px rgba(0,0,0,0.08)';"
-                                    onmouseout="this.style.boxShadow='0 2px 4px rgba(0,0,0,0.05)';">
-                                <div class="d-flex align-items-center gap-2">
-                                    <i class="fas fa-stethoscope text-primary"></i>
-                                    <span class="badge" style="background: rgba(239, 68, 68, 0.1); color: #ef4444; border-radius: 12px;">${recCount} Rekomendasi</span>
-                                </div>
-                                <i class="fas fa-chevron-down text-muted chevron-icon" style="font-size: 0.7rem; transition: transform 0.3s ease;"></i>
-                            </button>
-                            <div class="collapse mt-2" id="${collapseId}">
-                                <div class="p-1" style="border-radius: 16px; background: transparent;">
-                                    ${recListItems}
-                                </div>
-                            </div>
-                        </div>
-                        `;
-                        }
-
-                        const row = document.createElement('tr');
-                        row.style.opacity = '0';
-                        row.style.transform = 'translateY(10px)';
-                        row.innerHTML = `
-                <td class="ps-4" style="border-radius: 20px 0 0 20px; ${rowStyle}">
-                    <div class="d-flex align-items-center gap-2">
-                        <div class="icon-circle" style="width: 32px; height: 32px;">
-                            <i class="fas fa-user-graduate text-primary fa-sm"></i>
-                        </div>
-                        <div>
-                            <h6 class="mb-0 fw-semibold">${escapeHtml(s.name || '-')}</h6>
-                        </div>
-                    </div>
-                  </td>
-                  <td style="${rowStyle}">
-                    <span class="badge-premium" style="background: #f1f5f9; color: #1e293b;">${escapeHtml(s.class || '-')}</span>
-                  </td>
-                 <td class="text-center" style="${rowStyle}">
-                    <span class="fw-bold">${s.points || 0}</span>
-                    <span class="text-muted small"> poin</span>
-                  </td>
-                 <td class="text-center" style="${rowStyle}">
-                    <span class="badge-premium ${riskBadgeClass}"><i class="fas ${riskIcon} me-1"></i>${s.risk_level || '-'}</span>
-                  </td>
-                 <td class="text-center" style="${rowStyle}">
-                    ${mlInsightBadge}
-                  </td>
-                 <td class="text-center pe-4" style="${rowStyle} border-radius: 0 20px 20px 0; min-width: 220px;">
-                    ${recContent}
-                  </td>
-            `;
-                        tbody.appendChild(row);
-                        setTimeout(() => {
-                            row.style.transition = 'all 0.3s ease';
-                            row.style.opacity = '1';
-                            row.style.transform = 'translateY(0)';
-                        }, index * 50);
-                    });
-
-                    renderDashPagination(totalPages, dashPage);
-                } catch (err) {
-                    console.error('Render table error:', err);
-                    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-danger">Gagal merender data</td></tr>`;
-                }
-            }
-
-            function renderDashPagination(totalPages, current) {
-                const container = document.getElementById("dash-pagination-container");
-                container.innerHTML = "";
-
-                if (totalPages <= 1) return;
-
-                let html = '<ul class="pagination pagination-premium mb-0">';
-
-                // Prev Button
-                html += `
-        <li class="page-item ${current === 1 ? 'disabled' : ''}">
-            <a class="page-link" href="javascript:void(0)" onclick="changeDashPage(${current - 1})">
-                <i class="fas fa-chevron-left"></i>
-            </a>
-        </li>
-    `;
-
-                // Page Numbers - show max 5 with ellipsis
-                let startPage = Math.max(1, current - 2);
-                let endPage = Math.min(totalPages, current + 2);
-
-                if (startPage > 1) {
-                    html += `<li class="page-item"><a class="page-link" href="javascript:void(0)" onclick="changeDashPage(1)">1</a></li>`;
-                    if (startPage > 2) {
-                        html += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
-                    }
-                }
-
-                for (let i = startPage; i <= endPage; i++) {
-                    html += `
-            <li class="page-item ${current === i ? 'active' : ''}">
-                <a class="page-link" href="javascript:void(0)" onclick="changeDashPage(${i})">${i}</a>
-            </li>
-        `;
-                }
-
-                if (endPage < totalPages) {
-                    if (endPage < totalPages - 1) {
-                        html += `<li class="page-item disabled"><span class="page-link">...</span></li>`;
-                    }
-                    html += `<li class="page-item"><a class="page-link" href="javascript:void(0)" onclick="changeDashPage(${totalPages})">${totalPages}</a></li>`;
-                }
-
-                // Next Button
-                html += `
-        <li class="page-item ${current === totalPages ? 'disabled' : ''}">
-            <a class="page-link" href="javascript:void(0)" onclick="changeDashPage(${current + 1})">
-                <i class="fas fa-chevron-right"></i>
-            </a>
-        </li>
-    `;
-
-                html += '</ul>';
-                container.innerHTML = html;
-            }
-
-            function changeDashPage(page) {
-                dashPage = page;
-                renderTable();
-                window.scrollTo({ top: document.getElementById('ml-table-body').closest('table').offsetTop - 150, behavior: 'smooth' });
-            }
-
-            async function runML() {
-                const tbody = document.getElementById("ml-table-body");
-
-                tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5"><div class="loading-spinner-premium" style="width: 40px; height: 40px; margin: 0 auto 1rem;"></div><p class="text-muted fw-bold">Memuat Analisis AI...</p></td></tr>`;
-
-                try {
-                    await updateKPIs();
-                    await fetchTrendData();
-                    await fetchMLData();
-                    renderTable();
-
-                    const now = new Date();
-                    document.getElementById('last-update').innerHTML = `<i class="fas fa-check-circle me-1 text-success"></i> Update: ${now.toLocaleTimeString()}`;
-
-                } catch (err) {
-                    console.error(err);
-                    tbody.innerHTML = `<tr><td colspan="7" class="text-center py-5 text-danger">Error: ${err.message}<br><button class="btn-outline-premium mt-2" onclick="runML()"><i class="fas fa-redo me-1"></i> Coba Lagi</button></td></tr>`;
-                    showNotification('Gagal menganalisis data!', 'error');
-                }
-            }
-
-            let isRefreshing = false;
-            async function refreshData() {
-                if (isRefreshing) return;
-                isRefreshing = true;
-                try {
-                    await runML();
-                    showNotification('Data berhasil di-refresh', 'success');
-                } finally {
-                    isRefreshing = false;
-                }
-            }
-
-            let filterTimeout;
-            function applyFilters() {
-                clearTimeout(filterTimeout);
-                filterTimeout = setTimeout(() => {
-                    dashPage = 1;
-                    renderTable();
-                }, 300);
-            }
+            // Fungsi AI Analytics telah dipindahkan ke _ai_tab.html
 
             let autoRefreshInterval;
             function startAutoRefresh() {
@@ -1198,171 +690,7 @@
                 startAutoRefresh();
             });
 
-            // TREND CHART LOGIC
-            let trendChartInstance = null;
-
-            async function fetchTrendData() {
-                try {
-                    const res = await fetch("/dashboard/trend");
-                    const data = await res.json();
-                    renderTrendChart(data);
-                    updateTrendUI(data.summary);
-                } catch (err) {
-                    console.error("Failed to load trend data", err);
-                }
-            }
-
-            function updateTrendUI(summary) {
-                document.getElementById("trend-cases-total").innerText = summary.cases_this_month;
-                document.getElementById("trend-counseling-total").innerText = summary.counseling_this_month;
-
-                const casesPercEl = document.getElementById("trend-cases-perc");
-                const counselPercEl = document.getElementById("trend-counseling-perc");
-
-                // Format percentage with arrow and color
-                if (summary.cases_perc > 0) {
-                    casesPercEl.innerHTML = `↑ +${summary.cases_perc}%`;
-                    casesPercEl.className = "badge bg-danger bg-opacity-10 text-danger";
-                } else {
-                    casesPercEl.innerHTML = `↓ ${summary.cases_perc}%`;
-                    casesPercEl.className = "badge bg-success bg-opacity-10 text-success";
-                }
-
-                if (summary.counseling_perc > 0) {
-                    counselPercEl.innerHTML = `↑ +${summary.counseling_perc}%`;
-                    counselPercEl.className = "badge bg-success bg-opacity-10 text-success";
-                } else {
-                    counselPercEl.innerHTML = `↓ ${summary.counseling_perc}%`;
-                    counselPercEl.className = "badge bg-danger bg-opacity-10 text-danger";
-                }
-
-                const insightBox = document.getElementById("trend-insight-box");
-                const insightText = document.getElementById("trend-insight-text");
-
-                insightText.innerText = summary.insight_text;
-
-                if (summary.insight_type === "positive") {
-                    insightBox.style.borderLeftColor = "#22C55E";
-                    insightBox.style.backgroundColor = "#dcfce7";
-                    insightText.className = "fw-bold text-success";
-                } else if (summary.insight_type === "warning") {
-                    insightBox.style.borderLeftColor = "#EF4444";
-                    insightBox.style.backgroundColor = "#fee2e2";
-                    insightText.className = "fw-bold text-danger";
-                } else {
-                    insightBox.style.borderLeftColor = "#64748B";
-                    insightBox.style.backgroundColor = "#f1f5f9";
-                    insightText.className = "fw-bold text-secondary";
-                }
-            }
-
-            function renderTrendChart(data) {
-                const ctx = document.getElementById('trendChart').getContext('2d');
-
-                if (trendChartInstance) {
-                    trendChartInstance.destroy();
-                }
-
-                trendChartInstance = new Chart(ctx, {
-                    type: 'line',
-                    data: {
-                        labels: data.labels,
-                        datasets: [
-                            {
-                                label: 'Kasus (Pelanggaran)',
-                                data: data.cases,
-                                borderColor: '#EF4444',
-                                backgroundColor: 'rgba(239, 68, 68, 0.1)',
-                                borderWidth: 2,
-                                tension: 0.4,
-                                fill: true,
-                                pointBackgroundColor: '#EF4444',
-                                pointBorderColor: '#fff',
-                                pointBorderWidth: 2,
-                                pointRadius: 4,
-                                pointHoverRadius: 6
-                            },
-                            {
-                                label: 'Tindakan Konseling',
-                                data: data.counseling,
-                                borderColor: '#22C55E',
-                                backgroundColor: 'rgba(34, 197, 94, 0.1)',
-                                borderWidth: 2,
-                                tension: 0.4,
-                                fill: true,
-                                pointBackgroundColor: '#22C55E',
-                                pointBorderColor: '#fff',
-                                pointBorderWidth: 2,
-                                pointRadius: 4,
-                                pointHoverRadius: 6
-                            }
-                        ]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: {
-                            legend: {
-                                position: 'top',
-                                align: 'end',
-                                labels: {
-                                    usePointStyle: true,
-                                    boxWidth: 8,
-                                    font: {
-                                        size: 11,
-                                        family: "'Inter', sans-serif"
-                                    }
-                                }
-                            },
-                            tooltip: {
-                                mode: 'index',
-                                intersect: false,
-                                backgroundColor: 'rgba(255, 255, 255, 0.9)',
-                                titleColor: '#1e293b',
-                                bodyColor: '#334155',
-                                borderColor: '#e2e8f0',
-                                borderWidth: 1,
-                                padding: 10,
-                                bodyFont: {
-                                    size: 13
-                                },
-                                callbacks: {
-                                    title: function (context) {
-                                        return 'Periode: ' + context[0].label;
-                                    }
-                                }
-                            }
-                        },
-                        scales: {
-                            x: {
-                                grid: {
-                                    display: false,
-                                    drawBorder: false
-                                },
-                                ticks: {
-                                    font: { size: 10 }
-                                }
-                            },
-                            y: {
-                                beginAtZero: true,
-                                grid: {
-                                    color: '#f1f5f9',
-                                    drawBorder: false
-                                },
-                                ticks: {
-                                    font: { size: 10 },
-                                    precision: 0
-                                }
-                            }
-                        },
-                        interaction: {
-                            mode: 'nearest',
-                            axis: 'x',
-                            intersect: false
-                        }
-                    }
-                });
-            }
+            // Fungsi Trend Chart telah dipindahkan ke _kpi_tab.html
         </script>
 
         {% endblock %}
