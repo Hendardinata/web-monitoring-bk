@@ -70,6 +70,9 @@ def create_app():
     from app.routes.class_routes import class_bp
     app.register_blueprint(class_bp)
     
+    from app.routes.parent_routes import parent_bp
+    app.register_blueprint(parent_bp)
+    
     from flask import request
     from flask_login import current_user
 

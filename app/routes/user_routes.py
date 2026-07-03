@@ -18,10 +18,11 @@ def management_page():
     from app.utils.db import get_db
     db = get_db()
     classes = list(db.classes.find().sort([("grade", 1), ("section", 1)]))
+    students = list(db.students.find().sort("name", 1))
 
     return render_template(
         'users/management.html',
-        users=users, roles=roles, classes=classes,
+        users=users, roles=roles, classes=classes, students=students,
         menu_permissions=MENU_PERMISSIONS
     )
 
@@ -34,7 +35,8 @@ def add_user_route():
         data.get('username'), 
         data.get('password'), 
         data.get('role_code'), 
-        assignments=data.get('assignments', [])
+        assignments=data.get('assignments', []),
+        student_id=data.get('student_id')
     )
     if success:
         return jsonify({"success": True, "message": message})
@@ -50,7 +52,8 @@ def edit_user_route(user_id):
         data.get('role_code'),
         data.get('assignments', []),
         username=data.get('username'),
-        password=data.get('password')
+        password=data.get('password'),
+        student_id=data.get('student_id')
     )
     if success:
         return jsonify({"success": True, "message": message})

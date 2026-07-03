@@ -205,7 +205,9 @@ def download_document(doc_id):
 @login_required
 @permission_required('documents')
 def generate_letter_route(case_id):
-    result = generate_letter(case_id)
+    data = request.json or {}
+    template_type = data.get("template_type")
+    result = generate_letter(case_id, template_type)
 
     # handle error tuple (message, status)
     if isinstance(result, tuple):

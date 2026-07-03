@@ -128,7 +128,8 @@ def add_user(username, password, role_code, **kwargs):
         "password": generate_password_hash(password),
         "role": role_code,
         "created_at": datetime.utcnow(),
-        "assignments": kwargs.get('assignments', [])
+        "assignments": kwargs.get('assignments', []),
+        "student_id": kwargs.get('student_id')
     }
     
     db.users.insert_one(user)
@@ -152,7 +153,7 @@ def delete_user(user_id):
     except Exception as e:
         return False, str(e)
 
-def edit_user(user_id, role_code, assignments, username=None, password=None):
+def edit_user(user_id, role_code, assignments, username=None, password=None, student_id=None):
     db = get_db()
     try:
         user = db.users.find_one({"_id": ObjectId(user_id)})
@@ -169,6 +170,9 @@ def edit_user(user_id, role_code, assignments, username=None, password=None):
             "role": role_code,
             "assignments": assignments
         }
+
+        if student_id is not None:
+            update_data["student_id"] = student_id
 
         if username:
             username = username.strip()

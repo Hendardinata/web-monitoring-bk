@@ -55,3 +55,69 @@ def cancel(id):
         
     log_action(current_user.id, "cancel", "counseling", id)
     return jsonify(result)
+
+@counseling_bp.route("/calendar")
+@login_required
+@permission_required('counseling')
+def calendar_page():
+    return render_template("counseling/calendar.html")
+
+@counseling_bp.route("/calendar-events", methods=["GET"])
+@login_required
+@permission_required('counseling')
+def get_calendar_events():
+    from app.utils.db import get_db
+    db = get_db()
+    events = []
+    
+    # Base query for guru_bk
+    student_ids = []
+    if current_user.role == 'guru_bk' and current_user.assignments:
+        students = list(db.students.find({"class": {"$in": current_user.assignments}}, {"_id": 1}))
+        student_ids = [s["_id"] for s in students]
+
+    # 1. Jadwal Konseling
+    query_counseling = {}
+    if student_ids:
+        query_counseling["student_id"] = {"$in": student_ids}
+
+    counselings = db.counselings.find(query_counseling)
+    for c in counselings:
+        student = db.students.find_one({"_id": c.get("student_id")})
+        student_name = student["name"] if student else "Siswa"
+        
+        color = "#3b82f6"
+        if c.get("status") == "Completed": color = "#10b981"
+        elif c.get("status") == "Cancelled": color = "#ef4444"
+        
+        events.append({
+            "id": f"c_{c['_id']}",
+            "title": f"Konseling: {student_name}",
+            "start": c.get("date").isoformat() if c.get("date") else None,
+            "backgroundColor": color,
+            "borderColor": color
+        })
+        
+    # 2. Deadline Surat (Documents)
+    query_doc = {"is_active": True}
+    if student_ids:
+        query_doc["student_id"] = {"$in": student_ids}
+        
+    docs = db.documents.find(query_doc)
+    for d in docs:
+        if d.get("deadline"):
+            student = db.students.find_one({"_id": d.get("student_id")})
+            student_name = student["name"] if student else "Siswa"
+            
+            color = "#f59e0b"
+            if d.get("status") == "Terkonfirmasi": color = "#10b981"
+            
+            events.append({
+                "id": f"d_{d['_id']}",
+                "title": f"Surat: {d.get('title')} ({student_name})",
+                "start": d.get("deadline").isoformat(),
+                "backgroundColor": color,
+                "borderColor": color
+            })
+            
+    return jsonify(events)

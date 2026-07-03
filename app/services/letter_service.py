@@ -28,7 +28,7 @@ os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 # ======================
 # 🔥 GENERATE LETTER
 # ======================
-def generate_letter(case_id):
+def generate_letter(case_id, template_type=None):
     db = get_db()
 
     # ======================
@@ -108,9 +108,9 @@ def generate_letter(case_id):
     risk = calculate_risk(total_points)
 
     # ======================
-    # 🔥 TEMPLATE DINAMIS
+    # 🔥 TEMPLATE DINAMIS / OVERRIDE
     # ======================
-    if total_points <= 10:
+    if template_type == "pembinaan" or (not template_type and total_points <= 10):
         base_title = "Surat Pembinaan"
         content = f"""
         Siswa atas nama {student_name} masih berada dalam kategori pembinaan awal.<br/>
@@ -121,7 +121,7 @@ def generate_letter(case_id):
         Diharapkan siswa dapat memperbaiki sikap dan tidak mengulangi pelanggaran.
         """
 
-    elif total_points <= 20:
+    elif template_type == "sp1" or (not template_type and total_points <= 20):
         base_title = "Surat Peringatan SP1"
         content = f"""
         Siswa atas nama {student_name} telah memasuki kategori peringatan.<br/>
@@ -132,7 +132,7 @@ def generate_letter(case_id):
         Diharapkan siswa meningkatkan kedisiplinan dan tidak mengulangi kesalahan.
         """
 
-    elif total_points <= 30:
+    elif template_type == "sp2" or (not template_type and total_points <= 30):
         base_title = "Surat Peringatan SP2"
         content = f"""
         Siswa atas nama {student_name} telah memasuki kategori peringatan lanjut.<br/>

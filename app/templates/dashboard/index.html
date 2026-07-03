@@ -476,6 +476,29 @@
             </div>
         </div>
 
+        <!-- REMINDERS -->
+        {% if reminders %}
+        <div class="row mb-4 g-3">
+            <div class="col-12">
+                <div class="kpi-group-label text-dark"><i class="fas fa-bell text-warning me-1"></i> Pengingat (Reminders)</div>
+            </div>
+            {% for r in reminders %}
+            <div class="col-md-4 col-xl-3">
+                <div class="kpi-premium border-start border-4 border-{{ r.type_class }}">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <div class="icon-circle bg-light text-{{ r.type_class }}" style="width: 32px; height: 32px;">
+                            <i class="fas {{ r.icon }} fa-sm"></i>
+                        </div>
+                        <span class="badge bg-{{ r.type_class }} rounded-pill" style="font-size: 0.65rem;">{{ r.time_text }}</span>
+                    </div>
+                    <h6 class="text-dark mb-1 fw-bold text-truncate" style="font-size: 0.85rem;" title="{{ r.title }}">{{ r.title }}</h6>
+                    <small class="text-muted" style="font-size: 0.7rem;">{{ r.date.strftime('%d %b %Y') if r.date else '-' }}</small>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+
         <!-- TODAY STATS -->
         {% if today_stats %}
         <div class="row mb-4 g-3">

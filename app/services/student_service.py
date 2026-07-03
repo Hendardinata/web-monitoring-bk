@@ -3,6 +3,8 @@ from app.utils.db import get_db
 from app.models.student_model import student_schema
 
 
+from app.services.user_service import add_user
+
 def create_student(data):
     db = get_db()
 
@@ -15,6 +17,10 @@ def create_student(data):
 
     student = student_schema(data)
     result = db.students.insert_one(student)
+    
+    # Auto-generate parent account
+    nis = data.get("nis")
+    add_user(f"ortu_{nis}", f"ortu{nis}", "orang_tua", student_id=str(result.inserted_id))
 
     return {
         "message": "Student created",

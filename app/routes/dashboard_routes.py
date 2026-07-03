@@ -9,9 +9,10 @@ dashboard_bp = Blueprint("dashboard", __name__, url_prefix="/dashboard")
 @login_required
 def dashboard_page():
     from flask_login import current_user
-    from app.services.dashboard_service import get_today_stats
+    from app.services.dashboard_service import get_today_stats, get_reminders
     today_stats = get_today_stats(current_user)
-    return render_template("dashboard/index.html", today_stats=today_stats)
+    reminders = get_reminders(current_user)
+    return render_template("dashboard/index.html", today_stats=today_stats, reminders=reminders)
 
 
 @dashboard_bp.route("/run-ml")

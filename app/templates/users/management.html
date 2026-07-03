@@ -481,6 +481,7 @@
                                             <button data-id="{{ u._id }}" data-username="{{ u.username }}"
                                                 data-role="{{ u.role }}"
                                                 data-assignments="{{ u.assignments | tojson | forceescape }}"
+                                                data-student_id="{{ u.student_id or '' }}"
                                                 onclick="editUser(this)" class="btn-action-edit">
                                                 <i class="fas fa-edit me-1"></i> Edit
                                             </button>
@@ -622,6 +623,16 @@
                             {% endfor %}
                         </select>
                     </div>
+                    <div class="mb-3 d-none" id="studentFieldGroup">
+                        <label class="form-label fw-semibold small text-secondary">Pilih Siswa (Untuk Orang Tua) <span
+                                class="text-danger">*</span></label>
+                        <select class="form-control select-premium" id="newStudentId">
+                            <option value="">Pilih Siswa...</option>
+                            {% for s in students %}
+                            <option value="{{ s._id }}">{{ s.name }} ({{ s.nis }})</option>
+                            {% endfor %}
+                        </select>
+                    </div>
                     <div class="mb-3 d-none" id="assignmentFieldGroup">
                         <label class="form-label fw-semibold small text-secondary">Penempatan Kelas <small
                                 class="text-muted">(opsional)</small></label>
@@ -686,6 +697,16 @@
                             <option value="">Pilih Role...</option>
                             {% for r in roles %}
                             <option value="{{ r.code }}">{{ r.name }}</option>
+                            {% endfor %}
+                        </select>
+                    </div>
+                    <div class="mb-3 d-none" id="editStudentFieldGroup">
+                        <label class="form-label fw-semibold small text-secondary">Pilih Siswa (Untuk Orang Tua) <span
+                                class="text-danger">*</span></label>
+                        <select class="form-control select-premium" id="editStudentId">
+                            <option value="">Pilih Siswa...</option>
+                            {% for s in students %}
+                            <option value="{{ s._id }}">{{ s.name }} ({{ s.nis }})</option>
                             {% endfor %}
                         </select>
                     </div>
@@ -860,10 +881,16 @@
     function toggleAssignmentField() {
         const roleSelect = document.getElementById('newUserRole');
         const assignmentGroup = document.getElementById('assignmentFieldGroup');
+        const studentGroup = document.getElementById('studentFieldGroup');
+        
+        assignmentGroup.classList.add('d-none');
+        if (studentGroup) studentGroup.classList.add('d-none');
+        
         if (roleSelect.value === 'guru_bk') {
             assignmentGroup.classList.remove('d-none');
+        } else if (roleSelect.value === 'orang_tua' && studentGroup) {
+            studentGroup.classList.remove('d-none');
         } else {
-            assignmentGroup.classList.add('d-none');
             document.querySelectorAll('.assign-checkbox').forEach(cb => cb.checked = false);
         }
     }
@@ -871,10 +898,16 @@
     function toggleEditAssignmentField() {
         const roleSelect = document.getElementById('editUserRole');
         const assignmentGroup = document.getElementById('editAssignmentFieldGroup');
+        const studentGroup = document.getElementById('editStudentFieldGroup');
+        
+        assignmentGroup.classList.add('d-none');
+        if (studentGroup) studentGroup.classList.add('d-none');
+        
         if (roleSelect.value === 'guru_bk') {
             assignmentGroup.classList.remove('d-none');
+        } else if (roleSelect.value === 'orang_tua' && studentGroup) {
+            studentGroup.classList.remove('d-none');
         } else {
-            assignmentGroup.classList.add('d-none');
             document.querySelectorAll('.edit-assign-checkbox').forEach(cb => cb.checked = false);
         }
     }
@@ -887,6 +920,7 @@
         const username = document.getElementById('newUsername').value;
         const password = document.getElementById('newPassword').value;
         const role_code = document.getElementById('newUserRole').value;
+        const student_id = document.getElementById('newStudentId') ? document.getElementById('newStudentId').value : null;
 
         let assignments = [];
         document.querySelectorAll('.assign-checkbox:checked').forEach(cb => {
@@ -897,7 +931,7 @@
             const res = await fetch('{{ url_for("user.add_user_route") }}', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ username, password, role_code, assignments })
+                body: JSON.stringify({ username, password, role_code, assignments, student_id })
             });
             const data = await res.json();
             if (data.success) {
@@ -919,11 +953,16 @@
         const username = btn.getAttribute('data-username');
         const role = btn.getAttribute('data-role');
         const assignments = JSON.parse(btn.getAttribute('data-assignments') || '[]');
+        const student_id = btn.getAttribute('data-student_id');
 
         document.getElementById('editUserId').value = id;
         document.getElementById('editUsername').value = username;
         document.getElementById('editPassword').value = '';
         document.getElementById('editUserRole').value = role;
+        
+        if (document.getElementById('editStudentId')) {
+            document.getElementById('editStudentId').value = student_id || '';
+        }
 
         toggleEditAssignmentField();
 
@@ -944,6 +983,7 @@
         const username = document.getElementById('editUsername').value;
         const password = document.getElementById('editPassword').value;
         const role_code = document.getElementById('editUserRole').value;
+        const student_id = document.getElementById('editStudentId') ? document.getElementById('editStudentId').value : null;
 
         let assignments = [];
         document.querySelectorAll('.edit-assign-checkbox:checked').forEach(cb => {
@@ -954,7 +994,7 @@
             const res = await fetch(`{{ url_for("user.edit_user_route", user_id="PLACEHOLDER") }}`.replace("PLACEHOLDER", id), {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ username, password, role_code, assignments })
+                body: JSON.stringify({ username, password, role_code, assignments, student_id })
             });
             const data = await res.json();
             if (data.success) {

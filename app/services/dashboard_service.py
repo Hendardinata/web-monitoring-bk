@@ -197,3 +197,85 @@ def get_dashboard_trend(user=None):
             "insight_type": insight_type
         }
     }
+
+def get_reminders(user):
+    db = get_db()
+    today = datetime.utcnow().replace(hour=0, minute=0, second=0, microsecond=0)
+    next_3_days = today + timedelta(days=3)
+    
+    student_ids = []
+    if hasattr(user, "assignments") and user.assignments:
+        students = list(db.students.find({"class": {"$in": user.assignments}}, {"_id": 1}))
+        student_ids = [s["_id"] for s in students]
+
+    reminders = []
+
+    # 1. Jadwal Konseling
+    query_counseling = {"date": {"$gte": today, "$lte": next_3_days}, "status": {"$ne": "Completed"}}
+    if student_ids:
+        query_counseling["student_id"] = {"$in": student_ids}
+
+    counselings = db.counselings.find(query_counseling)
+    for c in counselings:
+        student = db.students.find_one({"_id": c.get("student_id")})
+        student_name = student["name"] if student else "Siswa"
+        diff = (c["date"].replace(tzinfo=None) - datetime.utcnow().replace(tzinfo=None)).days
+        
+        if diff <= 0:
+            time_text = "Hari ini"
+            type_class = "danger"
+        elif diff == 1:
+            time_text = "Besok"
+            type_class = "warning"
+        else:
+            time_text = f"Dalam {diff} hari"
+            type_class = "info"
+
+        reminders.append({
+            "title": f"Konseling: {student_name}",
+            "time_text": time_text,
+            "type_class": type_class,
+            "icon": "fa-user-md",
+            "date": c["date"]
+        })
+
+    # 2. Deadline Surat
+    query_doc = {"is_active": True, "status": "Menunggu Konfirmasi"}
+    if student_ids:
+        query_doc["student_id"] = {"$in": student_ids}
+
+    docs = db.documents.find(query_doc)
+    for d in docs:
+        if d.get("deadline"):
+            deadline = d["deadline"]
+            diff = (deadline.replace(tzinfo=None) - datetime.utcnow().replace(tzinfo=None)).days
+            
+            if diff < 0:
+                time_text = f"Terlewat {abs(diff)} hari"
+                type_class = "danger"
+            elif diff == 0:
+                time_text = "Hari ini"
+                type_class = "danger"
+            elif diff == 1:
+                time_text = "Besok"
+                type_class = "warning"
+            elif diff <= 3:
+                time_text = f"Dalam {diff} hari"
+                type_class = "info"
+            else:
+                continue
+
+            student = db.students.find_one({"_id": d.get("student_id")})
+            student_name = student["name"] if student else "Siswa"
+
+            reminders.append({
+                "title": f"Deadline: {d.get('title')} ({student_name})",
+                "time_text": time_text,
+                "type_class": type_class,
+                "icon": "fa-envelope",
+                "date": deadline
+            })
+
+    # Sort by date
+    reminders.sort(key=lambda x: x["date"])
+    return reminders

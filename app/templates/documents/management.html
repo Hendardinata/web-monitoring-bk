@@ -983,20 +983,32 @@
     }
 
     async function generateNewLetter(caseId) {
-        const result = await Swal.fire({
-            title: 'Generate Surat?',
-            text: "Apakah Anda yakin ingin memproses/mencetak ulang surat ini?",
-            icon: 'warning',
+        const { value: templateType, isConfirmed } = await Swal.fire({
+            title: 'Generate Surat',
+            text: "Pilih template surat yang akan di-generate",
+            icon: 'question',
+            input: 'select',
+            inputOptions: {
+                '': 'Auto-detect (Berdasarkan poin)',
+                'pembinaan': 'Surat Pembinaan',
+                'sp1': 'SP 1',
+                'sp2': 'SP 2',
+                'sp3': 'SP 3 / Panggilan Ortu'
+            },
             showCancelButton: true,
-            confirmButtonText: 'Ya, Generate!',
+            confirmButtonText: 'Generate!',
             cancelButtonText: 'Batal',
             confirmButtonColor: '#4f46e5',
             cancelButtonColor: '#ef4444'
         });
 
-        if (!result.isConfirmed) return;
+        if (!isConfirmed) return;
 
-        fetch(`/documents/generate-letter/${caseId}`, { method: "POST" })
+        fetch(`/documents/generate-letter/${caseId}`, { 
+            method: "POST",
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ template_type: templateType || null })
+        })
             .then(res => res.json())
             .then(data => {
                 if (data.error) {
