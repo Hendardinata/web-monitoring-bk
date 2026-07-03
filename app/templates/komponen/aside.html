@@ -318,6 +318,9 @@
           </div>
 
           <span>Data Siswa</span>
+          {% if high_risk_count and high_risk_count > 0 %}
+          <span class="badge ms-auto">{{ high_risk_count }}</span>
+          {% endif %}
         </a>
       </li>
       {% endif %}
@@ -333,6 +336,9 @@
             <i class="fas fa-tags"></i>
           </div>
           <span>Kategori</span>
+          {% if category_pending_count and category_pending_count > 0 %}
+          <span class="badge ms-auto">{{ category_pending_count }}</span>
+          {% endif %}
         </a>
       </li>
       {% endif %}
@@ -361,6 +367,9 @@
           </div>
 
           <span>Counseling</span>
+          {% if counseling_ongoing_count and counseling_ongoing_count > 0 %}
+          <span class="badge ms-auto">{{ counseling_ongoing_count }}</span>
+          {% endif %}
         </a>
       </li>
 
@@ -374,6 +383,9 @@
           </div>
 
           <span>Kalender BK</span>
+          {% if calendar_deadline_count and calendar_deadline_count > 0 %}
+          <span class="badge ms-auto">{{ calendar_deadline_count }}</span>
+          {% endif %}
         </a>
       </li>
       {% endif %}
@@ -389,6 +401,9 @@
           </div>
 
           <span>Cases</span>
+          {% if open_cases_count and open_cases_count > 0 %}
+          <span class="badge ms-auto">{{ open_cases_count }}</span>
+          {% endif %}
         </a>
       </li>
       {% endif %}
