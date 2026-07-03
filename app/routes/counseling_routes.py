@@ -1,5 +1,5 @@
 from flask import Blueprint, request, jsonify, render_template
-from app.services.counseling_service import create_counseling, get_counseling, complete_counseling, cancel_counseling
+from app.services.counseling_service import create_counseling, get_counseling, complete_counseling, cancel_counseling, approve_counseling
 from flask_login import login_required, current_user
 from app.services.audit_service import log_action
 from app.utils.auth import permission_required
@@ -43,6 +43,17 @@ def complete(id):
         return jsonify(result[0]), result[1]
         
     log_action(current_user.id, "complete", "counseling", id)
+    return jsonify(result)
+
+@counseling_bp.route("/approve/<id>", methods=["POST"])
+@login_required
+@permission_required('counseling')
+def approve(id):
+    result = approve_counseling(id)
+    if isinstance(result, tuple):
+        return jsonify(result[0]), result[1]
+        
+    log_action(current_user.id, "approve", "counseling", id)
     return jsonify(result)
 
 @counseling_bp.route("/cancel/<id>", methods=["POST"])

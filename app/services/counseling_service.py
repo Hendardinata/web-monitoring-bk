@@ -89,6 +89,80 @@ def create_counseling(data):
         "id": str(result.inserted_id)
     }
 
+# ======================
+# REQUEST BY STUDENT
+# ======================
+def request_counseling_by_student(student_id_str, data):
+    db = get_db()
+    
+    try:
+        student_id = ObjectId(student_id_str)
+    except Exception as e:
+        return {"error": "student_id tidak valid"}, 400
+
+    student = db.students.find_one({"_id": student_id})
+    if not student:
+        return {"error": "Siswa tidak ditemukan"}, 404
+
+    topic = data.get("topic")
+    if not topic:
+        return {"error": "Topik konseling wajib diisi"}, 400
+
+    schedule_date = datetime.utcnow()
+    if data.get("date"):
+        try:
+            schedule_date = datetime.fromisoformat(data.get("date"))
+        except Exception as e:
+            return {"error": "Format tanggal sesi tidak valid"}, 400
+
+    counseling = {
+        "student_id": student_id,
+        "type": "student_request",
+        "topic": topic,
+        "points": 0,
+        "date": schedule_date,
+        "created_at": datetime.utcnow(),
+        "notes": data.get("notes"),
+        "status": "Menunggu Konfirmasi"
+    }
+
+    result = db.counselings.insert_one(counseling)
+
+    db.students.update_one(
+        {"_id": student_id},
+        {"$inc": {"total_counseling": 1}}
+    )
+
+    return {
+        "message": "Pengajuan konseling berhasil dikirim",
+        "id": str(result.inserted_id)
+    }
+
+# ======================
+# APPROVE (TERIMA PENGAJUAN)
+# ======================
+def approve_counseling(counseling_id):
+    db = get_db()
+    
+    counseling = db.counselings.find_one({
+        "_id": ObjectId(counseling_id)
+    })
+
+    if not counseling:
+        return {"error": "Data tidak ditemukan"}, 404
+
+    if counseling.get("status") != "Menunggu Konfirmasi":
+        return {"error": "Hanya pengajuan yang menunggu konfirmasi yang bisa diterima"}, 400
+
+    db.counselings.update_one(
+        {"_id": ObjectId(counseling_id)},
+        {"$set": {"status": "ongoing"}}
+    )
+
+    return {"message": "Pengajuan konseling berhasil diterima dan dijadwalkan"}
+
+
+
 
 # ======================
 # COMPLETE

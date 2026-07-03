@@ -27,6 +27,23 @@ def siswa_dashboard():
     student_data = get_student_detail(current_user.student_id)
     return render_template("dashboard/siswa.html", data=student_data)
 
+@dashboard_bp.route("/request_counseling", methods=["POST"])
+@login_required
+def request_counseling():
+    from flask_login import current_user
+    from flask import request
+    from app.services.counseling_service import request_counseling_by_student
+
+    if current_user.role != "siswa":
+        return jsonify({"error": "Akses ditolak. Hanya siswa yang dapat menggunakan fitur ini."}), 403
+    
+    data = request.json
+    result = request_counseling_by_student(current_user.student_id, data)
+    
+    if isinstance(result, tuple):
+        return jsonify(result[0]), result[1]
+    return jsonify(result)
+
 
 @dashboard_bp.route("/run-ml")
 @login_required

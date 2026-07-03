@@ -235,11 +235,16 @@
         <!-- Riwayat Konseling -->
         <div class="col-md-6">
             <div class="card-premium">
-                <div class="card-header-premium">
-                    <div class="icon-circle icon-counseling" style="width: 40px; height: 40px; font-size: 1rem;">
-                        <i class="fas fa-hands-helping"></i>
+                <div class="card-header-premium d-flex justify-content-between align-items-center">
+                    <div class="d-flex align-items-center gap-3">
+                        <div class="icon-circle icon-counseling" style="width: 40px; height: 40px; font-size: 1rem;">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <h5 class="fw-bold mb-0">Jadwal & Riwayat Konseling</h5>
                     </div>
-                    <h5 class="fw-bold mb-0">Jadwal & Riwayat Konseling</h5>
+                    <button class="btn btn-primary btn-sm rounded-pill px-3 mb-0 shadow-sm" data-bs-toggle="modal" data-bs-target="#requestCounselingModal">
+                        <i class="fas fa-plus me-1"></i> Ajukan
+                    </button>
                 </div>
 
                 {% if data.counseling and data.counseling|length > 0 %}
@@ -277,4 +282,94 @@
         </div>
     </div>
 </div>
+
+<!-- Modal Ajukan Konseling -->
+<div class="modal fade" id="requestCounselingModal" tabindex="-1" aria-labelledby="requestCounselingModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius: 24px; border: none; overflow: hidden; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);">
+            <div class="modal-header border-bottom-0 pb-0" style="background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%); padding: 1.5rem;">
+                <h5 class="modal-title fw-bold text-dark" id="requestCounselingModalLabel"><i class="fas fa-calendar-plus text-primary me-2"></i>Pengajuan Sesi Konseling</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form id="formRequestCounseling">
+                <div class="modal-body p-4">
+                    <p class="text-muted small mb-4">Silakan isi detail pengajuan jadwal sesi konseling. Guru BK akan meninjau dan mengonfirmasi jadwal ini secepatnya.</p>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small text-dark">Topik / Alasan Konseling <span class="text-danger">*</span></label>
+                        <input type="text" class="form-control form-control-lg bg-light border-0" id="topic" name="topic" placeholder="Contoh: Kesulitan belajar, masalah pertemanan..." required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small text-dark">Usulan Tanggal & Waktu</label>
+                        <input type="datetime-local" class="form-control form-control-lg bg-light border-0" id="date" name="date">
+                        <small class="text-muted mt-1 d-block">Biarkan kosong jika Anda ingin Guru BK yang menentukan waktunya.</small>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label fw-bold small text-dark">Catatan Tambahan (Opsional)</label>
+                        <textarea class="form-control form-control-lg bg-light border-0" id="notes" name="notes" rows="3" placeholder="Ceritakan sedikit gambaran situasinya (opsional)..."></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer border-top-0 pt-0 px-4 pb-4">
+                    <button type="button" class="btn btn-light rounded-pill px-4" data-bs-dismiss="modal">Batal</button>
+                    <button type="submit" class="btn btn-primary rounded-pill px-4 shadow-sm" id="btnSubmitRequest">
+                        <i class="fas fa-paper-plane me-1"></i> Kirim Pengajuan
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    document.getElementById('formRequestCounseling').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        const btnSubmit = document.getElementById('btnSubmitRequest');
+        const originalText = btnSubmit.innerHTML;
+        btnSubmit.innerHTML = '<span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>Mengirim...';
+        btnSubmit.disabled = true;
+
+        const data = {
+            topic: document.getElementById('topic').value,
+            date: document.getElementById('date').value || null,
+            notes: document.getElementById('notes').value
+        };
+
+        try {
+            const res = await fetch('/dashboard/request_counseling', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+            const result = await res.json();
+            
+            if (res.ok) {
+                // Close modal
+                const modalEl = document.getElementById('requestCounselingModal');
+                const modal = bootstrap.Modal.getInstance(modalEl);
+                if(modal) modal.hide();
+                
+                Swal.fire({
+                    icon: 'success',
+                    title: 'Berhasil',
+                    text: 'Pengajuan konseling berhasil dikirim dan menunggu konfirmasi.',
+                    timer: 2500,
+                    showConfirmButton: false
+                }).then(() => {
+                    window.location.reload();
+                });
+            } else {
+                Swal.fire('Gagal', result.error || 'Terjadi kesalahan', 'error');
+            }
+        } catch (err) {
+            Swal.fire('Error', 'Gagal menghubungi server', 'error');
+        } finally {
+            btnSubmit.innerHTML = originalText;
+            btnSubmit.disabled = false;
+        }
+    });
+</script>
 {% endblock %}
