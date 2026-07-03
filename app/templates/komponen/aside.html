@@ -68,7 +68,7 @@
     }
 
     .sidenav .navbar-brand span {
-      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
       background-clip: text;
@@ -148,7 +148,7 @@
 
     .sidenav .nav-link .icon i {
       font-size: 0.85rem;
-      color: #64748b;
+      color: #1d4ed8 !important;
       transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
@@ -182,7 +182,7 @@
     }
 
     .sidenav .nav-link:hover .icon i {
-      color: #4f46e5;
+      color: #1d4ed8 !important;
     }
 
     .sidenav .nav-link:hover span:not(.badge) {
@@ -191,7 +191,7 @@
 
     /* Active state - premium gradient */
     .sidenav .nav-link.active {
-      background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
       box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
       color: white;
       transform: translateX(0);
@@ -202,7 +202,7 @@
     }
 
     .sidenav .nav-link.active .icon i {
-      color: white;
+      color: white !important;
     }
 
     .sidenav .nav-link.active span:not(.badge) {
@@ -211,33 +211,8 @@
 
     .sidenav .nav-link.active .badge {
       background: white;
-      color: #4f46e5;
+      color: #1d4ed8;
       box-shadow: none;
-    }
-
-    /* Logout special styling */
-    .sidenav .nav-link:last-child {
-      margin-top: 0.1rem;
-    }
-
-    .sidenav .nav-link:last-child .icon {
-      background: rgba(239, 68, 68, 0.08);
-    }
-
-    .sidenav .nav-link:last-child .icon i {
-      color: #ef4444;
-    }
-
-    .sidenav .nav-link:last-child:hover {
-      background: rgba(239, 68, 68, 0.06);
-    }
-
-    .sidenav .nav-link:last-child:hover .icon {
-      background: rgba(239, 68, 68, 0.15);
-    }
-
-    .sidenav .nav-link:last-child:hover span {
-      color: #dc2626;
     }
 
     /* Responsive */
@@ -265,14 +240,15 @@
     }
   </style>
 
-  <div class="sidenav-header position-relative">
+  <div class="sidenav-header"
+    style="height: 85px; padding: 1.5rem 1.5rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid rgba(0,0,0,0.04); position: relative;">
     <i class="fas fa-times p-3 cursor-pointer text-secondary opacity-5 position-absolute end-0 top-0 d-none d-xl-none"
-      id="iconSidenav"></i>
+      aria-hidden="true" id="iconSidenav"></i>
 
-    <!-- Custom Desktop Toggle -->
-    <div class="position-absolute end-0 top-50 translate-middle-y me-3 d-none d-xl-flex align-items-center justify-content-center cursor-pointer" 
-         id="desktopSidebarToggle" style="width: 28px; height: 28px; background: rgba(79,70,229,0.1); border-radius: 8px; color: #4f46e5; z-index: 10; transition: all 0.3s ease;">
-        <i class="fas fa-chevron-left" style="font-size: 0.8rem; transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);" id="desktopToggleIcon"></i>
+    <!-- Custom Desktop Toggle (Ultra Modern Edge Button) -->
+    <div class="position-absolute d-none d-xl-flex align-items-center justify-content-center cursor-pointer shadow-sm"
+         id="desktopSidebarToggle" style="width: 28px; height: 28px; background: white; border: 1px solid #e2e8f0; border-radius: 50%; color: #1d4ed8; z-index: 100; right: 1rem; top: 50%; transform: translateY(-50%); transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); box-shadow: 0 4px 6px -1px rgba(29, 78, 216, 0.1);">
+        <i class="fas fa-chevron-left" style="font-size: 0.75rem; transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);" id="desktopToggleIcon"></i>
     </div>
 
     <style>
