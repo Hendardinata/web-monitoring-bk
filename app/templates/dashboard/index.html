@@ -363,15 +363,22 @@
     /* Notification */
     .notification-premium {
         position: fixed;
-        top: 24px;
-        right: 24px;
-        padding: 1rem 1.5rem;
-        border-radius: 20px;
-        background: white;
-        box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.15);
-        z-index: 10000;
-        animation: slideIn 0.3s ease;
-        border-left: 4px solid;
+        top: 25px;
+        right: 25px;
+        z-index: 1050;
+        min-width: 320px;
+        background: rgba(255, 255, 255, 0.98);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(226, 232, 240, 0.8);
+        border-radius: 16px;
+        box-shadow: 0 15px 35px -5px rgba(29, 78, 216, 0.15), 0 5px 15px rgba(0,0,0,0.05);
+        animation: slideInRight 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        border-left: 5px solid;
+    }
+
+    @keyframes slideInRight {
+        from { transform: translateX(120%); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
     }
 
     /* ===== PAGINATION PREMIUM ===== */
@@ -461,7 +468,7 @@
                 <div class="d-flex align-items-center gap-3 mb-2">
                     <i class="fas fa-chart-line fa-2x"></i>
                     <div>
-                        <h2 class="fw-bold mb-0" style="letter-spacing: -0.02em;">Dashboard Analisis Siswa</h2>
+                        <h2 class="fw-bold mb-0 text-white" style="letter-spacing: -0.02em;">Dashboard Analisis Siswa</h2>
                         <p class="text-white-50 mb-0 small">Real-time AI Monitoring & Behavior Analytics</p>
                     </div>
                 </div>
@@ -581,21 +588,39 @@
             function showNotification(message, type) {
                 const notification = document.createElement('div');
                 notification.className = 'notification-premium';
-                notification.style.borderLeftColor = type === 'success' ? '#10b981' : '#ef4444';
+                notification.style.borderLeftColor = '#1d4ed8'; // Default blue for all
+                
+                // For error, we can still use red for icon, but keep the container theme blue-ish or neutral
+                const isError = type !== 'success';
+                const iconBg = isError ? '#fee2e2' : '#dbeafe';
+                const iconColor = isError ? '#dc2626' : '#1d4ed8';
+                const iconClass = isError ? 'fa-exclamation-circle' : 'fa-check-circle';
+                const titleText = isError ? 'Notifikasi Sistem' : 'Notifikasi Sistem';
+                const titleColor = '#1d4ed8';
+
                 notification.innerHTML = `
-        <div class="d-flex align-items-center gap-3">
-            <div class="icon-circle" style="background: ${type === 'success' ? 'linear-gradient(135deg, #d1fae5 0%, #a7f3d0 100%)' : 'linear-gradient(135deg, #fee2e2 0%, #fecaca 100%)'};">
-                <i class="fas ${type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle'} ${type === 'success' ? 'text-success' : 'text-danger'}"></i>
+            <div style="padding: 1.25rem;">
+                <div style="display: flex; align-items: flex-start; gap: 15px;">
+                    <div style="width: 42px; height: 42px; background: ${iconBg}; border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 2px 4px rgba(255,255,255,0.5); flex-shrink: 0;">
+                        <i class="fas ${iconClass}" style="color: ${iconColor}; font-size: 1.2rem;"></i>
+                    </div>
+                    <div style="flex: 1; padding-top: 2px;">
+                        <h6 style="margin: 0 0 4px 0; font-weight: 700; color: ${titleColor}; font-size: 0.95rem; letter-spacing: -0.01em;">${titleText}</h6>
+                        <p style="margin: 0 0 6px 0; font-size: 0.82rem; color: #475569; line-height: 1.4;">${message}</p>
+                    </div>
+                    <button onclick="this.closest('.notification-premium').remove()" style="background: none; border: none; cursor: pointer; padding: 4px; margin: -4px -4px 0 0; transition: all 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                        <div style="width: 24px; height: 24px; border-radius: 50%; background: #f1f5f9; display: flex; align-items: center; justify-content: center;">
+                            <i class="fas fa-times" style="color: #64748b; font-size: 0.75rem;"></i>
+                        </div>
+                    </button>
+                </div>
             </div>
-            <div>
-                <strong>${type === 'success' ? 'Berhasil' : 'Gagal'}</strong>
-                <div class="text-muted small">${message}</div>
-            </div>
-        </div>
     `;
                 document.body.appendChild(notification);
                 setTimeout(() => {
-                    notification.style.animation = 'slideOut 0.3s ease';
+                    notification.style.transition = 'all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275)';
+                    notification.style.transform = 'translateX(120%)';
+                    notification.style.opacity = '0';
                     setTimeout(() => notification.remove(), 300);
                 }, 3000);
             }
@@ -646,10 +671,27 @@
                             let html = '';
                             overdueData.forEach(d => {
                                 html += `
-                                <div class="alert alert-danger d-flex align-items-center shadow-sm mb-2" role="alert" style="border-radius: 12px; border: none; border-left: 4px solid #ef4444;">
-                                    <i class="fas fa-exclamation-triangle fa-lg me-3"></i>
-                                    <div>
-                                        <strong>Keterlambatan Konfirmasi!</strong> Surat peringatan untuk siswa <strong>${escapeHtml(d.student_name)}</strong> dengan ID Kasus <a href="/students/detail/${d.student_id}#documents" class="alert-link text-danger text-decoration-underline">${d.case_id.substring(d.case_id.length - 6)}</a> telah melewati batas waktu konfirmasi. Mohon lakukan tindak lanjut.
+                                <div class="mb-3" style="background: rgba(255, 255, 255, 0.98); backdrop-filter: blur(12px); border: 1px solid rgba(226, 232, 240, 0.8); border-radius: 16px; box-shadow: 0 10px 25px -5px rgba(29, 78, 216, 0.1); border-left: 5px solid #1d4ed8; padding: 1.25rem;">
+                                    <div style="display: flex; align-items: flex-start; gap: 15px;">
+                                        <div style="width: 42px; height: 42px; background: #dbeafe; border-radius: 12px; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 2px 4px rgba(255,255,255,0.5); flex-shrink: 0;">
+                                            <i class="fas fa-bell" style="color: #1d4ed8; font-size: 1.2rem;"></i>
+                                        </div>
+                                        <div style="flex: 1; padding-top: 2px;">
+                                            <h6 style="margin: 0 0 4px 0; font-weight: 700; color: #1d4ed8; font-size: 0.95rem; letter-spacing: -0.01em;">Notifikasi Sistem - Keterlambatan Konfirmasi</h6>
+                                            <p style="margin: 0 0 6px 0; font-size: 0.82rem; color: #475569; line-height: 1.4;">
+                                                Surat peringatan untuk siswa <strong>${escapeHtml(d.student_name)}</strong> dengan ID Kasus <a href="/students/detail/${d.student_id}#documents" style="color: #1d4ed8; text-decoration: underline; font-weight: 600;">${d.case_id.substring(d.case_id.length - 6)}</a> telah melewati batas waktu konfirmasi.
+                                            </p>
+                                            <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 8px 12px; display: inline-block;">
+                                                <p style="margin: 0; font-size: 0.75rem; color: #1e40af; font-weight: 600;">
+                                                    <i class="fas fa-exclamation-circle me-1" style="opacity: 0.7;"></i> Mohon segera lakukan tindak lanjut
+                                                </p>
+                                            </div>
+                                        </div>
+                                        <button onclick="this.closest('.mb-3').remove()" style="background: none; border: none; cursor: pointer; padding: 4px; margin: -4px -4px 0 0; transition: all 0.2s;" onmouseover="this.style.transform='scale(1.1)'" onmouseout="this.style.transform='scale(1)'">
+                                            <div style="width: 24px; height: 24px; border-radius: 50%; background: #f1f5f9; display: flex; align-items: center; justify-content: center;">
+                                                <i class="fas fa-times" style="color: #64748b; font-size: 0.75rem;"></i>
+                                            </div>
+                                        </button>
                                     </div>
                                 </div>
                             `;

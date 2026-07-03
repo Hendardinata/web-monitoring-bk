@@ -2,11 +2,11 @@
 
 {% block content %}
 <style>
-    /* Premium Color System */
+    /* Premium Color System - MEMPERTAHANKAN WARNA BIRU */
     :root {
         --primary: #1d4ed8;
         --primary-dark: #1e3a8a;
-        --primary-light: #818cf8;
+        --primary-light: #60a5fa;
         --secondary: #64748b;
         --success: #10b981;
         --warning: #f59e0b;
@@ -14,6 +14,7 @@
         --gradient-primary: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
         --glass-white: rgba(255, 255, 255, 0.98);
         --card-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.02);
+        --card-hover: 0 25px 40px -12px rgba(0, 0, 0, 0.15);
         --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
     }
 
@@ -21,13 +22,27 @@
         background: transparent !important;
     }
 
+    /* Modern Card Base */
+    .card-premium {
+        background: var(--glass-white);
+        border-radius: 32px;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        box-shadow: var(--card-shadow);
+        transition: var(--transition-smooth);
+        overflow: hidden;
+    }
+
+    .card-premium:hover {
+        box-shadow: var(--card-hover);
+    }
+
+    /* Header Premium - MEMPERTAHANKAN WARNA BIRU */
     .header-premium {
         background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
         border-radius: 32px;
-        padding: 2.5rem 2rem;
+        padding: 2rem 2rem;
         position: relative;
         overflow: hidden;
-        color: white;
     }
 
     .header-premium::before {
@@ -42,53 +57,474 @@
         pointer-events: none;
     }
 
-    .card-premium {
-        background: var(--glass-white);
-        border-radius: 24px;
-        border: 1px solid rgba(255, 255, 255, 0.5);
-        box-shadow: var(--card-shadow);
-        transition: var(--transition-smooth);
-        overflow: hidden;
+    .header-premium::after {
+        content: '';
+        position: absolute;
+        bottom: -20%;
+        left: -5%;
+        width: 200px;
+        height: 200px;
+        background: rgba(255, 255, 255, 0.08);
+        border-radius: 50%;
+        pointer-events: none;
     }
 
-    /* FullCalendar customizations */
+    /* Stats Badge */
+    .stats-badge {
+        background: rgba(255, 255, 255, 0.2);
+        backdrop-filter: blur(10px);
+        border-radius: 40px;
+        padding: 0.3rem 1rem;
+        color: white;
+        font-size: 0.8rem;
+        font-weight: 500;
+    }
+
+    /* Icon Circle */
+    .icon-circle {
+        width: 48px;
+        height: 48px;
+        background: linear-gradient(135deg, rgba(29, 78, 216, 0.1) 0%, rgba(30, 64, 175, 0.1) 100%);
+        border-radius: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* Legend Badges */
+    .legend-badge {
+        padding: 0.5rem 1.2rem;
+        border-radius: 40px;
+        font-weight: 600;
+        font-size: 0.7rem;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        transition: var(--transition-smooth);
+    }
+
+    .legend-badge:hover {
+        transform: translateY(-2px);
+    }
+
+    .legend-badge .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        display: inline-block;
+    }
+
+    .legend-badge-primary {
+        background: white;
+        color: #1d4ed8;
+    }
+
+    .legend-badge-primary .dot {
+        background: #1d4ed8;
+    }
+
+    .legend-badge-success {
+        background: white;
+        color: #10b981;
+    }
+
+    .legend-badge-success .dot {
+        background: #10b981;
+    }
+
+    .legend-badge-warning {
+        background: white;
+        color: #f59e0b;
+    }
+
+    .legend-badge-warning .dot {
+        background: #f59e0b;
+    }
+
+    .legend-badge-danger {
+        background: white;
+        color: #ef4444;
+    }
+
+    .legend-badge-danger .dot {
+        background: #ef4444;
+    }
+
+    /* ===== FULLCALENDAR CUSTOMIZATION PREMIUM ===== */
     .fc {
-        font-family: inherit;
+        font-family: 'Inter', -apple-system, system-ui, sans-serif !important;
     }
-    .fc-theme-standard td, .fc-theme-standard th {
-        border-color: #e2e8f0;
+
+    /* Toolbar */
+    .fc-toolbar {
+        margin-bottom: 1.5rem !important;
     }
+
     .fc-toolbar-title {
-        font-weight: 700 !important;
-        font-size: 1.5rem !important;
-        color: #1e293b;
+        font-weight: 800 !important;
+        font-size: 1.35rem !important;
+        color: #0f172a;
+        letter-spacing: -0.02em;
     }
-    .fc-button-primary {
+
+    /* Buttons */
+    .fc .fc-button {
+        border-radius: 40px !important;
+        padding: 0.5rem 1.2rem !important;
+        font-weight: 600 !important;
+        font-size: 0.8rem !important;
+        text-transform: capitalize !important;
+        transition: var(--transition-smooth) !important;
+        border: none !important;
+    }
+
+    .fc .fc-button-primary {
         background: #1d4ed8 !important;
         border-color: #1d4ed8 !important;
-        border-radius: 12px !important;
-        text-transform: capitalize;
+        box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25) !important;
     }
-    .fc-button-primary:hover {
+
+    .fc .fc-button-primary:hover {
         background: #1e3a8a !important;
+        transform: translateY(-2px) !important;
+        box-shadow: 0 6px 20px rgba(29, 78, 216, 0.35) !important;
     }
-    .fc-button-primary:not(:disabled).fc-button-active, .fc-button-primary:not(:disabled):active {
-        background: #3730a3 !important;
-        border-color: #3730a3 !important;
+
+    .fc .fc-button-primary:not(:disabled).fc-button-active,
+    .fc .fc-button-primary:not(:disabled):active {
+        background: #1e40af !important;
+        border-color: #1e40af !important;
+        box-shadow: 0 2px 8px rgba(29, 78, 216, 0.3) !important;
     }
+
+    .fc .fc-button-primary:focus {
+        box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.3) !important;
+    }
+
+    /* Prev & Next Buttons Modernization */
+    .fc .fc-prev-button, .fc .fc-next-button {
+        background: white !important;
+        color: #1d4ed8 !important;
+        border: 1px solid #e2e8f0 !important;
+        border-radius: 50% !important;
+        width: 42px !important;
+        height: 42px !important;
+        padding: 0 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.05) !important;
+        transition: var(--transition-smooth) !important;
+    }
+
+    .fc .fc-prev-button:hover, .fc .fc-next-button:hover {
+        background: #f8fafc !important;
+        color: #1e3a8a !important;
+        transform: translateY(-2px) !important;
+        box-shadow: 0 6px 16px rgba(29, 78, 216, 0.15) !important;
+        border-color: #cbd5e1 !important;
+        z-index: 5 !important;
+    }
+
+    .fc .fc-prev-button .fc-icon, .fc .fc-next-button .fc-icon {
+        font-size: 1.25rem !important;
+        margin: 0 !important;
+    }
+
+    /* Break the button group sticking behavior */
+    .fc .fc-button-group {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 0.5rem !important;
+    }
+    
+    .fc .fc-button-group > .fc-button {
+        flex: 0 0 auto !important;
+    }
+
+    .fc .fc-button .fc-icon {
+        font-size: 1.1rem !important;
+    }
+
+    /* Today button */
+    .fc .fc-today-button {
+        background: white !important;
+        color: #1d4ed8 !important;
+        border: 2px solid #1d4ed8 !important;
+        box-shadow: none !important;
+    }
+
+    .fc .fc-today-button:hover {
+        background: #eef2ff !important;
+        transform: translateY(-2px) !important;
+    }
+
+    /* Day headers */
+    .fc .fc-col-header-cell {
+        background: #f8fafc;
+        padding: 0.5rem 0 !important;
+    }
+
+    .fc .fc-col-header-cell-cushion {
+        font-weight: 700 !important;
+        font-size: 0.75rem !important;
+        text-transform: uppercase !important;
+        letter-spacing: 0.06em !important;
+        color: #475569 !important;
+        padding: 0.5rem 0 !important;
+    }
+
+    /* Day cells */
+    .fc .fc-daygrid-day {
+        transition: var(--transition-smooth);
+        border-color: #f0f2f5 !important;
+    }
+
+    .fc .fc-daygrid-day:hover {
+        background: #fafbff;
+    }
+
+    .fc .fc-daygrid-day-number {
+        font-weight: 600 !important;
+        font-size: 0.85rem !important;
+        color: #1e293b !important;
+        padding: 0.5rem 0.75rem !important;
+    }
+
+    .fc .fc-day-today {
+        background: #eef2ff !important;
+    }
+
+    .fc .fc-day-today .fc-daygrid-day-number {
+        color: #1d4ed8 !important;
+    }
+
+    /* Events - PREMIUM STYLING */
     .fc-event {
-        border-radius: 8px;
-        padding: 2px 4px;
-        border: none;
-        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-        cursor: pointer;
+        border-radius: 12px !important;
+        padding: 3px 8px !important;
+        border: none !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+        cursor: pointer !important;
+        transition: var(--transition-smooth) !important;
+        font-weight: 600 !important;
+        font-size: 0.7rem !important;
+        margin-bottom: 2px !important;
     }
+
+    .fc-event:hover {
+        transform: scale(1.02) !important;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15) !important;
+    }
+
     .fc-event-title {
-        font-weight: 600;
-        font-size: 0.75rem;
+        font-weight: 600 !important;
+        font-size: 0.7rem !important;
+        padding: 2px 0 !important;
     }
+
     .fc-event-time {
-        font-size: 0.7rem;
+        font-size: 0.6rem !important;
+        font-weight: 500 !important;
+        opacity: 0.85 !important;
+    }
+
+    /* Event colors - MEMPERTAHANKAN WARNA ASLI */
+    .fc-event.event-counseling {
+        background: linear-gradient(135deg, #1d4ed8 0%, #2563eb 100%) !important;
+        color: white !important;
+        border-left: 3px solid rgba(255, 255, 255, 0.3) !important;
+    }
+
+    .fc-event.event-completed {
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+        color: white !important;
+        border-left: 3px solid rgba(255, 255, 255, 0.3) !important;
+    }
+
+    .fc-event.event-deadline {
+        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
+        color: white !important;
+        border-left: 3px solid rgba(255, 255, 255, 0.3) !important;
+    }
+
+    .fc-event.event-case {
+        background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+        color: white !important;
+        border-left: 3px solid rgba(255, 255, 255, 0.3) !important;
+    }
+
+    /* List view */
+    .fc .fc-list-day-cushion {
+        background: #f8fafc !important;
+        padding: 0.75rem 1rem !important;
+        font-weight: 700 !important;
+        color: #0f172a !important;
+    }
+
+    .fc .fc-list-event {
+        border-radius: 12px !important;
+        margin: 4px 0 !important;
+        border: 1px solid #f0f2f5 !important;
+        transition: var(--transition-smooth) !important;
+    }
+
+    .fc .fc-list-event:hover {
+        background: #f8fafc !important;
+        transform: translateX(4px) !important;
+    }
+
+    .fc .fc-list-event-time {
+        font-weight: 600 !important;
+        color: #475569 !important;
+    }
+
+    .fc .fc-list-event-title {
+        font-weight: 600 !important;
+        color: #0f172a !important;
+    }
+
+    /* More popover */
+    .fc .fc-popover {
+        border-radius: 16px !important;
+        border: none !important;
+        box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.25) !important;
+        overflow: hidden !important;
+    }
+
+    .fc .fc-popover-header {
+        background: #1d4ed8 !important;
+        color: white !important;
+        padding: 0.75rem 1rem !important;
+        border: none !important;
+    }
+
+    .fc .fc-popover-close {
+        color: white !important;
+        opacity: 0.8 !important;
+    }
+
+    .fc .fc-popover-close:hover {
+        opacity: 1 !important;
+    }
+
+    .fc .fc-popover-body {
+        padding: 0.5rem !important;
+    }
+
+    .fc .fc-popover-body .fc-event {
+        border-radius: 8px !important;
+        margin: 4px 0 !important;
+    }
+
+    /* Animations */
+    @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .fade-in-up {
+        animation: fadeInUp 0.5s ease-out;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .header-premium {
+            padding: 1.5rem;
+            border-radius: 24px;
+        }
+
+        .fc-toolbar {
+            flex-direction: column !important;
+            gap: 0.75rem !important;
+        }
+
+        .fc-toolbar-title {
+            font-size: 1.1rem !important;
+        }
+
+        .fc .fc-button {
+            padding: 0.4rem 0.8rem !important;
+            font-size: 0.7rem !important;
+        }
+
+        .fc .fc-daygrid-day-number {
+            font-size: 0.75rem !important;
+            padding: 0.3rem 0.4rem !important;
+        }
+
+        .fc-event {
+            font-size: 0.6rem !important;
+            padding: 2px 4px !important;
+        }
+
+        .fc-event-title {
+            font-size: 0.6rem !important;
+        }
+
+        .legend-badge {
+            font-size: 0.6rem !important;
+            padding: 0.3rem 0.8rem !important;
+        }
+
+        .card-premium .card-body {
+            padding: 0.75rem !important;
+        }
+
+        .stats-badge {
+            font-size: 0.65rem !important;
+            padding: 0.2rem 0.7rem !important;
+        }
+    }
+
+    @media (max-width: 576px) {
+        .header-premium {
+            padding: 1.25rem;
+        }
+
+        .fc-toolbar-title {
+            font-size: 0.95rem !important;
+        }
+
+        .fc .fc-button {
+            font-size: 0.6rem !important;
+            padding: 0.3rem 0.6rem !important;
+        }
+
+        .fc .fc-daygrid-day-number {
+            font-size: 0.65rem !important;
+        }
+
+        .fc-event {
+            font-size: 0.5rem !important;
+            padding: 1px 3px !important;
+            border-radius: 6px !important;
+        }
+
+        .fc-event-title {
+            font-size: 0.5rem !important;
+        }
+
+        .fc-event-time {
+            display: none !important;
+        }
+
+        .legend-badge {
+            font-size: 0.55rem !important;
+            padding: 0.2rem 0.6rem !important;
+        }
+
+        .header-premium h2 {
+            font-size: 1.25rem !important;
+        }
     }
 </style>
 
@@ -96,32 +532,114 @@
 <link href='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.css' rel='stylesheet' />
 
 <div class="container-fluid py-4 px-3 px-lg-5">
-    <div class="header-premium mb-4">
+    <!-- HEADER PREMIUM -->
+    <div class="header-premium mb-5 fade-in-up">
         <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center">
-            <div>
-                <h2 class="fw-bold mb-1"><i class="fas fa-calendar-alt me-2"></i>Kalender BK</h2>
-                <p class="mb-0 opacity-75">Kelola jadwal konseling dan deadline surat</p>
+            <div class="text-white mb-3 mb-md-0">
+                <div class="d-flex align-items-center gap-3 mb-2">
+                    <i class="fas fa-calendar-alt fa-2x"></i>
+                    <div>
+                        <h2 class="fw-bold mb-0 text-white" style="letter-spacing: -0.02em;">Kalender BK</h2>
+                        <p class="text-white-50 mb-0 small">Kelola jadwal konseling & deadline surat secara terintegrasi</p>
+                    </div>
+                </div>
             </div>
-            <div class="mt-3 mt-md-0 d-flex gap-2 flex-wrap">
-                <span class="badge bg-white text-primary px-3 py-2 rounded-pill shadow-sm"><i class="fas fa-circle text-primary me-1" style="font-size: 10px;"></i> Terjadwal</span>
-                <span class="badge bg-white text-success px-3 py-2 rounded-pill shadow-sm"><i class="fas fa-circle text-success me-1" style="font-size: 10px;"></i> Selesai</span>
-                <span class="badge bg-white text-warning px-3 py-2 rounded-pill shadow-sm"><i class="fas fa-circle text-warning me-1" style="font-size: 10px;"></i> Deadline Surat</span>
+        </div>
+        <div class="row mt-4 g-3">
+            <div class="col-auto">
+                <div class="stats-badge">
+                    <i class="fas fa-calendar-check me-1"></i> <span id="event-count">0</span> Event
+                </div>
+            </div>
+            <div class="col-auto">
+                <div class="stats-badge">
+                    <i class="fas fa-clock me-1"></i> Real-time
+                </div>
             </div>
         </div>
     </div>
 
-    <div class="card card-premium">
-        <div class="card-body p-4">
-            <div id='calendar'></div>
+    <!-- CALENDAR CARD PREMIUM -->
+    <div class="card-premium fade-in-up" style="animation-delay: 0.1s;">
+        <div class="px-4 pt-4 pb-2">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+                <div class="d-flex align-items-center gap-2">
+                    <div class="icon-circle">
+                        <i class="fas fa-calendar-day text-primary" style="font-size: 1.3rem;"></i>
+                    </div>
+                    <div>
+                        <h5 class="fw-bold mb-0">Jadwal Konseling & Deadline</h5>
+                        <p class="text-muted small mb-0">Semua aktivitas BK dalam satu tampilan kalender</p>
+                    </div>
+                </div>
+                <!-- LEGEND PREMIUM -->
+                <div class="d-flex flex-wrap gap-2">
+                    <span class="legend-badge legend-badge-primary">
+                        <span class="dot"></span> Terjadwal
+                    </span>
+                    <span class="legend-badge legend-badge-success">
+                        <span class="dot"></span> Selesai
+                    </span>
+                    <span class="legend-badge legend-badge-warning">
+                        <span class="dot"></span> Deadline Surat
+                    </span>
+                    <span class="legend-badge legend-badge-danger">
+                        <span class="dot"></span> Deadline Konseling
+                    </span>
+                </div>
+            </div>
+        </div>
+        <div class="card-body px-3 px-md-4 pt-3 pb-4">
+            <div id='calendar' style="min-height: 600px;"></div>
+        </div>
+    </div>
+</div>
+
+<!-- PREMIUM EVENT MODAL -->
+<div class="modal fade" id="eventModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content" style="border-radius: 24px; border: none; box-shadow: 0 20px 40px -12px rgba(0,0,0,0.2);">
+            <div class="modal-header border-0 pb-0 pt-4 px-4">
+                <h5 class="modal-title fw-bold" id="eventModalTitle" style="color: #1e293b;">Detail Jadwal</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body px-4 pt-3 pb-4">
+                <div class="d-flex align-items-start gap-3 mb-3">
+                    <div class="icon-circle" style="width: 42px; height: 42px; background: #eef2ff; color: #1d4ed8; flex-shrink: 0;">
+                        <i class="fas fa-calendar-check" style="font-size: 1.1rem;"></i>
+                    </div>
+                    <div>
+                        <h6 class="fw-bold mb-1" id="eventName" style="font-size: 1.05rem; color: #1d4ed8; line-height: 1.3;"></h6>
+                        <p class="text-muted small mb-0" id="eventDesc"></p>
+                    </div>
+                </div>
+                <div class="bg-light rounded-3 p-3 mt-3 border" style="border-color: #e2e8f0 !important;">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted small fw-bold"><i class="fas fa-clock me-1 opacity-75"></i> Mulai</span>
+                        <span class="fw-bold text-dark small" id="eventStart"></span>
+                    </div>
+                    <div class="d-flex justify-content-between">
+                        <span class="text-muted small fw-bold"><i class="fas fa-flag-checkered me-1 opacity-75"></i> Selesai</span>
+                        <span class="fw-bold text-dark small" id="eventEnd"></span>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 </div>
 
 <!-- FullCalendar JS -->
 <script src='https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js'></script>
+
 <script>
-    document.addEventListener('DOMContentLoaded', function() {
+    document.addEventListener('DOMContentLoaded', function () {
         var calendarEl = document.getElementById('calendar');
+
+        // Count events untuk stat
+        function updateEventCount(events) {
+            document.getElementById('event-count').innerText = events.length;
+        }
+
         var calendar = new FullCalendar.Calendar(calendarEl, {
             initialView: 'dayGridMonth',
             headerToolbar: {
@@ -129,7 +647,6 @@
                 center: 'title',
                 right: 'dayGridMonth,timeGridWeek,timeGridDay,listWeek'
             },
-            themeSystem: 'standard',
             events: '/counseling/calendar-events',
             eventTimeFormat: {
                 hour: '2-digit',
@@ -138,14 +655,160 @@
                 hour12: false
             },
             dayMaxEvents: true,
-            eventClick: function(info) {
-                if(info.event.url) {
+            eventClick: function (info) {
+                // Cek jika event memiliki URL
+                if (info.event.url) {
                     info.jsEvent.preventDefault();
-                    window.location.href = info.event.url;
+                    // Jika url internal, redirect
+                    if (info.event.url.startsWith('/')) {
+                        window.location.href = info.event.url;
+                    } else {
+                        window.open(info.event.url, '_blank');
+                    }
+                } else {
+                    // Tampilkan detail event di modal premium
+                    const title = info.event.title;
+                    const desc = info.event.extendedProps.description || 'Tidak ada deskripsi tambahan.';
+                    const start = info.event.start ? info.event.start.toLocaleString('id-ID', {
+                        day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
+                    }) : '-';
+                    const end = info.event.end ? info.event.end.toLocaleString('id-ID', {
+                        day: 'numeric', month: 'long', year: 'numeric', hour: '2-digit', minute: '2-digit'
+                    }) : '-';
+
+                    document.getElementById('eventName').textContent = title;
+                    document.getElementById('eventDesc').textContent = desc;
+                    document.getElementById('eventStart').textContent = start;
+                    document.getElementById('eventEnd').textContent = end;
+                    
+                    var eventModal = new bootstrap.Modal(document.getElementById('eventModal'));
+                    eventModal.show();
+                }
+            },
+            eventDidMount: function (info) {
+                // Tambahkan class berdasarkan tipe event
+                const event = info.event;
+                const extendedProps = event.extendedProps || {};
+                const type = extendedProps.type || 'counseling';
+
+                if (type === 'counseling') {
+                    info.el.classList.add('event-counseling');
+                } else if (type === 'completed') {
+                    info.el.classList.add('event-completed');
+                } else if (type === 'deadline') {
+                    info.el.classList.add('event-deadline');
+                } else if (type === 'case') {
+                    info.el.classList.add('event-case');
+                }
+
+                // Tooltip
+                info.el.title = `${event.title}\n${event.start ? event.start.toLocaleString() : ''}`;
+            },
+            loading: function (isLoading) {
+                if (!isLoading) {
+                    // Update event count setelah loading selesai
+                    setTimeout(() => {
+                        const events = calendar.getEvents();
+                        updateEventCount(events);
+                    }, 100);
+                }
+            },
+            datesSet: function () {
+                // Update event count saat navigasi
+                const events = calendar.getEvents();
+                updateEventCount(events);
+            },
+            // Responsive view
+            windowResize: function (view) {
+                // Adjust view based on screen size
+                const width = window.innerWidth;
+                if (width < 576 && calendar.view.type !== 'dayGridMonth') {
+                    calendar.changeView('dayGridMonth');
                 }
             }
         });
+
         calendar.render();
+
+        // Initial event count
+        setTimeout(() => {
+            const events = calendar.getEvents();
+            updateEventCount(events);
+        }, 500);
+
+        // Auto-refresh setiap 5 menit
+        setInterval(() => {
+            calendar.refetchEvents();
+        }, 300000);
     });
 </script>
+
+<style>
+    /* Additional fix for Bootstrap 5 theme */
+    .fc-theme-bootstrap5 .fc-list-event {
+        border-radius: 12px !important;
+    }
+
+    .fc-theme-bootstrap5 .fc-list-day-cushion {
+        border-radius: 12px !important;
+    }
+
+    /* Smooth scroll */
+    .fc-scroller {
+        scroll-behavior: smooth;
+    }
+
+    /* Custom scrollbar for list view */
+    .fc-scroller::-webkit-scrollbar {
+        width: 4px;
+    }
+
+    .fc-scroller::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    .fc-scroller::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 4px;
+    }
+
+    .fc-scroller::-webkit-scrollbar-thumb:hover {
+        background: #94a3b8;
+    }
+
+    /* Fix for fullcalendar today highlight */
+    .fc-day-today .fc-daygrid-day-frame {
+        background: #eef2ff !important;
+    }
+
+    /* More link styling */
+    .fc-daygrid-more-link {
+        color: #1d4ed8 !important;
+        font-weight: 600 !important;
+        font-size: 0.7rem !important;
+        padding: 2px 6px !important;
+        border-radius: 6px !important;
+        transition: var(--transition-smooth) !important;
+    }
+
+    .fc-daygrid-more-link:hover {
+        background: #eef2ff !important;
+    }
+
+    /* Weekend styling */
+    .fc-day-sat .fc-daygrid-day-number,
+    .fc-day-sun .fc-daygrid-day-number {
+        color: #ef4444 !important;
+    }
+
+    /* Current time indicator */
+    .fc-timegrid-now-indicator-line {
+        border-color: #1d4ed8 !important;
+        border-width: 2px !important;
+    }
+
+    .fc-timegrid-now-indicator-arrow {
+        border-color: #1d4ed8 !important;
+    }
+</style>
 {% endblock %}
