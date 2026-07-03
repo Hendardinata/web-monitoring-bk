@@ -87,8 +87,8 @@ def get_calendar_events():
         student_name = student["name"] if student else "Siswa"
         
         color = "#3b82f6"
-        if c.get("status") == "Completed": color = "#10b981"
-        elif c.get("status") == "Cancelled": color = "#ef4444"
+        if c.get("status") == "completed": color = "#10b981"
+        elif c.get("status") == "canceled": color = "#ef4444"
         
         events.append({
             "id": f"c_{c['_id']}",
@@ -97,6 +97,15 @@ def get_calendar_events():
             "backgroundColor": color,
             "borderColor": color
         })
+
+        if c.get("deadline") and c.get("status") == "ongoing":
+            events.append({
+                "id": f"cd_{c['_id']}",
+                "title": f"Batas Sesi: {student_name}",
+                "start": c.get("deadline").isoformat(),
+                "backgroundColor": "#f43f5e", # rose color to differentiate from canceled
+                "borderColor": "#f43f5e"
+            })
         
     # 2. Deadline Surat (Documents)
     query_doc = {"is_active": True}

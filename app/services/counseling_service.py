@@ -56,12 +56,20 @@ def create_counseling(data):
         except Exception as e:
             return {"error": "Format deadline tidak valid"}, 400
 
+    schedule_date = datetime.utcnow()
+    if data.get("date"):
+        try:
+            schedule_date = datetime.fromisoformat(data["date"])
+        except Exception as e:
+            return {"error": "Format tanggal sesi tidak valid"}, 400
+
     counseling = {
         "student_id": student_id,
         "case_id": case_id,
         "type": ctype,
         "points": input_points,
-        "date": datetime.utcnow(),
+        "date": schedule_date,
+        "created_at": datetime.utcnow(),
         "deadline": deadline,
         "notes": data.get("notes"),
         "follow_up": data.get("follow_up"),
